@@ -1,0 +1,344 @@
+extends CanvasLayer
+## UI (autoload): HUD, party bars, objective, interact prompt, captions, dialogue box,
+## touch controls, title cards, death overlay, pause menu and screen fades.
+
+const TouchControlsScript := preload("res://ui/touch_controls.gd")
+const DialogueBoxScript := preload("res://ui/dialogue_box.gd")
+
+var hud: Control
+var touch: TouchControlsScript
+var dialogue_box: DialogueBoxScript
+var hp_bar: ProgressBar
+var stamina_bar: ProgressBar
+var heat_bar: ProgressBar
+var heat_fill: StyleBoxFlat
+var party_box: VBoxContainer
+var objective_label: Label
+var prompt_label: Label
+var caption_label: Label
+var toast_label: Label
+var title_root: Control
+var title_label: Label
+var subtitle_label: Label
+var death_label: Label
+var pause_panel: Control
+var fade_rect: ColorRect
+var _caption_t: float = 0.0
+var _toast_t: float = 0.0
+var _was_captured: bool = false
+var _hud_on: bool = false
+var _title_tween: Tween = null
+
+
+func _ready() -> void:
+	layer = 10
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_build()
+	set_hud_visible(false)
+	GameState.touch_mode_changed.connect(_on_touch_mode)
+
+
+# ---------- building ----------
+func _place(c: Control, a: Vector4, o: Vector4) -> void:
+	c.anchor_left = a.x
+	c.anchor_top = a.y
+	c.anchor_right = a.z
+	c.anchor_bottom = a.w
+	c.offset_left = o.x
+	c.offset_top = o.y
+	c.offset_right = o.z
+	c.offset_bottom = o.w
+
+
+func _label(text: String, font_size: int, col: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.horizontal_alignment = align
+	l.add_theme_font_size_override("font_size", font_size)
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	l.add_theme_constant_override("outline_size", 5)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
+func make_bar(col: Color, bar_size: Vector2) -> ProgressBar:
+	var b := ProgressBar.new()
+	b.custom_minimum_size = bar_size
+	b.show_percentage = false
+	b.max_value = 100.0
+	b.value = 100.0
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0, 0, 0, 0.55)
+	bg.set_corner_radius_all(3)
+	bg.border_color = Color(0.9, 0.75, 0.55, 0.35)
+	bg.set_border_width_all(1)
+	var fg := StyleBoxFlat.new()
+	fg.bg_color = col
+	fg.set_corner_radius_all(3)
+	b.add_theme_stylebox_override("background", bg)
+	b.add_theme_stylebox_override("fill", fg)
+	return b
+
+
+func _build() -> void:
+	hud = Control.new()
+	hud.name = "HUD"
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(hud)
+	_place(hud, Vector4(0, 0, 1, 1), Vector4.ZERO)
+
+	var bars := VBoxContainer.new()
+	bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bars.add_theme_constant_override("separation", 4)
+	hud.add_child(bars)
+	_place(bars, Vector4(0, 0, 0, 0), Vector4(24, 16, 344, 120))
+	bars.add_child(_label("GABRIEL", 17, Color(1.0, 0.86, 0.7)))
+	hp_bar = make_bar(Color(0.78, 0.17, 0.12), Vector2(300, 18))
+	bars.add_child(hp_bar)
+	stamina_bar = make_bar(Color(0.86, 0.78, 0.36), Vector2(220, 7))
+	bars.add_child(stamina_bar)
+	heat_bar = make_bar(Color(1.0, 0.45, 0.1), Vector2(220, 7))
+	heat_fill = heat_bar.get_theme_stylebox("fill") as StyleBoxFlat
+	heat_bar.value = 0.0
+	bars.add_child(heat_bar)
+
+	party_box = VBoxContainer.new()
+	party_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.add_child(party_box)
+	_place(party_box, Vector4(0, 0, 0, 0), Vector4(24, 112, 284, 240))
+
+	objective_label = _label("", 19, Color(1.0, 0.9, 0.72), HORIZONTAL_ALIGNMENT_RIGHT)
+	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hud.add_child(objective_label)
+	_place(objective_label, Vector4(1, 0, 1, 0), Vector4(-480, 16, -24, 110))
+
+	prompt_label = _label("", 22, Color(1, 1, 1), HORIZONTAL_ALIGNMENT_CENTER)
+	hud.add_child(prompt_label)
+	_place(prompt_label, Vector4(0.5, 1, 0.5, 1), Vector4(-320, -255, 320, -215))
+
+	caption_label = _label("", 21, Color(0.82, 0.9, 1.0), HORIZONTAL_ALIGNMENT_CENTER)
+	caption_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hud.add_child(caption_label)
+	_place(caption_label, Vector4(0.5, 1, 0.5, 1), Vector4(-460, -340, 460, -262))
+
+	toast_label = _label("", 20, Color(1.0, 0.82, 0.5), HORIZONTAL_ALIGNMENT_CENTER)
+	hud.add_child(toast_label)
+	_place(toast_label, Vector4(0.5, 0, 0.5, 0), Vector4(-320, 74, 320, 110))
+
+	dialogue_box = DialogueBoxScript.new()
+	add_child(dialogue_box)
+
+	touch = TouchControlsScript.new()
+	touch.visible = false
+	add_child(touch)
+
+	title_root = Control.new()
+	title_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(title_root)
+	_place(title_root, Vector4(0, 0, 1, 1), Vector4.ZERO)
+	title_label = _label("", 46, Color(1.0, 0.85, 0.62), HORIZONTAL_ALIGNMENT_CENTER)
+	title_root.add_child(title_label)
+	_place(title_label, Vector4(0, 0.36, 1, 0.36), Vector4(0, -40, 0, 30))
+	subtitle_label = _label("", 22, Color(0.8, 0.88, 0.92), HORIZONTAL_ALIGNMENT_CENTER)
+	title_root.add_child(subtitle_label)
+	_place(subtitle_label, Vector4(0, 0.36, 1, 0.36), Vector4(0, 36, 0, 70))
+	title_root.modulate.a = 0.0
+
+	death_label = _label("You fell.\nReturning to the last checkpoint...", 30, Color(1.0, 0.55, 0.45), HORIZONTAL_ALIGNMENT_CENTER)
+	add_child(death_label)
+	_place(death_label, Vector4(0, 0.4, 1, 0.4), Vector4(0, -40, 0, 60))
+	death_label.visible = false
+
+	pause_panel = _build_pause()
+	add_child(pause_panel)
+	pause_panel.visible = false
+
+	fade_rect = ColorRect.new()
+	fade_rect.color = Color(0, 0, 0, 0)
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fade_rect)
+	_place(fade_rect, Vector4(0, 0, 1, 1), Vector4.ZERO)
+
+
+func _build_pause() -> Control:
+	var root := ColorRect.new()
+	root.color = Color(0, 0, 0, 0.55)
+	_place(root, Vector4(0, 0, 1, 1), Vector4.ZERO)
+	var panel := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.05, 0.06, 0.08, 0.95)
+	sb.border_color = Color(0.8, 0.58, 0.32, 0.9)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(8)
+	sb.set_content_margin_all(24)
+	panel.add_theme_stylebox_override("panel", sb)
+	root.add_child(panel)
+	_place(panel, Vector4(0.5, 0.5, 0.5, 0.5), Vector4(-260, -220, 260, 220))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	panel.add_child(v)
+	v.add_child(_label("PAUSED", 34, Color(1.0, 0.85, 0.62), HORIZONTAL_ALIGNMENT_CENTER))
+	var resume := _button("Resume")
+	resume.pressed.connect(func() -> void: set_paused(false))
+	v.add_child(resume)
+	var save := _button("Save game")
+	save.pressed.connect(_on_save_pressed)
+	v.add_child(save)
+	var menu := _button("Quit to title")
+	menu.pressed.connect(func() -> void: SceneRouter.go_to_menu())
+	v.add_child(menu)
+	var help := _label("Desktop: WASD move - mouse look - Left click attack (combo) - Q fire-cast - Space/Shift dodge - F/E interact - Esc pause\nPhone: left thumb stick - drag right side to look - ATK / FIRE / DODGE / USE buttons", 14, Color(0.8, 0.82, 0.85), HORIZONTAL_ALIGNMENT_CENTER)
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(help)
+	return root
+
+
+func _button(text: String) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(300, 52)
+	b.add_theme_font_size_override("font_size", 22)
+	return b
+
+
+# ---------- public API ----------
+func set_hud_visible(on: bool) -> void:
+	_hud_on = on
+	hud.visible = on
+	touch.visible = on and GameState.touch_mode
+	if not on:
+		touch.release_all()
+		hide_prompt()
+		dialogue_box.hide_box()
+		caption_label.text = ""
+
+
+func _on_touch_mode(_on: bool) -> void:
+	touch.visible = _hud_on and GameState.touch_mode
+	if not touch.visible:
+		touch.release_all()
+
+
+func update_player(p: Actor) -> void:
+	hp_bar.max_value = p.max_hp
+	hp_bar.value = p.hp
+	var stamina: float = p.get("stamina")
+	var heat: float = p.get("heat")
+	var over: bool = p.get("overheated")
+	stamina_bar.value = stamina
+	heat_bar.value = heat
+	heat_fill.bg_color = Color(1.0, 0.15, 0.05) if over else Color(1.0, 0.45, 0.1)
+
+
+func clear_party() -> void:
+	for c in party_box.get_children():
+		c.queue_free()
+
+
+func register_party_member(a: Actor) -> void:
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := _label(a.display_name, 15, Color(0.85, 0.92, 0.95))
+	l.custom_minimum_size = Vector2(64, 0)
+	row.add_child(l)
+	var bar := make_bar(Color(0.35, 0.75, 0.45), Vector2(150, 10))
+	bar.max_value = a.max_hp
+	bar.value = a.hp
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(bar)
+	party_box.add_child(row)
+	a.hp_changed.connect(_on_party_hp.bind(bar))
+	a.tree_exiting.connect(row.queue_free)
+
+
+func _on_party_hp(h: float, m: float, bar: ProgressBar) -> void:
+	if is_instance_valid(bar):
+		bar.max_value = m
+		bar.value = h
+
+
+func set_objective(text: String) -> void:
+	objective_label.text = ("Objective: " + text) if text != "" else ""
+
+
+func show_prompt(text: String) -> void:
+	var key := "[USE]" if GameState.touch_mode else "[F]"
+	prompt_label.text = key + "  " + text
+
+
+func hide_prompt() -> void:
+	if prompt_label:
+		prompt_label.text = ""
+
+
+func show_caption(text: String, secs: float = 3.0) -> void:
+	caption_label.text = text
+	_caption_t = secs
+
+
+func toast(text: String, secs: float = 2.5) -> void:
+	toast_label.text = text
+	_toast_t = secs
+
+
+func show_title_card(title: String, subtitle: String) -> void:
+	title_label.text = title
+	subtitle_label.text = subtitle
+	if _title_tween:
+		_title_tween.kill()
+	_title_tween = create_tween()
+	_title_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_title_tween.tween_property(title_root, "modulate:a", 1.0, 0.6)
+	_title_tween.tween_interval(2.4)
+	_title_tween.tween_property(title_root, "modulate:a", 0.0, 0.9)
+
+
+func show_death(on: bool) -> void:
+	death_label.visible = on
+
+
+func fade_to(alpha: float, dur: float) -> void:
+	var tw := create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_property(fade_rect, "color:a", alpha, dur)
+	await tw.finished
+
+
+func set_paused(p: bool) -> void:
+	get_tree().paused = p
+	pause_panel.visible = p
+	if p:
+		touch.release_all()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		_was_captured = false
+	elif _hud_on and not GameState.touch_mode and not OS.has_feature("headless"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _on_save_pressed() -> void:
+	var ok := SaveManager.save_slot(1, GameState.to_save_dict())
+	toast("Game saved" if ok else "Save failed")
+
+
+func _process(delta: float) -> void:
+	if _caption_t > 0.0:
+		_caption_t -= delta
+		if _caption_t <= 0.0:
+			caption_label.text = ""
+	if _toast_t > 0.0:
+		_toast_t -= delta
+		if _toast_t <= 0.0:
+			toast_label.text = ""
+	if not _hud_on or SceneRouter.busy:
+		_was_captured = false
+		return
+	if Input.is_action_just_pressed("pause"):
+		set_paused(not get_tree().paused)
+		return
+	# On the web the browser eats Esc and just drops pointer lock: treat that as pause.
+	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	if _was_captured and not captured and not get_tree().paused and not GameState.touch_mode:
+		set_paused(true)
+	_was_captured = captured

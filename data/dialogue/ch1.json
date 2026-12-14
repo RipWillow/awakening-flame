@@ -1,0 +1,494 @@
+{
+ "_note": "Chapter 1 dialogue, from /workspace/awakening-game/source/book1-full.txt (Chapter 1, sections 1-3). Gabriel's inner monologue is lightly adapted to first person; lines marked source=bridge are short connective lines written for the greybox encounters that the manuscript does not contain.",
+ "conversations": {
+  "ch1_wake": [
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "Tires screamed. A small shape shoved clear. Impact. Then, nothingness."
+   },
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "Then - air, tearing into his lungs like sandpaper. He jolted upright on soft earth, blinking against a light that felt... rendered."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Okay, feels like a high mana density zone from an RPG."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Don't be an idiot, Reyes. Probably just shock."
+   },
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "He looked down at his hands. Wrong. Too smooth, too unscarred. Leaner, tighter... younger. Early twenties?"
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Great. Hit by Truck-kun, reincarnated young in another world. Standard Isekai plotline."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Except there's no helpful status screen, no OP skill list, just... this."
+   },
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "Trees with glowing bark scraped a sky holding two moons and unfamiliar stars. Weird, six-legged critters skittered through iridescent moss."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Get a grip. Concussion. Hallucinations. But it's too real, too detailed. I need data. Survival first."
+   }
+  ],
+  "ch1_stream": [
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "He found a stream and drank cautiously. The water tasted clean, cold, metallic."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "That hum... it feels like Grandfather's relic. That palm-sized lump of dark stone, always cool to the touch."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Did I have it on me when...? Nothing. Of course not."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Coincidence? Or was that thing the reason I'm here? A key? A freaking soul-modem?"
+   }
+  ],
+  "ch1_statues": [
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "A half-buried circle of massive, weathered dragon statues. Four of them."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Okay, giant dragons. Standard fantasy epic checklist, item one. Probably guardians for the first dungeon."
+   },
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "But the engineer in him noted the gap, the deliberate asymmetry. A fifth pedestal sat empty, cracked, scorched black."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Why only four? Bad level design, or is the fifth the secret final boss?"
+   }
+  ],
+  "ch1_whisper": [
+   {
+    "speaker": "???",
+    "kind": "whisper",
+    "text": "The flame remembers."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Cryptic disembodied whisper? Check. Seriously, this reality is hitting way too many tired tropes."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Right. Enough gawking at the scenery like a tourist in a badly written RPG."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "I understand mechanics, systems, stress points. Find shelter. Find people. Find answers. Find coffee, eventually."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Downhill along the stream seems logical."
+   }
+  ],
+  "ch1_pedestal": [
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "It feels... incomplete. Wrong."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Scorched black, and the crack is still warm. Something burned here hot enough to split stone.",
+    "source": "bridge"
+   }
+  ],
+  "ch1_leylines": [
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "Faint lines etched into the earth pulsed with a barely perceptible light, like buried fiber optics carrying data he couldn't read."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Like power conduits in a game. Focus, Reyes. Observation. Deduction."
+   }
+  ],
+  "ch1_wyrm": [
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Six-legged critters were one thing. Those are made of live current... and they've noticed me.",
+    "source": "bridge"
+   }
+  ],
+  "ch1_surge_seen": [
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "The air shimmered. Ahead, reality seemed to buckle around a cluster of waist-high crystalline rocks. The hum spiked into an angry, discordant whine - and a sharp cry of pain."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Not your problem."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "But that cry sounded genuinely desperate. Damn it."
+   },
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "A young woman knelt near the epicenter: field coat, vials and pouches strapped to her belt, one hand tracing glowing symbols, the other gripping a device that sparked erratically. Crackling blue barriers slammed her back."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Okay, looks like a localized containment field failure. Energy spikes, uncontrolled arcing... something's overloading."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "The energy originates from the largest crystal, arcing to the smaller ones. Could I disrupt the flow? Ground it somehow?"
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "No rubber boots, no grounding wire... but maybe..."
+   }
+  ],
+  "ch1_crystal_nobranch": [
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Bare hands on a live arc? No. I need something heavy and wet to ground it. The stream bank...",
+    "source": "bridge"
+   }
+  ],
+  "ch1_branch": [
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "A heavy, waterlogged branch, thick as his arm. It felt solid. Real."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Worth a shot. Better than standing here watching someone get potentially vaporized by... whatever this is."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Wait for a momentary lull in the blue crackling, then ram the wet end hard against the base of the main crystal."
+   }
+  ],
+  "ch1_aeryn": [
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "The whine spiked to an ear-splitting shriek, the blue fields flared blindingly bright, and then collapsed inward with a sound like shattering glass."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "say",
+    "text": "Hey! You alright?"
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "I... yes. Thank you. That was... unexpectedly effective. And non-standard."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "The ley-field overloaded. Shouldn't happen this far from a primary conduit."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "say",
+    "text": "Ley-field? Right. Look, lady, I have no idea what you're talking about. I just woke up here. Where exactly is here?"
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "You... woke up here? You're not Vanguard? Not from a local hold?"
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "You're in the outer territories of the Gearhollow Prefecture, under Arcane Vanguard jurisdiction."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "Are you injured? Disoriented? Hold still."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "say",
+    "text": "Whoa, hey! What are you doing?"
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "Minor restorative cantrip. Standard field procedure for exposure to raw arcane energy."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "say",
+    "text": "Right. Magic. Look, thanks for the... cantrip. I'm Gabriel."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "Aeryn Valehart, Field Scholar."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "It is... unusual to find someone out here with no affiliation. And even more unusual for someone seemingly non-attuned to disrupt a Class Three ley surge with... a wet stick."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "My instruments didn't even register a counter-spell."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "say",
+    "text": "Just saw where the energy was focused. Seemed logical to break the circuit."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "Logical. An interesting approach."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "These nodes have been unusually volatile lately. I was sent to place a stabilizing ward. Clearly, it needs recalibration."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "I need to report this. Gearhollow is that way, but there's an outpost nearer. It would be safer for you to come with me."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "say",
+    "text": "Lead the way, Scholar. Try not to get us vaporized again."
+   }
+  ],
+  "ch1_conduits": [
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "Think of them like power lines. They channel ambient arcane energy, regulated from hubs like Gearhollow, to power settlements and devices. Usually, they're perfectly stable."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "say",
+    "text": "Usually. And when they're not, they try to squash people like bugs?"
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "The design isn't bad, structurally sound. But the containment's leaky. Back home, something running this hot would trigger alarms."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "An overload is rare. Especially a spontaneous one like that node back there. It suggests a wider instability."
+   }
+  ],
+  "ch1_sentinel": [
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "Wait - a Voltstalker Sentinel, out here? The surge must have drawn it off the conduit.",
+    "source": "bridge"
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "It phases in and out. Strike when it's solid - I'll keep you standing.",
+    "source": "bridge"
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Phasing enemy with a vulnerability window. Of course it is.",
+    "source": "bridge"
+   }
+  ],
+  "ch1_after_sentinel": [
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "That should not have been this far from a primary conduit. Command needs to know.",
+    "source": "bridge"
+   }
+  ],
+  "ch1_meet": [
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "Around a bend in the path stood two figures, clearly Vanguard personnel: a solidly built man with a rune-etched hammer and a complex gauntlet, and a taller woman in sleek armor that shimmered faintly blue, holding a staff like spun glass and polished brass."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Okay, the pragmatic frontline engineer/tank type and the high-spec mage/glass cannon have arrived. Hope they have better gear than... well, than my distinct lack of gear."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "Will! Elira! Your patrol timing is fortunate."
+   },
+   {
+    "speaker": "Will",
+    "kind": "say",
+    "text": "Aeryn. Trouble? Your signal was clipped."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "A Class Three ley surge at the waypoint node. It destabilized suddenly. I was caught in the feedback loop."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "This is... Gabriel. He appeared just before the surge and managed to disrupt the matrix."
+   },
+   {
+    "speaker": "Will",
+    "kind": "say",
+    "text": "Disrupted it? How?"
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "say",
+    "text": "With a wet stick, apparently."
+   },
+   {
+    "speaker": "Will",
+    "kind": "say",
+    "text": "Right. Logical. Any injuries?"
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "Minor residual shock. Gabriel requires assessment, he claims to have woken up near the surge site with no memory of arriving."
+   },
+   {
+    "speaker": "Elira",
+    "kind": "say",
+    "text": "A spontaneous surge? Here? Fascinating. The harmonic resonance must have been significantly agitated. Did you record the decay signature, Aeryn?"
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "My scanner was damaged."
+   },
+   {
+    "speaker": "Elira",
+    "kind": "say",
+    "text": "Amateurs."
+   },
+   {
+    "speaker": "Elira",
+    "kind": "say",
+    "text": "So, you applied kinetic force to an active arcane matrix? How... novel. Did you perceive the energy flows, or was it merely instinct?"
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "say",
+    "text": "Instinct, luck, whatever. It worked."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "thought",
+    "text": "Compared to her, I feel like a level 1 character stumbling into a high-level raid lobby."
+   },
+   {
+    "speaker": "Will",
+    "kind": "say",
+    "text": "Regardless, standard procedure applies. An unknown individual appearing near an anomaly requires escort to the nearest secure facility for debriefing."
+   },
+   {
+    "speaker": "Will",
+    "kind": "say",
+    "text": "We've had similar, smaller fluctuations reported along this entire sector today. Command wants eyes on it. We'll take him to Kappa-9."
+   },
+   {
+    "speaker": "Aeryn",
+    "kind": "say",
+    "text": "Kappa-9 outpost? Agreed. It's the most equipped facility this side of the city proper. They can help you there. Get you registered, figure out what happened."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "say",
+    "text": "Registered? Sounds bureaucratic."
+   },
+   {
+    "speaker": "Will",
+    "kind": "say",
+    "text": "It is. But necessary. Keeps things orderly. Thornevale. William Thornevale, Field Engineer."
+   },
+   {
+    "speaker": "Elira",
+    "kind": "say",
+    "text": "Lady Elira Voss, Battle Arcanist."
+   },
+   {
+    "speaker": "Gabriel",
+    "kind": "say",
+    "text": "Gabriel. Just Gabriel."
+   },
+   {
+    "speaker": "Will",
+    "kind": "say",
+    "text": "Right then, Gabriel-Just-Gabriel. Stick with us, try not to touch anything that glows erratically, and we'll get you processed at Kappa-9."
+   }
+  ],
+  "ch1_depart": [
+   {
+    "speaker": "",
+    "kind": "narration",
+    "text": "Elira sniffed lightly but fell into step beside Will, already murmuring about potential cascade failures in the secondary ley conduits. Aeryn gave Gabriel a small, encouraging smile. He hesitated for only a second before following."
+   }
+  ]
+ }
+}

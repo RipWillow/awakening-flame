@@ -1,0 +1,18 @@
+{
+ "chapters": {
+  "ch1": {
+   "title": "Chapter 1: Echoes in the Ash",
+   "subtitle": "The Ashen Wilds",
+   "scene": "res://chapters/ch1/ch1_echoes_in_the_ash.tscn",
+   "dialogue": "res://data/dialogue/ch1.json",
+   "next": "ch2"
+  },
+  "ch2": {
+   "title": "Chapter 2: The Logic of Ley Lines",
+   "subtitle": "Conduit road (M1 stub - built in M2)",
+   "scene": "res://chapters/ch2/ch2_logic_of_ley_lines.tscn",
+   "dialogue": "res://data/dialogue/ch2.json",
+   "next": ""
+  }
+ }
+}

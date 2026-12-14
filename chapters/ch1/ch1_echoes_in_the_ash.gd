@@ -1,0 +1,697 @@
+extends ChapterBase
+## Chapter 1: "Echoes in the Ash" (greybox).
+## Beats (manuscript Ch 1, sections 1-3):
+##   wake in the Ashen Wilds -> stream (relic memory) -> dragon stone circle: four statues, the
+##   empty scorched 5th pedestal, "The flame remembers." -> ley lines in the earth (Ley Wyrmling
+##   pack, added encounter) -> Class Three ley surge: Aeryn caged; fetch the waterlogged branch and
+##   ram it into the main crystal during a lull -> conduit path with Aeryn (Voltstalker Sentinel,
+##   added encounter) -> meet Will and Elira -> head for Kappa-9 (loads Chapter 2).
+## Layout runs north along -Z, about 46 m wide and 185 m long.
+
+const KENNEY := "res://assets/kenney/nature/"
+const CIRCLE_CENTER := Vector3(-2, 0, -42)
+const AERYN_POS := Vector3(-4, 0, -92)
+const CRYSTAL_POS := Vector3(-0.9, 0, -91.2)
+const BRANCH_POS := Vector3(7.4, 0, -83.0)
+const STREAM := [Vector3(9, 0, 14), Vector3(9, 0, 4), Vector3(10, 0, -20), Vector3(7, 0, -45), Vector3(12, 0, -70), Vector3(9.5, 0, -84), Vector3(14, 0, -100), Vector3(16, 0, -130), Vector3(18, 0, -175)]
+const PATH := [Vector3(0, 0, 8), Vector3(-1, 0, -30), Vector3(-2, 0, -42), Vector3(2, 0, -58), Vector3(3, 0, -75), Vector3(0, 0, -96), Vector3(0, 0, -150), Vector3(0, 0, -172)]
+
+var surge_spiking: bool = true
+var _surge_t: float = 0.0
+var _cage: MeshInstance3D = null
+var _cage_body: StaticBody3D = null
+var _cage_mat: StandardMaterial3D = null
+var _surge_light: OmniLight3D = null
+var _arcs: Array[MeshInstance3D] = []
+var _crystal_mat: StandardMaterial3D = null
+var _branch_prop: Node3D = null
+var _branch_interact: Interactable = null
+var _crystal_interact: Interactable = null
+var _stuck_branch: Node3D = null
+var _gate: StaticBody3D = null
+var _ember_light: OmniLight3D = null
+var _vein_mat: StandardMaterial3D = null
+var _cable_mat: StandardMaterial3D = null
+var _time: float = 0.0
+var _wyrm_active: bool = false
+var _sentinel_active: bool = false
+var _meeting: bool = false
+var _rescuing: bool = false
+var _zap_count: int = 0
+
+
+func _init() -> void:
+	chapter_id = "ch1"
+
+
+# =====================================================================
+# Level construction
+# =====================================================================
+func build_level() -> void:
+	setup_environment({
+		"top_color": Color(0.015, 0.035, 0.06),
+		"horizon_color": Color(0.1, 0.2, 0.22),
+		"ambient": Color(0.3, 0.42, 0.48),
+		"ambient_energy": 0.75,
+		"fog_color": Color(0.11, 0.19, 0.21),
+		"fog_density": 0.022,
+		"moon_color": Color(0.72, 0.82, 1.0),
+		"moon_energy": 0.65,
+	})
+	register_checkpoint("start", Vector3(0, 0, 6), 0.0)
+	register_checkpoint("stone_circle", CIRCLE_CENTER + Vector3(0, 0, 11), 0.0)
+	register_checkpoint("ley_lines", Vector3(3, 0, -62), 0.0)
+	register_checkpoint("surge_site", Vector3(1.5, 0, -97), 0.0)
+	register_checkpoint("conduit_path", Vector3(0, 0, -133), 0.0)
+	register_checkpoint("meeting", Vector3(0, 0, -148), 0.0)
+	_build_terrain()
+	_build_stream()
+	_build_forest_and_props()
+	_build_stone_circle()
+	_build_ley_veins()
+	_build_surge_site()
+	_build_conduits()
+	_build_critters()
+	_build_triggers()
+	spawn_companion("aeryn", AERYN_POS, -PI * 0.5, false)
+	spawn_companion("will", Vector3(-1.2, 0, -153), PI, false)
+	spawn_companion("elira", Vector3(1.5, 0, -153.6), PI, false)
+	var aeryn: Companion = companions["aeryn"]
+	aeryn.visual.scale = Vector3(1.0, 0.7, 1.0)  # kneeling inside the cage
+	if _cage_body != null:
+		aeryn.add_collision_exception_with(_cage_body)  # don't get pushed out of the cage
+
+
+func _build_terrain() -> void:
+	var gm := ShaderMaterial.new()
+	gm.shader = GROUND_SHADER
+	add_box(Vector3(0, -0.5, -80), Vector3(60, 1.0, 200), gm, true)
+	add_wall(Vector3(-23.5, 4, -80), Vector3(1, 10, 200))
+	add_wall(Vector3(23.5, 4, -80), Vector3(1, 10, 200))
+	add_wall(Vector3(0, 4, 15), Vector3(60, 10, 1))
+	add_wall(Vector3(0, 4, -176), Vector3(60, 10, 1))
+	var path_m := mat("path", Color(0.25, 0.23, 0.2), 1.0)
+	for i in PATH.size() - 1:
+		add_strip(PATH[i], PATH[i + 1], 2.6, path_m, 0.0)
+
+
+func _build_stream() -> void:
+	var water := mat("water", Color(0.1, 0.24, 0.3, 0.82), 0.08, Color(0.15, 0.5, 0.55), 0.25, 0.2)
+	for i in STREAM.size() - 1:
+		add_strip(STREAM[i], STREAM[i + 1], 2.4, water, 0.005)
+
+
+func _dist_to_polyline(p: Vector3, pts: Array) -> float:
+	var best := INF
+	for i in pts.size() - 1:
+		var a: Vector3 = pts[i]
+		var b: Vector3 = pts[i + 1]
+		var ab := Vector2(b.x - a.x, b.z - a.z)
+		var ap := Vector2(p.x - a.x, p.z - a.z)
+		var t := clampf(ap.dot(ab) / maxf(ab.length_squared(), 0.0001), 0.0, 1.0)
+		best = minf(best, (ap - ab * t).length())
+	return best
+
+
+func _clear_of_landmarks(p: Vector3) -> bool:
+	if _dist_to_polyline(p, PATH) < 5.0 or _dist_to_polyline(p, STREAM) < 3.0:
+		return false
+	for k in [[CIRCLE_CENTER, 13.0], [AERYN_POS, 9.0], [Vector3(0, 0, -150), 8.0], [Vector3(0, 0, 4), 6.0], [Vector3(3, 0, -68), 8.0], [Vector3(0, 0, -126), 9.0]]:
+		var c: Vector3 = k[0]
+		if Vector2(p.x - c.x, p.z - c.z).length() < float(k[1]):
+			return false
+	return true
+
+
+func _build_forest_and_props() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1337
+	var pts: Array = []
+	var z := 13.0
+	while z > -174.0:
+		for side in [-1.0, 1.0]:
+			var p := Vector3(side * rng.randf_range(15.0, 22.0), 0, z + rng.randf_range(-1.2, 1.2))
+			if _dist_to_polyline(p, STREAM) > 3.0:
+				pts.append(Vector4(p.x, p.z, rng.randf_range(0.8, 1.35), rng.randf() * TAU))
+		z -= 3.6
+	var tries := 0
+	var interior := 0
+	while interior < 46 and tries < 600:
+		tries += 1
+		var p := Vector3(rng.randf_range(-14.0, 14.0), 0, rng.randf_range(10.0, -170.0))
+		if _clear_of_landmarks(p):
+			pts.append(Vector4(p.x, p.z, rng.randf_range(0.7, 1.2), rng.randf() * TAU))
+			interior += 1
+	add_forest(pts, Color(0.06, 0.13, 0.13))
+	# Kenney CC0 rocks, stumps, bushes; phosphorescent fungi get an emissive override.
+	var rocks := ["rock_largeA", "rock_largeB", "rock_largeC", "rock_largeD", "rock_largeE", "rock_largeF", "rock_tallA", "rock_tallB", "stone_largeA", "stone_largeB"]
+	var placed := 0
+	tries = 0
+	while placed < 28 and tries < 400:
+		tries += 1
+		var p := Vector3(rng.randf_range(-20.0, 20.0), 0, rng.randf_range(10.0, -170.0))
+		if not _clear_of_landmarks(p):
+			continue
+		var s := rng.randf_range(2.0, 4.0)
+		add_prop(KENNEY + str(rocks[rng.randi() % rocks.size()]) + ".glb", p, s, rng.randf() * TAU, 0.45 * s, 2.0 * s)
+		placed += 1
+	var fungus := mat("fungus", Color(0.3, 0.8, 0.75), 0.6, Color(0.25, 1.0, 0.85), 2.2)
+	var fungus_spots := [Vector3(-4, 0, 1), Vector3(4.5, 0, -6), Vector3(-6, 0, -20), Vector3(5, 0, -33), Vector3(-9, 0, -52), Vector3(7, 0, -62), Vector3(-7, 0, -80), Vector3(5, 0, -108), Vector3(-6, 0, -138), Vector3(6, 0, -158)]
+	for p in fungus_spots:
+		add_prop(KENNEY + ("mushroom_tanGroup.glb" if rng.randf() < 0.5 else "mushroom_redGroup.glb"), p, 2.2, rng.randf() * TAU, 0.0, 0.0, fungus)
+	for i in 3:
+		add_omni(fungus_spots[i * 3] + Vector3(0, 0.6, 0), Color(0.3, 1.0, 0.85), 0.8, 5.0)
+	var bush := mat("bush", Color(0.1, 0.2, 0.19), 1.0)
+	for i in 22:
+		var p := Vector3(rng.randf_range(-18.0, 18.0), 0, rng.randf_range(10.0, -170.0))
+		if _clear_of_landmarks(p):
+			add_prop(KENNEY + ("plant_bushLarge.glb" if i % 2 == 0 else "grass_leafsLarge.glb"), p, rng.randf_range(2.0, 3.0), rng.randf() * TAU, 0.0, 0.0, bush)
+	add_prop(KENNEY + "stump_oldTall.glb", Vector3(-5, 0, 4), 2.4, 0.4, 0.5, 1.5)
+	add_prop(KENNEY + "log_large.glb", Vector3(5.5, 0, 9), 2.2, 1.2, 0.0, 0.0)
+
+
+func _build_stone_circle() -> void:
+	var stone := mat("stone", Color(0.4, 0.41, 0.39), 0.95)
+	var floor_m := mat("circle_floor", Color(0.27, 0.27, 0.26), 1.0)
+	var scorched := mat("scorched", Color(0.05, 0.04, 0.035), 1.0, Color(1.0, 0.35, 0.08), 0.12)
+	add_cyl(CIRCLE_CENTER + Vector3(0, 0.03, 0), 10.5, 0.06, floor_m, false, 32)
+	for i in 5:
+		var a := -PI * 0.5 + i * TAU / 5.0
+		var p := CIRCLE_CENTER + Vector3(cos(a), 0, sin(a)) * 8.0
+		var to_c := CIRCLE_CENTER - p
+		var face := atan2(-to_c.x, -to_c.z)
+		if i == 0:
+			add_cyl(p + Vector3(0, 0.6, 0), 1.5, 1.2, scorched, true, 10)
+			add_box(p + Vector3(0, 1.21, 0), Vector3(0.12, 0.03, 2.6), mat("crack", Color(0.9, 0.3, 0.05), 1.0, Color(1.0, 0.4, 0.1), 2.5), false, 0.6)
+			add_box(p + Vector3(0.4, 1.21, 0.3), Vector3(0.08, 0.03, 1.2), mat("crack", Color.BLACK), false, -0.4)
+			add_embers(p + Vector3(0, 1.4, 0), Vector3(1.0, 0.2, 1.0), Color(1.0, 0.5, 0.15), 22)
+			_ember_light = add_omni(p + Vector3(0, 1.8, 0), Color(1.0, 0.45, 0.15), 1.2, 7.0)
+			add_interactable(p, "Examine the empty pedestal", 3.2, _on_pedestal)
+		else:
+			add_cyl(p + Vector3(0, 0.6, 0), 1.5, 1.2, stone, true, 10)
+			_build_dragon(p + Vector3(0, 1.2, 0), face, stone)
+	# half-buried feel: rubble and tilted slabs around the ring
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for i in 10:
+		var a := rng.randf() * TAU
+		var p := CIRCLE_CENTER + Vector3(cos(a), 0, sin(a)) * rng.randf_range(10.5, 12.5)
+		add_box(p + Vector3(0, 0.25, 0), Vector3(rng.randf_range(0.6, 1.6), rng.randf_range(0.4, 0.9), rng.randf_range(0.6, 1.4)), stone, true, rng.randf() * TAU)
+
+
+func _part(root: Node3D, mesh: Mesh, pos: Vector3, rot: Vector3, m: Material) -> void:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = m
+	mi.position = pos
+	mi.rotation = rot
+	root.add_child(mi)
+
+
+func _bx(x: float, y: float, z: float) -> BoxMesh:
+	var b := BoxMesh.new()
+	b.size = Vector3(x, y, z)
+	return b
+
+
+func _cy(top: float, bot: float, h: float) -> CylinderMesh:
+	var c := CylinderMesh.new()
+	c.top_radius = top
+	c.bottom_radius = bot
+	c.height = h
+	c.radial_segments = 8
+	c.rings = 1
+	return c
+
+
+## Weathered dragon statue built from primitives, facing local -Z.
+func _build_dragon(base: Vector3, yaw: float, m: Material) -> void:
+	var root := Node3D.new()
+	root.position = base
+	root.rotation.y = yaw
+	add_child(root)
+	_part(root, _bx(1.3, 1.0, 2.2), Vector3(0, 0.8, 0.3), Vector3.ZERO, m)
+	for sx in [-1.0, 1.0]:
+		_part(root, _bx(0.3, 0.9, 0.3), Vector3(0.45 * sx, 0.45, -0.6), Vector3.ZERO, m)
+		_part(root, _bx(0.38, 0.8, 0.55), Vector3(0.55 * sx, 0.4, 0.95), Vector3.ZERO, m)
+		_part(root, _bx(0.08, 1.9, 1.7), Vector3(0.78 * sx, 2.0, 0.45), Vector3(0.2, 0, -0.45 * sx), m)
+		_part(root, _cy(0.0, 0.08, 0.6), Vector3(0.2 * sx, 3.25, -1.15), Vector3(0.7, 0, 0), m)
+	_part(root, _bx(1.1, 1.0, 0.9), Vector3(0, 1.25, -0.6), Vector3(0.3, 0, 0), m)
+	_part(root, _cy(0.22, 0.32, 1.6), Vector3(0, 2.05, -0.95), Vector3(-0.5, 0, 0), m)
+	_part(root, _bx(0.6, 0.55, 1.0), Vector3(0, 2.85, -1.45), Vector3.ZERO, m)
+	_part(root, _bx(0.42, 0.34, 0.6), Vector3(0, 2.74, -2.05), Vector3.ZERO, m)
+	_part(root, _cy(0.05, 0.3, 2.2), Vector3(0, 0.45, 2.1), Vector3(1.35, 0, 0), m)
+
+
+func _build_ley_veins() -> void:
+	_vein_mat = mat("vein", Color(0.15, 0.6, 0.6), 0.5, Color(0.2, 0.95, 0.9), 1.4)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 99
+	var p := Vector3(-14, 0, -50)
+	for i in 14:
+		var q := p + Vector3(rng.randf_range(1.5, 3.5), 0, rng.randf_range(-1.5, -3.0))
+		add_strip(p, q, 0.12, _vein_mat, 0.01)
+		p = q
+	p = Vector3(16, 0, -52)
+	for i in 12:
+		var q := p + Vector3(rng.randf_range(-3.5, -1.5), 0, rng.randf_range(-1.5, -3.0))
+		add_strip(p, q, 0.12, _vein_mat, 0.01)
+		p = q
+
+
+func _build_surge_site() -> void:
+	_crystal_mat = mat("crystal", Color(0.35, 0.6, 0.95), 0.15, Color(0.3, 0.6, 1.0), 1.8)
+	var main := add_cyl(CRYSTAL_POS + Vector3(0, 1.3, 0), 0.45, 2.6, _crystal_mat, true, 6, 0.08)
+	main.rotation.z = 0.12
+	add_cyl(CRYSTAL_POS + Vector3(0.5, 0.8, 0.3), 0.28, 1.6, _crystal_mat, false, 6, 0.05)
+	add_cyl(CRYSTAL_POS + Vector3(-0.3, 0.7, 0.45), 0.22, 1.4, _crystal_mat, false, 6, 0.04)
+	var tips: Array[Vector3] = []
+	for i in 5:
+		var a := PI * 0.35 + i * (PI * 1.3 / 4.0)  # ring on the far side from the main crystal
+		var p := AERYN_POS + Vector3(cos(a), 0, sin(a)) * 2.4
+		var h := 0.9 + 0.1 * i
+		add_cyl(p + Vector3(0, h * 0.5, 0), 0.22, h, _crystal_mat, true, 6, 0.04)
+		tips.append(p + Vector3(0, h, 0))
+	_cage_mat = Combat.unshaded(Color(0.4, 0.7, 1.0, 0.35), true)
+	_cage_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_cage = MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 1.7
+	cm.bottom_radius = 1.7
+	cm.height = 2.6
+	cm.radial_segments = 24
+	cm.rings = 1
+	_cage.mesh = cm
+	_cage.material_override = _cage_mat
+	_cage.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_cage.position = AERYN_POS + Vector3(0, 1.3, 0)
+	add_child(_cage)
+	_cage_body = StaticBody3D.new()
+	_cage_body.collision_layer = Actor.LAYER_WORLD
+	_cage_body.position = AERYN_POS + Vector3(0, 1.5, 0)
+	var cs := CollisionShape3D.new()
+	var sh := CylinderShape3D.new()
+	sh.radius = 1.8
+	sh.height = 3.0
+	cs.shape = sh
+	_cage_body.add_child(cs)
+	add_child(_cage_body)
+	var arc_m := Combat.unshaded(Color(0.6, 0.85, 1.0, 0.9), true)
+	var top := CRYSTAL_POS + Vector3(0.1, 2.5, 0)
+	for t in tips:
+		_arcs.append(add_beam(top, t, 0.05, arc_m))
+	_arcs.append(add_beam(top, AERYN_POS + Vector3(0, 2.6, 0), 0.06, arc_m))
+	_surge_light = add_omni(AERYN_POS + Vector3(0, 1.8, 0), Color(0.4, 0.65, 1.0), 3.0, 11.0)
+	# the waterlogged branch on the stream bank
+	var wet := mat("wet_wood", Color(0.13, 0.1, 0.08), 0.15, Color.BLACK, 0.0, 0.1)
+	_branch_prop = add_prop(KENNEY + "log.glb", BRANCH_POS, 1.5, 0.7, 0.0, 0.0, wet)
+	_branch_interact = add_interactable(BRANCH_POS, "Take the waterlogged branch", 2.4, _on_branch)
+	_crystal_interact = add_interactable(CRYSTAL_POS, "Examine the main crystal", 2.9, _on_crystal)
+	# gate: can't leave the surge site until Aeryn is free
+	_gate = StaticBody3D.new()
+	_gate.collision_layer = Actor.LAYER_WORLD
+	_gate.position = Vector3(0, 3, -101.5)
+	var gcs := CollisionShape3D.new()
+	var gsh := BoxShape3D.new()
+	gsh.size = Vector3(48, 8, 1)
+	gcs.shape = gsh
+	_gate.add_child(gcs)
+	add_child(_gate)
+
+
+func _build_conduits() -> void:
+	var pylon_m := mat("pylon", Color(0.36, 0.32, 0.26), 0.6, Color.BLACK, 0.0, 0.5)
+	_cable_mat = mat("cable", Color(0.2, 0.7, 0.7), 0.4, Color(0.25, 0.95, 0.9), 2.0)
+	var prev: Array = [null, null]
+	var z := -104.0
+	while z >= -160.0:
+		for si in 2:
+			var x := -4.5 if si == 0 else 4.5
+			var base := Vector3(x, 0, z)
+			add_box(base + Vector3(0, 1.6, 0), Vector3(0.5, 3.2, 0.5), pylon_m, true)
+			add_box(base + Vector3(0, 3.3, 0), Vector3(0.9, 0.3, 0.9), pylon_m, false)
+			add_box(base + Vector3(0, 2.4, 0), Vector3(0.56, 0.1, 0.56), _cable_mat, false)
+			var top := base + Vector3(0, 3.1, 0)
+			if prev[si] != null:
+				var sag := ((prev[si] as Vector3) + top) * 0.5 + Vector3(0, -0.5, 0)
+				add_beam(prev[si], sag, 0.07, _cable_mat)
+				add_beam(sag, top, 0.07, _cable_mat)
+			prev[si] = top
+		z -= 10.0
+
+
+func _build_critters() -> void:
+	var script := load("res://world/critter.gd") as Script
+	for p in [Vector3(-3, 0, -2), Vector3(3, 0, -4), Vector3(-2, 0, -12), Vector3(5, 0, -24), Vector3(-6, 0, -30), Vector3(4, 0, -35)]:
+		var c := Node3D.new()
+		c.set_script(script)
+		c.position = p
+		add_child(c)
+
+
+func _build_triggers() -> void:
+	add_trigger(Vector3(7, 1, -13), Vector3(12, 4, 8), _on_stream)
+	add_trigger(CIRCLE_CENTER + Vector3(0, 1, 0), Vector3(18, 4, 18), _on_circle)
+	add_trigger(Vector3(0, 1, -52), Vector3(48, 4, 3), _on_veins)
+	add_trigger(Vector3(0, 1, -59), Vector3(48, 4, 3), _on_wyrm_ambush, false)
+	add_trigger(Vector3(0, 1, -78.5), Vector3(48, 4, 3), _on_surge_seen, false)
+	add_trigger(Vector3(0, 1, -99.5), Vector3(48, 4, 2), _on_gate_touch, false)
+	add_trigger(Vector3(0, 1, -106), Vector3(48, 4, 3), _on_conduits, false)
+	add_trigger(Vector3(0, 1, -116), Vector3(48, 4, 3), _on_sentinel, false)
+	add_trigger(Vector3(0, 1, -143), Vector3(48, 4, 3), _on_meet, false)
+	add_trigger(Vector3(0, 1, -167), Vector3(48, 4, 3), _on_exit, false)
+
+
+# =====================================================================
+# State / flow
+# =====================================================================
+func restore_state() -> void:
+	if GameState.has_flag("has_branch"):
+		_branch_prop.visible = false
+		_branch_interact.enabled = false
+	if GameState.has_flag("aeryn_rescued"):
+		_collapse_surge(true)
+		join_party("aeryn")
+	if GameState.has_flag("met_will_elira"):
+		join_party("will")
+		join_party("elira")
+	place_party_near_player()
+
+
+func begin() -> void:
+	if not GameState.has_flag("ch1_woke"):
+		GameState.set_flag("ch1_woke")
+		set_objective("")
+		var ok: bool = await Dialogue.play("ch1_wake")
+		if not ok:
+			return
+		reach_checkpoint("start", false)
+		if GameState.touch_mode:
+			UI.show_caption("Left thumb: move.  Drag right side: look.  ATK attack, FIRE cast, DODGE roll, USE interact.", 7.0)
+		else:
+			UI.show_caption("WASD move - click to grab the mouse, then look - Left click attack (combo) - Q fire-cast - Space dodge - F interact - Esc pause", 7.0)
+	refresh_objective()
+
+
+func refresh_objective() -> void:
+	if GameState.has_flag("met_will_elira"):
+		set_objective("Head down the path toward Outpost Kappa-9", Vector3(0, 0, -167))
+	elif GameState.has_flag("sentinel_cleared"):
+		set_objective("Follow the conduit path", Vector3(0, 0, -150))
+	elif _sentinel_active:
+		set_objective("Defeat the Voltstalker Sentinel - strike when it's solid")
+	elif GameState.has_flag("aeryn_rescued"):
+		set_objective("Follow the conduit path with Aeryn", Vector3(0, 0, -118))
+	elif GameState.has_flag("has_branch"):
+		set_objective("Ram the branch into the main crystal - wait for a lull in the surge", CRYSTAL_POS)
+	elif GameState.has_flag("surge_seen"):
+		set_objective("Find something to break the circuit (the stream bank?)", BRANCH_POS)
+	elif _wyrm_active:
+		set_objective("Fight off the Ley Wyrmlings")
+	elif GameState.has_flag("wyrm_a_cleared"):
+		set_objective("Follow the stream downhill", Vector3(3, 0, -78))
+	elif GameState.has_flag("statues_seen"):
+		set_objective("Follow the stream downhill", Vector3(3, 0, -58))
+	elif GameState.has_flag("stream_found"):
+		set_objective("Climb the low ridge ahead", CIRCLE_CENTER)
+	else:
+		set_objective("Get your bearings - find water", Vector3(8, 0, -13))
+
+
+func _on_stream() -> void:
+	if GameState.has_flag("stream_found"):
+		return
+	GameState.set_flag("stream_found")
+	await Dialogue.play("ch1_stream")
+	refresh_objective()
+
+
+func _on_circle() -> void:
+	if GameState.has_flag("statues_seen"):
+		return
+	GameState.set_flag("statues_seen")
+	var ok: bool = await Dialogue.play("ch1_statues")
+	if not ok:
+		return
+	if _ember_light:
+		_ember_light.light_energy = 6.0
+	camera_rig.shake(0.35)
+	ok = await Dialogue.play("ch1_whisper")
+	if not ok:
+		return
+	reach_checkpoint("stone_circle")
+	refresh_objective()
+
+
+func _on_pedestal(_by: Node) -> void:
+	Dialogue.play("ch1_pedestal")
+
+
+func _on_veins() -> void:
+	if GameState.has_flag("veins_seen"):
+		return
+	GameState.set_flag("veins_seen")
+	Dialogue.play("ch1_leylines")
+
+
+func _on_wyrm_ambush() -> void:
+	if GameState.has_flag("wyrm_a_cleared") or _wyrm_active:
+		return
+	_wyrm_active = true
+	var ok: bool = await Dialogue.play("ch1_wyrm")
+	if not ok:
+		return
+	refresh_objective()
+	start_encounter([
+		["ley_wyrmling", Vector3(0, 0, -67)],
+		["ley_wyrmling", Vector3(6, 0, -69)],
+		["ley_wyrmling", Vector3(3, 0, -73)],
+	], _on_wyrm_cleared)
+
+
+func _on_wyrm_cleared() -> void:
+	_wyrm_active = false
+	GameState.set_flag("wyrm_a_cleared")
+	UI.show_caption("Gabriel: Living static. Wonderful. Note to self: this world bites.", 3.0)
+	reach_checkpoint("ley_lines")
+	refresh_objective()
+
+
+func _on_surge_seen() -> void:
+	if GameState.has_flag("surge_seen") or GameState.has_flag("aeryn_rescued"):
+		return
+	GameState.set_flag("surge_seen")
+	camera_rig.look_toward(AERYN_POS)
+	await Dialogue.play("ch1_surge_seen")
+	refresh_objective()
+
+
+func _on_branch(_by: Node) -> void:
+	if GameState.has_flag("has_branch"):
+		return
+	GameState.set_flag("has_branch")
+	_branch_prop.visible = false
+	_branch_interact.enabled = false
+	await Dialogue.play("ch1_branch")
+	refresh_objective()
+
+
+func _on_crystal(_by: Node) -> void:
+	if GameState.has_flag("aeryn_rescued") or _rescuing or Dialogue.active:
+		return
+	if not GameState.has_flag("has_branch"):
+		Dialogue.play("ch1_crystal_nobranch")
+		return
+	if surge_spiking:
+		_zap_count += 1
+		player.take_damage(12.0, _crystal_interact, 9.0)
+		camera_rig.shake(0.6)
+		Combat.spawn_burst(self, CRYSTAL_POS + Vector3(0, 1.5, 0), Color(0.6, 0.85, 1.0), 24, 6.0)
+		UI.show_caption("Gabriel: Ow - live arc! Wait for the lull in the crackling. Timing, Reyes.", 3.0)
+		return
+	_rescue()
+
+
+func _rescue() -> void:
+	_rescuing = true
+	GameState.set_flag("aeryn_rescued")
+	_crystal_interact.enabled = false
+	_collapse_surge(false)
+	camera_rig.look_toward(AERYN_POS)
+	await get_tree().create_timer(0.9).timeout
+	var aeryn: Companion = companions["aeryn"]
+	aeryn.visual.scale = Vector3.ONE
+	aeryn.face_now(player.global_position - aeryn.global_position)
+	var ok: bool = await Dialogue.play("ch1_aeryn")
+	if not ok:
+		return
+	player.heal(player.max_hp)
+	Combat.spawn_burst(self, player.global_position + Vector3(0, 1, 0), Color(0.9, 1.0, 0.95), 20, 2.0)
+	join_party("aeryn")
+	reach_checkpoint("surge_site")
+	_rescuing = false
+	refresh_objective()
+
+
+func _collapse_surge(instant: bool) -> void:
+	if _cage != null:
+		_cage.queue_free()
+		_cage = null
+	if _cage_body != null:
+		_cage_body.queue_free()
+		_cage_body = null
+	if _gate != null:
+		_gate.queue_free()
+		_gate = null
+	for a in _arcs:
+		a.visible = false
+	_crystal_mat.emission_energy_multiplier = 0.25
+	_crystal_interact.enabled = false
+	_surge_light.light_energy = 0.4
+	# the branch stays jammed against the crystal's base
+	_stuck_branch = add_prop(KENNEY + "log.glb", CRYSTAL_POS + Vector3(1.1, 0.25, 0.2), 1.5, 0.3, 0.0, 0.0, mat("wet_wood", Color.BLACK))
+	if _stuck_branch:
+		_stuck_branch.rotation.z = 0.35
+	if not instant:
+		Combat.spawn_burst(self, AERYN_POS + Vector3(0, 1.3, 0), Color(0.7, 0.9, 1.0), 60, 9.0)
+		camera_rig.shake(0.9)
+		var flash := add_omni(AERYN_POS + Vector3(0, 2, 0), Color(0.8, 0.9, 1.0), 12.0, 18.0)
+		var tw := create_tween()
+		tw.tween_property(flash, "light_energy", 0.0, 0.6)
+		tw.tween_callback(flash.queue_free)
+		UI.show_caption("*shriek* ... a sound like shattering glass.", 1.5)
+
+
+func _on_gate_touch() -> void:
+	if not GameState.has_flag("aeryn_rescued"):
+		UI.show_caption("Gabriel: That cry... I can't just walk past. Not this time.", 2.5)
+
+
+func _on_conduits() -> void:
+	if not GameState.has_flag("aeryn_rescued") or GameState.has_flag("conduits_seen") or _rescuing:
+		return
+	GameState.set_flag("conduits_seen")
+	Dialogue.play("ch1_conduits")
+
+
+func _on_sentinel() -> void:
+	if not GameState.has_flag("aeryn_rescued") or GameState.has_flag("sentinel_cleared") or _sentinel_active or _rescuing:
+		return
+	_sentinel_active = true
+	var ok: bool = await Dialogue.play("ch1_sentinel")
+	if not ok:
+		return
+	refresh_objective()
+	start_encounter([
+		["voltstalker_sentinel", Vector3(0, 0, -128)],
+		["ley_wyrmling", Vector3(-5, 0, -125)],
+		["ley_wyrmling", Vector3(5, 0, -126)],
+	], _on_sentinel_cleared)
+
+
+func _on_sentinel_cleared() -> void:
+	_sentinel_active = false
+	GameState.set_flag("sentinel_cleared")
+	reach_checkpoint("conduit_path")
+	Dialogue.play("ch1_after_sentinel")
+	refresh_objective()
+
+
+func _on_meet() -> void:
+	if not GameState.has_flag("sentinel_cleared") or GameState.has_flag("met_will_elira") or _meeting:
+		return
+	_meeting = true
+	for id in ["will", "elira"]:
+		var c: Companion = companions[id]
+		c.face_now(player.global_position - c.global_position)
+	camera_rig.look_toward(Vector3(0, 0, -153))
+	var ok: bool = await Dialogue.play("ch1_meet")
+	if not ok:
+		return
+	GameState.set_flag("met_will_elira")
+	join_party("will")
+	join_party("elira")
+	ok = await Dialogue.play("ch1_depart")
+	if not ok:
+		return
+	reach_checkpoint("meeting")
+	refresh_objective()
+
+
+func _on_exit() -> void:
+	if GameState.has_flag("met_will_elira"):
+		complete_chapter("ch2")
+	else:
+		UI.show_caption("Gabriel: Not yet. Someone's ahead on the path.", 2.0)
+
+
+func on_player_respawned() -> void:
+	refresh_objective()
+
+
+# =====================================================================
+# Per-frame ambience: surge cycle, ember flicker, vein pulse
+# =====================================================================
+func _process(delta: float) -> void:
+	_time += delta
+	if _cage != null:
+		_surge_t += delta
+		var cycle := fmod(_surge_t, 4.3)
+		surge_spiking = cycle < 2.9
+		var flick := 0.75 + 0.25 * sin(_surge_t * 37.0)
+		_cage_mat.albedo_color.a = (0.38 * flick) if surge_spiking else 0.07
+		_surge_light.light_energy = (3.2 * flick) if surge_spiking else 0.5
+		_crystal_mat.emission_energy_multiplier = (2.2 * flick) if surge_spiking else 0.6
+		for a in _arcs:
+			a.visible = surge_spiking and randf() < 0.8
+	else:
+		surge_spiking = false
+	if _ember_light != null:
+		_ember_light.light_energy = lerpf(_ember_light.light_energy, 1.1 + 0.35 * sin(_time * 9.0) * sin(_time * 3.7), 0.08)
+	if _vein_mat != null:
+		_vein_mat.emission_energy_multiplier = 1.2 + 0.6 * sin(_time * 2.0)
+
+
+# =====================================================================
+# Headless smoke test: drive the chapter start to finish
+# =====================================================================
+func debug_playthrough() -> void:
+	await dbg_wait(1.5)
+	for p in [Vector3(7, 0.2, -13), CIRCLE_CENTER + Vector3(0, 0.2, 3), Vector3(3, 0.2, -52), Vector3(3, 0.2, -59)]:
+		dbg_teleport(p)
+		await dbg_wait(1.6)
+	# exercise combat code paths once
+	player.call("_request_attack")
+	player.call("_try_cast")
+	await dbg_wait(0.6)
+	player.call("_try_dodge", Vector3.LEFT)
+	await dbg_wait(0.6)
+	dbg_kill_all()
+	await dbg_wait(1.0)
+	dbg_teleport(Vector3(2, 0.2, -78.5))
+	await dbg_wait(2.0)
+	dbg_teleport(BRANCH_POS + Vector3(0, 0.2, 1.0))
+	await dbg_wait(0.3)
+	_branch_interact.interact(player)
+	await dbg_wait(1.2)
+	dbg_teleport(CRYSTAL_POS + Vector3(1.8, 0.2, 0.5))
+	var tries := 0
+	while not GameState.has_flag("aeryn_rescued") and tries < 60:
+		if not Dialogue.active and not surge_spiking:
+			_crystal_interact.interact(player)
+		await dbg_wait(0.2)
+		tries += 1
+	await dbg_wait_flag("aeryn_rescued", 20.0)
+	while _rescuing:
+		await dbg_wait(0.2)
+	dbg_teleport(Vector3(0, 0.2, -106))
+	await dbg_wait(1.5)
+	dbg_teleport(Vector3(0, 0.2, -116))
+	await dbg_wait(2.0)
+	dbg_kill_all()
+	await dbg_wait(1.5)
+	dbg_teleport(Vector3(0, 0.2, -143))
+	await dbg_wait_flag("met_will_elira", 30.0)
+	await dbg_wait(1.0)
+	dbg_teleport(Vector3(0, 0.2, -167))
+	await dbg_wait(0.5)
