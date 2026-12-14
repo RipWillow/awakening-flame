@@ -2,8 +2,8 @@
  "_readme": "Character config. 'model' is the art swap-in point: leave empty for the greybox placeholder, or set a res:// path to a .glb (see README.md). 'anims' maps logical states to clip names in the glb.",
  "gabriel": {
   "name": "Gabriel",
-  "model": "",
-  "scale": 1,
+  "model": "res://assets/characters/gabriel/gabriel.glb",
+  "scale": 1.008,
   "yaw_offset": 180,
   "anims": {
    "idle": "Idle",
@@ -27,8 +27,8 @@
  },
  "aeryn": {
   "name": "Aeryn",
-  "model": "",
-  "scale": 1,
+  "model": "res://assets/characters/aeryn/aeryn.glb",
+  "scale": 1.128,
   "yaw_offset": 180,
   "anims": {
    "idle": "Idle",
@@ -80,14 +80,14 @@
  },
  "will": {
   "name": "Will",
-  "model": "",
-  "scale": 1,
+  "model": "res://assets/characters/will/will.glb",
+  "scale": 0.987,
   "yaw_offset": 180,
   "anims": {
    "idle": "Idle",
    "run": "Run",
    "attack": "Attack",
-   "cast": "Attack",
+   "cast": "Cast",
    "dodge": "Run",
    "death": ""
   },
@@ -122,14 +122,14 @@
  },
  "elira": {
   "name": "Elira",
-  "model": "",
-  "scale": 1,
+  "model": "res://assets/characters/elira/elira.glb",
+  "scale": 1.179,
   "yaw_offset": 180,
   "anims": {
    "idle": "Idle",
    "run": "Run",
    "attack": "Attack",
-   "cast": "Attack",
+   "cast": "Cast",
    "dodge": "Run",
    "death": ""
   },
