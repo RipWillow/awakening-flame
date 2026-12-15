@@ -74,6 +74,8 @@ func build_level() -> void:
 	_build_jump_spots()
 	_build_stream()
 	_build_forest_and_props()
+	_build_ground_cover()
+	_build_ruins()
 	_build_stone_circle()
 	_build_ley_veins()
 	_build_surge_site()
@@ -92,6 +94,7 @@ func build_level() -> void:
 const TERRAIN_SHADER := preload("res://shaders/terrain_splat.gdshader")
 const SPLAT_RECT := Vector4(-30.0, -180.0, 60.0, 200.0)
 var terrain_mat: ShaderMaterial = null
+var splat_img: Image = null
 
 
 func _build_terrain() -> void:
@@ -157,6 +160,7 @@ func _bake_splat() -> ImageTexture:
 				g /= tot
 				b /= tot
 			img.set_pixel(x, y, Color(r, g, b, 1.0))
+	splat_img = img
 	return ImageTexture.create_from_image(img)
 
 
@@ -289,7 +293,8 @@ func _build_forest_and_props() -> void:
 			pts.append(Vector4(p.x, p.z, rng.randf_range(0.7, 1.2), rng.randf() * TAU))
 			interior += 1
 	add_forest(pts, Color(0.06, 0.13, 0.13))
-	# Kenney CC0 rocks, stumps, bushes; phosphorescent fungi get an emissive override.
+	# Kenney CC0 rocks with the triplanar CC0 rock + moss material; phosphorescent fungi stay emissive.
+	var rock_m := ENV.m("rock")
 	var rocks := ["rock_largeA", "rock_largeB", "rock_largeC", "rock_largeD", "rock_largeE", "rock_largeF", "rock_tallA", "rock_tallB", "stone_largeA", "stone_largeB"]
 	var placed := 0
 	tries = 0
@@ -299,7 +304,7 @@ func _build_forest_and_props() -> void:
 		if not _clear_of_landmarks(p):
 			continue
 		var s := rng.randf_range(2.0, 4.0)
-		add_prop(KENNEY + str(rocks[rng.randi() % rocks.size()]) + ".glb", p, s, rng.randf() * TAU, 0.45 * s, 2.0 * s)
+		add_prop(KENNEY + str(rocks[rng.randi() % rocks.size()]) + ".glb", p, s, rng.randf() * TAU, 0.45 * s, 2.0 * s, rock_m)
 		placed += 1
 	var fungus := mat("fungus", Color(0.3, 0.8, 0.75), 0.6, Color(0.25, 1.0, 0.85), 2.2)
 	var fungus_spots := [Vector3(-4, 0, 1), Vector3(4.5, 0, -6), Vector3(-6, 0, -20), Vector3(5, 0, -33), Vector3(-9, 0, -52), Vector3(7, 0, -62), Vector3(-7, 0, -80), Vector3(5, 0, -108), Vector3(-6, 0, -138), Vector3(6, 0, -158)]
@@ -307,17 +312,125 @@ func _build_forest_and_props() -> void:
 		add_prop(KENNEY + ("mushroom_tanGroup.glb" if rng.randf() < 0.5 else "mushroom_redGroup.glb"), p, 2.2, rng.randf() * TAU, 0.0, 0.0, fungus)
 	for i in 3:
 		add_omni(fungus_spots[i * 3] + Vector3(0, 0.6, 0), Color(0.3, 1.0, 0.85), 0.8, 5.0)
-	var bush := mat("bush", Color(0.1, 0.2, 0.19), 1.0)
-	for i in 22:
-		var p := Vector3(rng.randf_range(-18.0, 18.0), 0, rng.randf_range(10.0, -170.0))
-		if _clear_of_landmarks(p):
-			add_prop(KENNEY + ("plant_bushLarge.glb" if i % 2 == 0 else "grass_leafsLarge.glb"), p, rng.randf_range(2.0, 3.0), rng.randf() * TAU, 0.0, 0.0, bush)
-	add_prop(KENNEY + "stump_oldTall.glb", Vector3(-5, 0, 4), 2.4, 0.4, 0.5, 1.5)
-	add_prop(KENNEY + "log_large.glb", Vector3(5.5, 0, 9), 2.2, 1.2, 0.0, 0.0)
+	# Quaternius CC0 bushes, mossy rocks, stumps and logs.
+	var bushes := {"Bush_1": [], "Bush_2": []}
+	var moss_rocks := {"Rock_Moss_1": [], "Rock_Moss_2": [], "Rock_Moss_4": [], "Rock_Moss_6": []}
+	for i in 70:
+		var p := Vector3(rng.randf_range(-21.0, 21.0), 0, rng.randf_range(11.0, -173.0))
+		if not _clear_of_landmarks(p):
+			continue
+		var s := rng.randf_range(1.2, 2.3)
+		var xf := Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.2), s)), p)
+		if i % 3 == 2:
+			moss_rocks[moss_rocks.keys()[i % 4]].append(xf.scaled_local(Vector3.ONE * 1.4))
+		else:
+			bushes["Bush_1" if i % 2 == 0 else "Bush_2"].append(xf)
+	for k in bushes:
+		scatter_props(k, bushes[k], {"Green": "leaf_low"}, 40.0, 90.0, true)
+	for k in moss_rocks:
+		scatter_props(k, moss_rocks[k], {"Green": "moss"}, 40.0, 90.0, true)
+	var wood := {"Wood": "bark_dim", "Green": "moss", "DarkGreen": "leaf_low"}
+	var stumps: Array = [Transform3D(Basis(Vector3.UP, 0.4).scaled(Vector3.ONE * 1.8), Vector3(-5, 0, 4))]
+	var logs: Array = [Transform3D(Basis(Vector3.UP, 1.2).scaled(Vector3.ONE * 1.6), Vector3(5.5, 0, 9))]
+	for i in 16:
+		var p := Vector3(rng.randf_range(-20.0, 20.0), 0, rng.randf_range(0.0, -170.0))
+		if not _clear_of_landmarks(p):
+			continue
+		var yaw := rng.randf() * TAU
+		if i % 2 == 0:
+			stumps.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * rng.randf_range(1.4, 2.2)), p))
+		else:
+			logs.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * rng.randf_range(1.3, 1.8)), p))
+	scatter_props("TreeStump_Moss", stumps, wood, 48.0, 100.0, true)
+	scatter_props("WoodLog_Moss", logs, wood, 48.0, 100.0, true)
+	for xf in logs:
+		var t: Transform3D = xf
+		var sc := t.basis.get_scale().x
+		var col := add_box(t.origin + Vector3(0, 0.3 * sc, 0), Vector3(0.75 * sc, 0.6 * sc, 2.5 * sc), rock_m, true, t.basis.get_euler().y)
+		col.visible = false
+	for xf in stumps:
+		var t2: Transform3D = xf
+		var sc2 := t2.basis.get_scale().x
+		var col2 := add_cyl(t2.origin + Vector3(0, 0.3 * sc2, 0), 0.45 * sc2, 0.6 * sc2, rock_m, true, 8)
+		col2.visible = false
+
+
+func _splat_at(p: Vector3) -> Color:
+	if splat_img == null:
+		return Color(0, 0, 0, 0)
+	var x := clampi(int((p.x - SPLAT_RECT.x) * 2.0), 0, splat_img.get_width() - 1)
+	var y := clampi(int((p.z - SPLAT_RECT.y) * 2.0), 0, splat_img.get_height() - 1)
+	return splat_img.get_pixel(x, y)
+
+
+## Grass clumps (High setting only), ferns on the forest floor and a few glowing flowers.
+func _build_ground_cover() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2026
+	var grass: Array = []
+	var grass2: Array = []
+	var ferns: Array = []
+	var ferns2: Array = []
+	var flowers: Array = []
+	for i in 9000:
+		var p := Vector3(rng.randf_range(-22.0, 22.0), 0, rng.randf_range(12.0, -176.0))
+		var c := _splat_at(p)
+		if c.r > 0.22 or c.b > 0.4 or not _clear_of_jump_zones(p):
+			continue
+		if Vector2(p.x - CIRCLE_CENTER.x, p.z - CIRCLE_CENTER.z).length() < 10.8:
+			continue
+		var yaw := rng.randf() * TAU
+		if c.g > 0.5:
+			if rng.randf() < 0.3:
+				var fs := rng.randf_range(1.1, 1.9)
+				var fx := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(fs, fs, fs)), p)
+				(ferns if rng.randf() < 0.6 else ferns2).append(fx)
+			continue
+		var s := rng.randf_range(0.9, 1.5)
+		var xf := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(s, s * rng.randf_range(0.3, 0.5), s)), p)
+		if rng.randf() < 0.03:
+			flowers.append(xf)
+		elif i % 2 == 0:
+			grass.append(xf)
+		else:
+			grass2.append(xf)
+	scatter_props("Grass", grass, {"Green": "grass"}, 16.0, 42.0, false, true)
+	scatter_props("Grass_2", grass2, {"Green": "grass"}, 16.0, 42.0, false, true)
+	scatter_props("Plant_3", ferns, {"DarkGreen": "leaf_low"}, 24.0, 60.0, false)
+	scatter_props("Plant_1", ferns2, {"Green": "leaf_low"}, 24.0, 60.0, false)
+	scatter_props("Flowers", flowers, {"Green": "grass"}, 24.0, 50.0, false, true)
+
+
+## Ruins of the old wardens: broken pillars, a standing arch, tumbled blocks.
+func _build_ruins() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 31
+	var rock_m := ENV.m("rock")
+	var spots := [Vector3(-12, 0, -14), Vector3(12, 0, -50), Vector3(-13, 0, -104), Vector3(12, 0, -118), Vector3(-12, 0, -160), Vector3(13, 0, -142), Vector3(-12, 0, -64)]
+	var arch_done := false
+	for c in spots:
+		if not _clear_of_landmarks(c):
+			continue
+		if not arch_done:
+			arch_done = true
+			add_cyl(c + Vector3(-1.6, 2.2, 0), 0.42, 4.4, rock_m, true, 10)
+			add_cyl(c + Vector3(1.6, 2.2, 0), 0.42, 4.4, rock_m, true, 10)
+			add_box(c + Vector3(0, 4.65, 0), Vector3(4.2, 0.55, 0.9), rock_m, true)
+			continue
+		for i in rng.randi_range(3, 5):
+			var a := rng.randf() * TAU
+			var p: Vector3 = c + Vector3(cos(a), 0, sin(a)) * rng.randf_range(0.5, 3.2)
+			var h := rng.randf_range(0.8, 3.6)
+			add_cyl(p + Vector3(0, h * 0.5, 0), rng.randf_range(0.32, 0.48), h, rock_m, true, 10)
+		for i in 3:
+			var a2 := rng.randf() * TAU
+			var p2: Vector3 = c + Vector3(cos(a2), 0, sin(a2)) * rng.randf_range(1.0, 3.5)
+			var b := add_box(p2 + Vector3(0, 0.3, 0), Vector3(rng.randf_range(0.7, 1.5), rng.randf_range(0.4, 0.7), rng.randf_range(0.6, 1.2)), rock_m, true, rng.randf() * TAU)
+			b.rotation.z = rng.randf_range(-0.2, 0.2)
 
 
 func _build_stone_circle() -> void:
-	var stone := mat("stone", Color(0.4, 0.41, 0.39), 0.95)
+	var stone := ENV.m("rock")
 	var floor_m := mat("circle_floor", Color(0.27, 0.27, 0.26), 1.0)
 	var scorched := mat("scorched", Color(0.05, 0.04, 0.035), 1.0, Color(1.0, 0.35, 0.08), 0.12)
 	add_cyl(CIRCLE_CENTER + Vector3(0, 0.03, 0), 10.5, 0.06, floor_m, false, 32)

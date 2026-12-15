@@ -164,12 +164,13 @@ func _run() -> void:
 		for k in 6:
 			await _tap(UI.touch.button_center("attack"), 4)
 			await _wait(0.3)
-		_check(tgt.dead or tgt.hp < hp0, "ATK while locked damages the locked target (hp %.0f -> %.0f)" % [hp0, tgt.hp])
-		if not tgt.dead:
+		var gone := not is_instance_valid(tgt)
+		_check(gone or tgt.dead or tgt.hp < hp0, "ATK while locked damages the locked target (hp %.0f -> %.0f)" % [hp0, 0.0 if gone else tgt.hp])
+		if not gone and not tgt.dead:
 			tgt.take_damage(9999.0)
 		await _wait(0.3)
 		var other: Actor = e1 if tgt == e2 else e2
-		_check(pl.lock_target == other or other.dead, "lock moves to the next enemy when the target dies")
+		_check(pl.lock_target == other or not is_instance_valid(other) or other.dead, "lock moves to the next enemy when the target dies")
 		if is_instance_valid(other) and not other.dead:
 			other.take_damage(9999.0)
 		await _wait(0.3)

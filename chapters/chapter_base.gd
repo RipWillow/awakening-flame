@@ -10,6 +10,10 @@ extends Node3D
 const SKY_SHADER := preload("res://shaders/ashen_sky.gdshader")
 const GROUND_SHADER := preload("res://shaders/ash_ground.gdshader")
 const BARK_SHADER := preload("res://shaders/glow_bark.gdshader")
+const ENV := preload("res://world/env_kit.gd")
+const NATURE := "res://assets/nature_q/"
+## Quaternius CC0 nature-pack trees with a pick weight.
+const TREE_VARIANTS := [["CommonTree_1", 3], ["CommonTree_2", 3], ["CommonTree_3", 2], ["CommonTree_4", 2], ["CommonTree_5", 2], ["PineTree_1", 2], ["PineTree_2", 2], ["PineTree_3", 2], ["CommonTree_Dead_1", 1], ["CommonTree_Dead_3", 1], ["Willow_Dead_1", 1]]
 
 var chapter_id: String = ""
 var player: Player = null
@@ -107,6 +111,8 @@ func setup_environment(p: Dictionary) -> void:
 	env.fog_light_color = p.get("fog_color", Color(0.12, 0.2, 0.22))
 	env.fog_density = float(p.get("fog_density", 0.02))
 	env.fog_sky_affect = 0.2
+	env.fog_height = float(p.get("fog_height", 0.8))
+	env.fog_height_density = float(p.get("fog_height_density", 0.1))
 	env.glow_enabled = true
 	env.glow_intensity = 0.7
 	env.glow_bloom = 0.05
@@ -313,60 +319,50 @@ func add_embers(pos: Vector3, extents: Vector3, col: Color, amount: int = 24) ->
 	return p
 
 
-## Trees with glowing bark, drawn with MultiMesh (3 draw calls total) + one collision body.
-func add_forest(points: Array, canopy_col: Color) -> void:
+## Trees (Quaternius CC0 models, glowing triplanar bark) drawn as chunked MultiMeshes + one collision body.
+## points: Array of Vector4(x, z, scale, yaw). canopy_col is kept for API compatibility.
+func add_forest(points: Array, _canopy_col: Color = Color.BLACK) -> void:
 	if points.is_empty():
 		return
-	var trunk := CylinderMesh.new()
-	trunk.top_radius = 0.16
-	trunk.bottom_radius = 0.32
-	trunk.height = 6.0
-	trunk.radial_segments = 8
-	trunk.rings = 1
-	var bark := ShaderMaterial.new()
-	bark.shader = BARK_SHADER
-	trunk.material = bark
-	var canopy := SphereMesh.new()
-	canopy.radius = 2.0
-	canopy.height = 2.8
-	canopy.radial_segments = 10
-	canopy.rings = 5
-	var cm := StandardMaterial3D.new()
-	cm.albedo_color = canopy_col
-	cm.roughness = 1.0
-	canopy.material = cm
-	var mm_t := MultiMesh.new()
-	mm_t.transform_format = MultiMesh.TRANSFORM_3D
-	mm_t.mesh = trunk
-	mm_t.instance_count = points.size()
-	var mm_c := MultiMesh.new()
-	mm_c.transform_format = MultiMesh.TRANSFORM_3D
-	mm_c.mesh = canopy
-	mm_c.instance_count = points.size() * 2
+	var total := 0
+	for v in TREE_VARIANTS:
+		total += int(v[1])
+	var groups: Dictionary = {}
 	var body := StaticBody3D.new()
 	body.collision_layer = Actor.LAYER_WORLD
 	body.collision_mask = 0
 	add_child(body)
 	for i in points.size():
 		var pt: Vector4 = points[i]  # x, z, scale, yaw
-		var s := pt.z
-		var base := Basis(Vector3.UP, pt.w).scaled(Vector3(s, s, s))
-		mm_t.set_instance_transform(i, Transform3D(base, Vector3(pt.x, 3.0 * s, pt.y)))
-		mm_c.set_instance_transform(i * 2, Transform3D(base, Vector3(pt.x, 6.0 * s, pt.y)))
-		mm_c.set_instance_transform(i * 2 + 1, Transform3D(base.scaled(Vector3(0.7, 0.7, 0.7)), Vector3(pt.x + 0.8 * s, 7.4 * s, pt.y - 0.5 * s)))
+		var hv := absi(hash(Vector2i(int(pt.x * 10.0), int(pt.y * 10.0))))
+		var pick := hv % total
+		var name := ""
+		for v in TREE_VARIANTS:
+			pick -= int(v[1])
+			if pick < 0:
+				name = v[0]
+				break
+		var path := NATURE + name + ".glb"
+		var bb := ENV.bounds(path)
+		var target := 9.5 * pt.z * (0.85 + float(hv % 7) * 0.05)
+		var k := target / maxf(bb.size.y, 0.1)
+		if not groups.has(path):
+			groups[path] = []
+		groups[path].append(Transform3D(Basis(Vector3.UP, pt.w).scaled(Vector3(k, k, k)), Vector3(pt.x, -0.08, pt.y)))
 		var cs := CollisionShape3D.new()
 		var sh := CylinderShape3D.new()
-		sh.radius = 0.35 * s
-		sh.height = 6.0 * s
+		sh.radius = 0.35 * pt.z
+		sh.height = 6.0 * pt.z
 		cs.shape = sh
-		cs.position = Vector3(pt.x, 3.0 * s, pt.y)
+		cs.position = Vector3(pt.x, 3.0 * pt.z, pt.y)
 		body.add_child(cs)
-	var mi_t := MultiMeshInstance3D.new()
-	mi_t.multimesh = mm_t
-	add_child(mi_t)
-	var mi_c := MultiMeshInstance3D.new()
-	mi_c.multimesh = mm_c
-	add_child(mi_c)
+	for path in groups:
+		ENV.scatter(self, path, groups[path], {}, 48.0, 120.0, true)
+
+
+## Scatter a nature-pack prop as chunked MultiMeshes. hq=true hides it on the Low graphics setting.
+func scatter_props(prop: String, xforms: Array, remap: Dictionary = {}, chunk: float = 32.0, vis_end: float = 0.0, shadows: bool = true, hq: bool = false) -> void:
+	ENV.scatter(self, NATURE + prop + ".glb", xforms, remap, chunk, vis_end, shadows, "hq_detail" if hq else "")
 
 
 # ---------- triggers / interactables ----------
