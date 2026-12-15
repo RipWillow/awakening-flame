@@ -121,11 +121,26 @@ func _try_heal(player: Actor) -> void:
 		_bark("heal", true)
 
 
+var _height_t: float = 0.0
+var _hop_cd: float = 0.0
+
+
 func _follow(delta: float, player: Actor) -> void:
 	var goal := player.global_position + player.global_basis * follow_offset
 	var to := goal - global_position
 	to.y = 0.0
 	var dist := to.length()
+	# Gabriel climbed somewhere we can't steer to (ledge, rocks): after a moment, catch up beside him.
+	if absf(player.global_position.y - global_position.y) > 1.0 and player.is_on_floor() and dist < 28.0:
+		_height_t += delta
+	else:
+		_height_t = 0.0
+	if _height_t > 2.5:
+		_height_t = 0.0
+		var back := player.global_position - player.forward() * 1.3 + player.global_basis.x * follow_offset.x * 0.4
+		global_position = back + Vector3(0, 0.4, 0)
+		velocity = Vector3.ZERO
+		return
 	if dist > 28.0:
 		global_position = goal + Vector3(0, 0.2, 0)
 		velocity = Vector3.ZERO
@@ -146,6 +161,10 @@ func _steer(dir: Vector3, spd: float, delta: float, face: bool) -> void:
 		_stuck_t += delta
 	else:
 		_stuck_t = maxf(0.0, _stuck_t - delta)
+	_hop_cd = maxf(0.0, _hop_cd - delta)
+	if _stuck_t > 0.3 and _hop_cd <= 0.0 and is_on_floor():
+		jump_impulse = 7.0  # hop over a log or low rock before trying to walk around it
+		_hop_cd = 1.2
 	if _stuck_t > 0.5:
 		d = d.rotated(Vector3.UP, 1.3 * _side)
 		if _stuck_t > 2.0:

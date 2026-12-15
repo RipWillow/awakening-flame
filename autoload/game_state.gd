@@ -12,7 +12,8 @@ var chapter_id: String = "ch1"
 var checkpoint_id: String = ""
 var flags: Dictionary = {}
 var abilities: Dictionary = {}
-var settings: Dictionary = {"mouse_sensitivity": 1.0, "touch_look_sensitivity": 1.0, "invert_y": false}
+var settings: Dictionary = {"mouse_sensitivity": 1.0, "touch_look_sensitivity": 1.0, "invert_y": false, "graphics": "high"}
+const SETTINGS_SLOT := 8  # settings persist on their own, independent of game saves
 var touch_mode: bool = false
 var player: Node = null
 var chapter: Node = null
@@ -24,6 +25,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_input_map()
 	new_game()
+	_load_settings.call_deferred()
 	if OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"):
 		touch_mode = true
 
@@ -108,10 +110,7 @@ func from_save_dict(d: Dictionary) -> void:
 	if a is Dictionary:
 		for k in (a as Dictionary).keys():
 			abilities[k] = a[k]
-	var s: Variant = d.get("settings", {})
-	if s is Dictionary:
-		for k in (s as Dictionary).keys():
-			settings[k] = s[k]
+	# settings are stored on their own (SETTINGS_SLOT) and are not overwritten by a game save
 
 
 # --- input map (built in code so project.godot stays readable) ---
@@ -126,8 +125,12 @@ func _setup_input_map() -> void:
 	_add_axis("move_right", JOY_AXIS_LEFT_X, 1.0)
 	_add_keys("attack", [KEY_J], [JOY_BUTTON_X])
 	_add_keys("cast", [KEY_Q], [JOY_BUTTON_Y])
-	_add_keys("dodge", [KEY_SPACE, KEY_SHIFT], [JOY_BUTTON_B])
-	_add_keys("interact", [KEY_F, KEY_E], [JOY_BUTTON_A])
+	_add_keys("jump", [KEY_SPACE], [JOY_BUTTON_A])
+	_add_keys("dodge", [KEY_SHIFT, KEY_C], [JOY_BUTTON_B])
+	_add_keys("interact", [KEY_F, KEY_E], [JOY_BUTTON_RIGHT_SHOULDER])
+	_add_keys("lock_on", [KEY_TAB], [JOY_BUTTON_RIGHT_STICK])
+	_add_keys("lock_next", [KEY_R], [])
+	_add_keys("lock_prev", [], [])
 	_add_keys("pause", [KEY_ESCAPE, KEY_P], [JOY_BUTTON_START])
 	_add_keys("advance", [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE])
 
@@ -177,3 +180,32 @@ func _process(delta: float) -> void:
 		var p: Vector3 = (player as Node3D).global_position
 		d["pos"] = [snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01)]
 	JavaScriptBridge.eval("window.__aof=" + JSON.stringify(d) + ";", true)
+
+
+# --- settings ---
+func _load_settings() -> void:
+	var saved := SaveManager.load_slot(SETTINGS_SLOT)
+	for k in saved.keys():
+		if settings.has(k):
+			settings[k] = saved[k]
+	apply_graphics()
+
+
+func save_settings() -> void:
+	SaveManager.save_slot(SETTINGS_SLOT, settings.duplicate())
+	apply_graphics()
+
+
+## Graphics quality: "high" = shadows + glow + full resolution; "low" = no shadows/glow, 75% 3D resolution.
+func apply_graphics() -> void:
+	var high := str(settings.get("graphics", "high")) != "low"
+	get_viewport().scaling_3d_scale = 1.0 if high else 0.75
+	var ch := chapter
+	if ch == null or not is_instance_valid(ch):
+		return
+	var ml: Variant = ch.get("moon_light")
+	if ml is DirectionalLight3D:
+		(ml as DirectionalLight3D).shadow_enabled = high
+	var we: Variant = ch.get("world_env")
+	if we is WorldEnvironment and (we as WorldEnvironment).environment != null:
+		(we as WorldEnvironment).environment.glow_enabled = high

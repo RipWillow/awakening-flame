@@ -25,14 +25,27 @@ party carry-over, a death and a respawn. It deletes save slot 1 when it finishes
 
 | Action | Desktop | Phone (landscape) | Gamepad |
 |---|---|---|---|
-| Move | WASD / arrow keys | Left thumb: floating stick (touch anywhere on the left ~45%) | Left stick |
-| Camera | Mouse (click the game once to capture the pointer) | Drag on the right side | - |
+| Move | WASD / arrow keys | Left thumb: the MOVE ring bottom-left, or a floating stick anywhere on the left ~45% | Left stick |
+| Camera | Mouse (click the game once to capture the pointer) | Drag on the right side | Right stick |
 | Attack (3-hit combo, tap again to chain) | Left click / J | ATK | X |
+| Jump (hold for a higher jump; coyote time + jump buffer) | Space | JUMP (left of ATK) | A |
 | Fire-cast (bolt, builds Heat; overheating locks it briefly) | Q | FIRE | Y |
-| Dodge (brief invulnerability, costs Stamina) | Space / Shift | DODGE | B |
-| Interact / revive a downed ally | F / E | USE | A |
-| Advance dialogue | Click, F, Enter, Space | Tap anywhere | A |
-| Pause (Resume / Save / Quit to title) | Esc / P | II (top centre) | Start |
+| Dodge (brief invulnerability, costs Stamina) | Shift / C | DODGE | B |
+| Interact / revive a downed ally | F / E | USE | RB |
+| Lock on / unlock (nearest enemy in view) | Tab / middle mouse | LOCK | R3 (click right stick) |
+| Switch locked target | Mouse wheel / R | SWITCH, or a quick sideways flick on the right side while locked | Flick the right stick left/right |
+| Advance dialogue | Click, F, Enter, Space | Tap anywhere | A / X |
+| Pause (Resume / Save / Settings / Quit to title) | Esc / P | II (top centre) | Start |
+
+Lock-on: the camera swings behind Gabriel to frame him and the target, he faces the target while strafing, melee
+lunges to it and fire bolts aim at it. The lock drops when the target dies or is more than 30 m away, then picks the
+next enemy within 16 m if there is one. An orange ring and arrow mark the locked target.
+
+Settings (pause menu): look sensitivity (mouse, touch and right stick), invert look up/down, graphics High/Low
+(Low turns off shadows and glow and renders 3D at 75%). Settings are stored separately from game saves (slot 8).
+
+Touch test (headless, ~30 s): `godot --headless --path . -- --touchtest` injects real touch events: both sticks,
+multi-touch move + look + ATK, JUMP, climbing the hidden-shard ledge, LOCK / SWITCH / flick and lock auto-drop.
 
 Touch controls appear automatically on phones and tablets, or the first time the screen is touched.
 Pressing a physical key switches back to desktop controls.
@@ -135,13 +148,15 @@ tools/smoke_test.gd     headless playthrough test
   `characters.json` as described above.
 - Gabriel can fire-cast from the start for M1 testing. Per DESIGN.md, fire unlocks in Chapter 4; flip
   `abilities.fire` in `autoload/game_state.gd` when the story pass lands.
-- Not built yet: heavy or charged attack, guard/parry, lock-on, companion orders, the Control meter, weak-point "engineer
-  sight", hit-stop, audio of any kind, settings UI (sensitivity, button size, left-handed layout), difficulty, 3 save slots
+- Not built yet: heavy or charged attack, guard/parry, companion orders, the Control meter, weak-point "engineer
+  sight", hit-stop, audio of any kind, settings beyond sensitivity / invert / graphics (button size, left-handed layout), difficulty, 3 save slots
   (slot 1 only), codex, and the prologue.
 - Companions steer directly, with a stuck-nudge and teleport catch-up, rather than using a baked NavigationMesh. They can
   briefly snag on rocks.
-- Chapter 1 terrain is flat, with walls bounding the zone. The "low ridge" and the half-buried statues are suggested with
-  rubble, not real elevation.
+- Chapter 1 terrain is still mostly flat: eight gentle walkable mounds (up to 0.9 m) add some height variation, plus
+  optional jump spots off the path (logs, boulders and a stepped ledge west of the path near z -26 with a hidden Ember
+  Shard). No real heightmap yet. Companions hop low obstacles and catch up if Gabriel climbs somewhere they can't reach.
+- Jump has no animation clip yet: a squash/stretch plus a slowed run pose stands in until the models get a Jump clip.
 - Enemies reset to their spawn points with full HP when the player respawns. An encounter in progress at save time
   restarts when the game is continued.
 - Chapter 2 is a stub test range.

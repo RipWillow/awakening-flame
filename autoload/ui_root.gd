@@ -175,9 +175,9 @@ func _build_pause() -> Control:
 	sb.set_content_margin_all(24)
 	panel.add_theme_stylebox_override("panel", sb)
 	root.add_child(panel)
-	_place(panel, Vector4(0.5, 0.5, 0.5, 0.5), Vector4(-260, -220, 260, 220))
+	_place(panel, Vector4(0.5, 0.5, 0.5, 0.5), Vector4(-330, -300, 330, 300))
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 12)
+	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
 	v.add_child(_label("PAUSED", 34, Color(1.0, 0.85, 0.62), HORIZONTAL_ALIGNMENT_CENTER))
 	var resume := _button("Resume")
@@ -189,10 +189,96 @@ func _build_pause() -> Control:
 	var menu := _button("Quit to title")
 	menu.pressed.connect(func() -> void: SceneRouter.go_to_menu())
 	v.add_child(menu)
-	var help := _label("Desktop: WASD move - mouse look - Left click attack (combo) - Q fire-cast - Space/Shift dodge - F/E interact - Esc pause\nPhone: left thumb stick - drag right side to look - ATK / FIRE / DODGE / USE buttons", 14, Color(0.8, 0.82, 0.85), HORIZONTAL_ALIGNMENT_CENTER)
+	var settings_btn := _button("Settings")
+	settings_btn.pressed.connect(func() -> void: settings_panel.visible = true)
+	v.add_child(settings_btn)
+	var help := _label(CONTROLS_HELP, 13, Color(0.8, 0.82, 0.85), HORIZONTAL_ALIGNMENT_CENTER)
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(help)
+	settings_panel = _build_settings()
+	root.add_child(settings_panel)
+	settings_panel.visible = false
 	return root
+
+
+const CONTROLS_HELP := "Desktop: WASD move - mouse look - Left click attack - Q fire - Space jump - Shift/C dodge - F/E use - Tab or middle mouse lock-on - mouse wheel or R switch target - Esc pause\nPhone: left thumb MOVE stick - drag right side to look - ATK / JUMP / FIRE / DODGE / USE - LOCK and SWITCH (or flick sideways on the right while locked)\nGamepad: left stick move - right stick look - A jump - X attack - Y fire - B dodge - RB use - R3 lock-on, flick right stick to switch - Start pause"
+
+var settings_panel: Control
+var _sens_label: Label
+
+
+func _build_settings() -> Control:
+	var root := Control.new()
+	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	_place(root, Vector4(0, 0, 1, 1), Vector4.ZERO)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.5)
+	root.add_child(dim)
+	_place(dim, Vector4(0, 0, 1, 1), Vector4.ZERO)
+	var panel := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.05, 0.06, 0.08, 0.97)
+	sb.border_color = Color(0.8, 0.58, 0.32, 0.9)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(8)
+	sb.set_content_margin_all(24)
+	panel.add_theme_stylebox_override("panel", sb)
+	root.add_child(panel)
+	_place(panel, Vector4(0.5, 0.5, 0.5, 0.5), Vector4(-300, -230, 300, 230))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	panel.add_child(v)
+	v.add_child(_label("SETTINGS", 30, Color(1.0, 0.85, 0.62), HORIZONTAL_ALIGNMENT_CENTER))
+	_sens_label = _label("", 20, Color(0.9, 0.92, 0.95), HORIZONTAL_ALIGNMENT_LEFT)
+	v.add_child(_sens_label)
+	var sl := HSlider.new()
+	sl.min_value = 0.3
+	sl.max_value = 2.5
+	sl.step = 0.05
+	sl.custom_minimum_size = Vector2(0, 40)
+	sl.value = float(GameState.settings.get("mouse_sensitivity", 1.0))
+	sl.value_changed.connect(_on_sens_changed)
+	v.add_child(sl)
+	_on_sens_label(sl.value)
+	var inv := CheckButton.new()
+	inv.text = "Invert look up/down"
+	inv.add_theme_font_size_override("font_size", 20)
+	inv.button_pressed = bool(GameState.settings.get("invert_y", false))
+	inv.toggled.connect(func(on: bool) -> void:
+		GameState.settings["invert_y"] = on
+		GameState.save_settings())
+	v.add_child(inv)
+	var gq := OptionButton.new()
+	gq.add_theme_font_size_override("font_size", 20)
+	gq.add_item("Graphics: High (shadows, glow)")
+	gq.add_item("Graphics: Low (faster on phones)")
+	gq.custom_minimum_size = Vector2(0, 48)
+	gq.selected = 1 if str(GameState.settings.get("graphics", "high")) == "low" else 0
+	gq.item_selected.connect(func(i: int) -> void:
+		GameState.settings["graphics"] = "low" if i == 1 else "high"
+		GameState.save_settings())
+	v.add_child(gq)
+	var back := _button("Back")
+	back.pressed.connect(func() -> void: settings_panel.visible = false)
+	v.add_child(back)
+	root.visibility_changed.connect(func() -> void:
+		if root.visible:
+			sl.set_value_no_signal(float(GameState.settings.get("mouse_sensitivity", 1.0)))
+			_on_sens_label(sl.value)
+			inv.set_pressed_no_signal(bool(GameState.settings.get("invert_y", false)))
+			gq.selected = 1 if str(GameState.settings.get("graphics", "high")) == "low" else 0)
+	return root
+
+
+func _on_sens_label(v: float) -> void:
+	_sens_label.text = "Look sensitivity: %.2f" % v
+
+
+func _on_sens_changed(v: float) -> void:
+	GameState.settings["mouse_sensitivity"] = v
+	GameState.settings["touch_look_sensitivity"] = v
+	_on_sens_label(v)
+	GameState.save_settings()
 
 
 func _button(text: String) -> Button:
@@ -309,6 +395,8 @@ func fade_to(alpha: float, dur: float) -> void:
 func set_paused(p: bool) -> void:
 	get_tree().paused = p
 	pause_panel.visible = p
+	if not p and settings_panel != null:
+		settings_panel.visible = false
 	if p:
 		touch.release_all()
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

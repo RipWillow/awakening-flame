@@ -58,7 +58,44 @@ func _run() -> void:
 		_check(ch2.companions.size() == 3, "party carried into chapter 2")
 		await ch2.debug_playthrough()
 		_check(not ch2.player.dead, "player respawned after death")
+		await _wait(1.0)
+		await _jump_and_lock(ch2)
 	_finish()
+
+
+func _jump_and_lock(ch: ChapterBase) -> void:
+	var pl := ch.player
+	var y0 := pl.global_position.y
+	Input.action_press("jump")
+	var apex := y0
+	for k in 10:
+		await _wait(0.04)
+		apex = maxf(apex, pl.global_position.y)
+	Input.action_release("jump")
+	await _wait(1.2)
+	_check(apex - y0 > 0.8 and pl.is_on_floor(), "jump (rose %.2f m) and landed" % (apex - y0))
+	var f := pl.forward()
+	var e1 := ch.spawn_enemy("ley_wyrmling", pl.global_position + f * 6.0 + pl.global_basis.x * -2.0)
+	var e2 := ch.spawn_enemy("ley_wyrmling", pl.global_position + f * 6.0 + pl.global_basis.x * 2.0)
+	await _wait(0.2)
+	Input.action_press("lock_on")
+	await _wait(0.1)
+	Input.action_release("lock_on")
+	var a: Actor = pl.lock_target
+	Input.action_press("lock_next")
+	await _wait(0.1)
+	Input.action_release("lock_next")
+	var b: Actor = pl.lock_target
+	_check(a != null and b != null and a != b, "lock-on (Tab) and switch target (R)")
+	if b != null:
+		b.take_damage(9999.0)
+	await _wait(0.3)
+	_check(pl.lock_target == a or a.dead, "lock auto-picks the next enemy when the target dies")
+	for e in [e1, e2]:
+		if is_instance_valid(e) and not e.dead:
+			e.take_damage(9999.0)
+	await _wait(0.3)
+	_check(pl.lock_target == null, "lock drops when no enemies are left")
 
 
 func _finish() -> void:

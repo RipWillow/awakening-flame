@@ -105,15 +105,51 @@ func forward() -> Vector3:
 	return -global_transform.basis.z
 
 
+## Jump support: set jump_impulse (m/s) and the next apply_move launches the actor.
+var jump_impulse: float = 0.0
+## Fraction of ground acceleration available in the air (1.0 = instant steering, like before jumps existed).
+var air_control: float = 1.0
+## Extra gravity while falling, and while rising after the jump button is released (short hop).
+var fall_gravity_mult: float = 1.0
+var low_jump_gravity_mult: float = 1.0
+var jump_held: bool = true
+var airborne: bool = false
+signal landed(fall_speed: float)
+
+
 func apply_move(desired: Vector3, delta: float) -> void:
-	velocity.x = desired.x + knockback.x
-	velocity.z = desired.z + knockback.z
+	var on_floor := is_on_floor()
+	var tx := desired.x + knockback.x
+	var tz := desired.z + knockback.z
+	if on_floor or air_control >= 1.0:
+		velocity.x = tx
+		velocity.z = tz
+	else:
+		var a := 34.0 * air_control * delta
+		velocity.x = move_toward(velocity.x, tx, a)
+		velocity.z = move_toward(velocity.z, tz, a)
 	knockback = knockback.move_toward(Vector3.ZERO, 18.0 * delta)
-	if is_on_floor():
+	if jump_impulse > 0.0:
+		velocity.y = jump_impulse
+		jump_impulse = 0.0
+		airborne = true
+	elif on_floor and velocity.y <= 0.0:
 		velocity.y = 0.0
 	else:
-		velocity.y -= gravity * delta
+		var g := gravity
+		if velocity.y < 0.0:
+			g *= fall_gravity_mult
+		elif not jump_held:
+			g *= low_jump_gravity_mult
+		velocity.y = maxf(velocity.y - g * delta, -40.0)
+	var vy := velocity.y
 	move_and_slide()
+	var now_floor := is_on_floor()
+	if now_floor and airborne and vy <= 0.0:
+		airborne = false
+		landed.emit(-vy)
+	elif not now_floor and not on_floor:
+		airborne = true
 	if global_position.y < -25.0:
 		_fell_out()
 

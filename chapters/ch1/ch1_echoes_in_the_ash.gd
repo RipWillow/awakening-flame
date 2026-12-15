@@ -38,6 +38,12 @@ var _sentinel_active: bool = false
 var _meeting: bool = false
 var _rescuing: bool = false
 var _zap_count: int = 0
+## Optional jump spots (off the critical path): a stepped ledge with a hidden Ember Shard, logs and boulders to hop.
+const LEDGE_ZONE := Vector3(-17, 0, -26)
+const JUMP_ZONES := [[Vector3(-17, 0, -26), 7.0], [Vector3(-6.5, 0, -12), 3.5], [Vector3(-6.5, 0, -112), 3.5], [Vector3(6.5, 0, -138), 3.0]]
+const SHARD_POS := Vector3(-18, 2.4, -28)
+var _shard: Node3D = null
+var _shard_light: OmniLight3D = null
 
 
 func _init() -> void:
@@ -65,6 +71,7 @@ func build_level() -> void:
 	register_checkpoint("conduit_path", Vector3(0, 0, -133), 0.0)
 	register_checkpoint("meeting", Vector3(0, 0, -148), 0.0)
 	_build_terrain()
+	_build_jump_spots()
 	_build_stream()
 	_build_forest_and_props()
 	_build_stone_circle()
@@ -95,6 +102,77 @@ func _build_terrain() -> void:
 		add_strip(PATH[i], PATH[i + 1], 2.6, path_m, 0.0)
 
 
+func _build_jump_spots() -> void:
+	var rock := mat("jump_rock", Color(0.36, 0.37, 0.36), 0.95)
+	var moss := mat("jump_moss", Color(0.2, 0.27, 0.24), 1.0)
+	var wood := mat("jump_wood", Color(0.24, 0.17, 0.11), 0.95)
+	var c := LEDGE_ZONE
+	# stepped ledge: 0.8 m rises (a jump clears ~1.4 m), shard on the top
+	add_box(c + Vector3(4.6, 0.4, 0.6), Vector3(2.0, 0.8, 2.0), rock, true, 0.15)
+	add_box(c + Vector3(2.6, 0.8, -0.8), Vector3(2.0, 1.6, 2.0), rock, true, -0.1)
+	add_box(c + Vector3(-1.0, 1.2, -2.0), Vector3(4.2, 2.4, 4.2), moss, true, 0.05)
+	add_box(c + Vector3(-3.4, 2.0, -3.6), Vector3(2.0, 4.0, 2.4), rock, true, 0.3)  # backdrop slab
+	_shard = Node3D.new()
+	_shard.position = SHARD_POS + Vector3(0, 0.6, 0)
+	add_child(_shard)
+	var sm := MeshInstance3D.new()
+	var prism := CylinderMesh.new()
+	prism.top_radius = 0.0
+	prism.bottom_radius = 0.22
+	prism.height = 0.45
+	prism.radial_segments = 4
+	sm.mesh = prism
+	sm.material_override = mat("ember_shard", Color(1.0, 0.5, 0.15), 0.3, Color(1.0, 0.45, 0.1), 3.0)
+	_shard.add_child(sm)
+	var sm2 := MeshInstance3D.new()
+	sm2.mesh = prism
+	sm2.material_override = sm.material_override
+	sm2.rotation.x = PI
+	sm2.position.y = -0.45
+	_shard.add_child(sm2)
+	_shard_light = add_omni(SHARD_POS + Vector3(0, 0.9, 0), Color(1.0, 0.5, 0.15), 1.1, 6.0)
+	var a := Area3D.new()
+	a.collision_layer = 0
+	a.collision_mask = Actor.LAYER_PARTY
+	a.monitorable = false
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = Vector3(1.6, 1.8, 1.6)
+	cs.shape = bs
+	a.add_child(cs)
+	a.position = SHARD_POS + Vector3(0, 0.9, 0)
+	add_child(a)
+	a.body_entered.connect(func(b: Node3D) -> void:
+		if b is Player and not GameState.has_flag("ember_shard_1"):
+			_collect_shard(b as Player))
+	# logs and boulders beside the path to hop over / onto
+	add_box(Vector3(-6.5, 0.28, -12), Vector3(3.4, 0.56, 0.62), wood, true, 0.35)
+	add_box(Vector3(-6.2, 0.28, -10.4), Vector3(2.6, 0.5, 0.55), wood, true, -0.2)
+	add_box(Vector3(-6.5, 0.45, -112), Vector3(1.6, 0.9, 1.4), rock, true, 0.5)
+	add_box(Vector3(-7.9, 0.75, -113.6), Vector3(1.5, 1.5, 1.5), rock, true, 0.2)
+	add_box(Vector3(6.5, 0.28, -138), Vector3(3.6, 0.56, 0.64), wood, true, -0.4)
+	# gentle terrain variation: low walkable rises away from the path and landmarks
+	var ground := mat("mound", Color(0.17, 0.17, 0.165), 1.0)
+	for m in [[Vector3(-13, 0, 4), 5.5, 0.7], [Vector3(4.8, 0, -22), 2.6, 0.4], [Vector3(-12, 0, -60), 6.0, 0.9], [Vector3(-16, 0, -80), 4.5, 0.6], [Vector3(-12, 0, -104), 4.5, 0.7], [Vector3(-12, 0, -128), 5.0, 0.7], [Vector3(-11, 0, -164), 5.0, 0.6], [Vector3(11, 0, -160), 4.5, 0.5]]:
+		add_mound(m[0], m[1], m[2], ground)
+
+
+func _collect_shard(p: Player) -> void:
+	GameState.set_flag("ember_shard_1")
+	_shard.visible = false
+	_shard_light.visible = false
+	p.heal(p.max_hp)
+	p.heat = 0.0
+	Combat.spawn_burst(self, SHARD_POS + Vector3(0, 0.8, 0), Color(1.0, 0.55, 0.2), 24, 3.0)
+	UI.toast("Found an Ember Shard - fully healed. (1 of ? hidden shards)")
+
+
+func _process_shard(delta: float) -> void:
+	if _shard != null and _shard.visible:
+		_shard.rotation.y += delta * 1.6
+		_shard.position.y = SHARD_POS.y + 0.6 + sin(_time * 2.0) * 0.1
+
+
 func _build_stream() -> void:
 	var water := mat("water", Color(0.1, 0.24, 0.3, 0.82), 0.08, Color(0.15, 0.5, 0.55), 0.25, 0.2)
 	for i in STREAM.size() - 1:
@@ -113,7 +191,17 @@ func _dist_to_polyline(p: Vector3, pts: Array) -> float:
 	return best
 
 
+func _clear_of_jump_zones(p: Vector3) -> bool:
+	for k in JUMP_ZONES:
+		var c: Vector3 = k[0]
+		if Vector2(p.x - c.x, p.z - c.z).length() < float(k[1]):
+			return false
+	return true
+
+
 func _clear_of_landmarks(p: Vector3) -> bool:
+	if not _clear_of_jump_zones(p):
+		return false
 	if _dist_to_polyline(p, PATH) < 5.0 or _dist_to_polyline(p, STREAM) < 3.0:
 		return false
 	for k in [[CIRCLE_CENTER, 13.0], [AERYN_POS, 9.0], [Vector3(0, 0, -150), 8.0], [Vector3(0, 0, 4), 6.0], [Vector3(3, 0, -68), 8.0], [Vector3(0, 0, -126), 9.0]]:
@@ -131,7 +219,7 @@ func _build_forest_and_props() -> void:
 	while z > -174.0:
 		for side in [-1.0, 1.0]:
 			var p := Vector3(side * rng.randf_range(15.0, 22.0), 0, z + rng.randf_range(-1.2, 1.2))
-			if _dist_to_polyline(p, STREAM) > 3.0:
+			if _dist_to_polyline(p, STREAM) > 3.0 and _clear_of_jump_zones(p):
 				pts.append(Vector4(p.x, p.z, rng.randf_range(0.8, 1.35), rng.randf() * TAU))
 		z -= 3.6
 	var tries := 0
@@ -366,6 +454,9 @@ func _build_triggers() -> void:
 # State / flow
 # =====================================================================
 func restore_state() -> void:
+	if GameState.has_flag("ember_shard_1"):
+		_shard.visible = false
+		_shard_light.visible = false
 	if GameState.has_flag("has_branch"):
 		_branch_prop.visible = false
 		_branch_interact.enabled = false
@@ -634,6 +725,7 @@ func on_player_respawned() -> void:
 # =====================================================================
 func _process(delta: float) -> void:
 	_time += delta
+	_process_shard(delta)
 	if _cage != null:
 		_surge_t += delta
 		var cycle := fmod(_surge_t, 4.3)

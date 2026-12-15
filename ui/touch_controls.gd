@@ -2,7 +2,8 @@ extends Control
 ## On-screen touch controls (phones/tablets, landscape):
 ## - floating move stick: touch anywhere on the left ~45% of the screen
 ## - camera: drag anywhere else on the right side
-## - buttons: ATK (attack), FIRE (fire-cast), DODGE, USE (interact), II (pause)
+## - buttons: ATK (attack), JUMP, FIRE (fire-cast), DODGE, USE (interact), LOCK (lock-on toggle),
+##   SWITCH (next target), II (pause). While locked, a quick horizontal flick on the right side switches target.
 ## Buttons press the same InputMap actions as the keyboard, so gameplay code reads one path.
 
 const STICK_RADIUS := 70.0
@@ -16,6 +17,10 @@ var _look_index: int = -1
 var _look_last: Vector2 = Vector2.ZERO
 var _button_touch: Dictionary = {}
 var _buttons: Array = []
+var _flick_acc: float = 0.0
+var _flick_done: bool = false
+var _flick: int = 0
+const FLICK_PX := 70.0
 
 
 func _ready() -> void:
@@ -42,10 +47,14 @@ func _layout() -> void:
 	# Keep the buttons thumb-sized on portrait/narrow screens too.
 	var k := clampf(minf(s.x / 1280.0, s.y / 720.0) * 1.0, 0.75, 1.4)
 	_buttons = [
-		{"action": "attack", "label": "ATK", "center": Vector2(s.x - 120 * k, s.y - 120 * k), "r": 64.0 * k},
-		{"action": "cast", "label": "FIRE", "center": Vector2(s.x - 255 * k, s.y - 78 * k), "r": 48.0 * k},
-		{"action": "dodge", "label": "DODGE", "center": Vector2(s.x - 98 * k, s.y - 268 * k), "r": 48.0 * k},
-		{"action": "interact", "label": "USE", "center": Vector2(s.x - 240 * k, s.y - 215 * k), "r": 44.0 * k},
+		# right-thumb cluster around ATK; spacing keeps every pair apart even with the 15% touch slop
+		{"action": "attack", "label": "ATK", "center": Vector2(s.x - 125 * k, s.y - 125 * k), "r": 62.0 * k},
+		{"action": "jump", "label": "JUMP", "center": Vector2(s.x - 275 * k, s.y - 95 * k), "r": 50.0 * k},
+		{"action": "cast", "label": "FIRE", "center": Vector2(s.x - 250 * k, s.y - 235 * k), "r": 46.0 * k},
+		{"action": "dodge", "label": "DODGE", "center": Vector2(s.x - 105 * k, s.y - 275 * k), "r": 48.0 * k},
+		{"action": "interact", "label": "USE", "center": Vector2(s.x - 395 * k, s.y - 90 * k), "r": 40.0 * k},
+		{"action": "lock_on", "label": "LOCK", "center": Vector2(s.x - 215 * k, s.y - 365 * k), "r": 38.0 * k},
+		{"action": "lock_next", "label": "SWITCH", "center": Vector2(s.x - 95 * k, s.y - 400 * k), "r": 34.0 * k},
 		{"action": "pause", "label": "II", "center": Vector2(s.x * 0.5, 40 * k), "r": 30.0 * k},
 	]
 	queue_redraw()
@@ -62,9 +71,29 @@ func release_all() -> void:
 	_button_touch.clear()
 	_stick_index = -1
 	_look_index = -1
+	_flick = 0
 	move_vector = Vector2.ZERO
 	_look_accum = Vector2.ZERO
 	queue_redraw()
+
+
+## -1 / +1 when a horizontal flick on the look side happened (used for target switching while locked).
+func consume_flick() -> int:
+	var f := _flick
+	_flick = 0
+	return f
+
+
+func button_center(action: String) -> Vector2:
+	for b in _buttons:
+		if b["action"] == action:
+			return b["center"]
+	return Vector2(-1, -1)
+
+
+func _is_locked() -> bool:
+	var p := GameState.player
+	return p != null and is_instance_valid(p) and p.get("lock_target") != null
 
 
 func consume_look() -> Vector2:
@@ -105,6 +134,8 @@ func _input(event: InputEvent) -> void:
 			elif _look_index == -1:
 				_look_index = t.index
 				_look_last = t.position
+				_flick_acc = 0.0
+				_flick_done = false
 		else:
 			if _button_touch.has(t.index):
 				Input.action_release(str(_button_touch[t.index]))
@@ -124,8 +155,14 @@ func _input(event: InputEvent) -> void:
 		if d.index == _stick_index:
 			_update_stick(d.position)
 		elif d.index == _look_index:
-			_look_accum += (d.position - _look_last) * float(GameState.settings.get("touch_look_sensitivity", 1.0))
+			var dl := d.position - _look_last
+			_look_accum += dl * float(GameState.settings.get("touch_look_sensitivity", 1.0))
 			_look_last = d.position
+			if _is_locked() and not _flick_done:
+				_flick_acc += dl.x
+				if absf(_flick_acc) > FLICK_PX:
+					_flick = 1 if _flick_acc > 0.0 else -1
+					_flick_done = true  # one switch per swipe
 
 
 func _stick_home() -> Vector2:
@@ -158,7 +195,7 @@ func _draw() -> void:
 	for b in _buttons:
 		var c: Vector2 = b["center"]
 		var r: float = b["r"]
-		var pressed := held.has(b["action"])
+		var pressed: bool = held.has(b["action"]) or (b["action"] == "lock_on" and _is_locked())
 		draw_circle(c, r, Color(1.0, 0.55, 0.2, 0.5) if pressed else Color(0.06, 0.07, 0.09, 0.45))
 		draw_arc(c, r, 0.0, TAU, 40, Color(1.0, 0.75, 0.45, 0.7), 2.0)
 		var label := str(b["label"])

@@ -74,7 +74,7 @@ func _build() -> void:
 		b.custom_minimum_size = Vector2(420, 38)
 		b.pressed.connect(_on_chapter.bind(id))
 		v.add_child(b)
-	var hint := _label("M1 greybox build - placeholder characters. Desktop: WASD + mouse, Q fire, Space dodge, F use. Phone: landscape, on-screen controls.", 14, Color(0.7, 0.72, 0.75))
+	var hint := _label("M1 playable build. Desktop: WASD + mouse, Space jump, Shift dodge, Q fire, Tab lock-on, F use. Phone: landscape, on-screen controls.", 14, Color(0.7, 0.72, 0.75))
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.custom_minimum_size = Vector2(700, 0)
 	v.add_child(hint)

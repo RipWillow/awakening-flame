@@ -170,7 +170,38 @@ func set_downed(on: bool) -> void:
 	position.y = radius if on else 0.0
 
 
+## Procedural jump feel (no jump clip in the glbs yet): squash > 0 squashes (landing), < 0 stretches (take-off).
+var squash: float = 0.0
+var air_pose: bool = false
+var _squash_applied: bool = false
+
+
+func pulse_squash(amount: float) -> void:
+	squash = amount
+
+
+func set_air(on: bool) -> void:
+	if on == air_pose:
+		return
+	air_pose = on
+	if anim_player != null:
+		anim_player.speed_scale = 0.3 if on else 1.0  # slowed run clip reads as a mid-air pose
+
+
+func _apply_squash(delta: float) -> void:
+	if absf(squash) < 0.001 and not _squash_applied:
+		return
+	squash = move_toward(squash, 0.0, delta * 1.6)
+	var k := Vector3(1.0 + squash * 0.5, 1.0 - squash, 1.0 + squash * 0.5)
+	if model_root != null:
+		model_root.scale = Vector3.ONE * model_scale * k
+	elif _body != null:
+		_body.scale = k
+	_squash_applied = absf(squash) >= 0.001
+
+
 func _process(delta: float) -> void:
+	_apply_squash(delta)
 	if _flash_t > 0.0:
 		_flash_t -= delta
 		var k := clampf(_flash_t / 0.12, 0.0, 1.0) * 0.8

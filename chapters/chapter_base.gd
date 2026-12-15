@@ -35,6 +35,7 @@ func _ready() -> void:
 	UI.set_objective("")
 	register_checkpoint("start", Vector3.ZERO, 0.0)
 	build_level()
+	GameState.apply_graphics()
 	_spawn_player()
 	_build_beacon()
 	restore_state()
@@ -187,6 +188,23 @@ func add_cyl(pos: Vector3, r: float, h: float, m: Material, collide: bool = true
 		sh.radius = r
 		sh.height = h
 		_static_for(mi, sh)
+	return mi
+
+
+## A gentle, walkable rise in the ground (truncated cone with convex collision; side slope stays well under 45 deg).
+func add_mound(pos: Vector3, r: float, h: float, m: Material, top_r: float = -1.0) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.bottom_radius = r
+	cm.top_radius = r * 0.55 if top_r < 0.0 else top_r
+	cm.height = h
+	cm.radial_segments = 18
+	cm.rings = 1
+	mi.mesh = cm
+	mi.material_override = m
+	mi.position = pos + Vector3(0, h * 0.5 - 0.02, 0)
+	add_child(mi)
+	_static_for(mi, cm.create_convex_shape())
 	return mi
 
 

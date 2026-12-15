@@ -10,6 +10,12 @@ const STAMINA_REGEN := 30.0
 const CAST_COOLDOWN := 0.42
 const CAST_HEAT := 21.0
 const HEAT_COOL := 16.0
+const JUMP_VELOCITY := 7.8      # ~1.4 m apex with the gravity below
+const COYOTE_TIME := 0.12       # can still jump this long after running off an edge
+const JUMP_BUFFER := 0.14       # a press this early before landing still jumps
+const LOCK_RANGE := 22.0        # lock-on acquire distance
+const LOCK_KEEP := 30.0         # lock drops beyond this
+const LOCK_REPICK := 16.0       # after a lock drops, auto-pick the next enemy within this
 const COMBO := [
 	{"dmg": 12.0, "time": 0.36, "hit": 0.13, "reach": 2.3, "arc": 110.0, "kb": 3.0},
 	{"dmg": 13.0, "time": 0.36, "hit": 0.13, "reach": 2.3, "arc": 110.0, "kb": 3.0},
@@ -30,6 +36,14 @@ var dodge_dir: Vector3 = Vector3.ZERO
 var _focus: Interactable = null
 var _regen_check_t: float = 0.0
 var _out_of_combat: bool = true
+var _coyote: float = 0.0
+var _jump_buf: float = 0.0
+var jumps: int = 0
+var lock_target: Actor = null
+var _lock_marker: Node3D = null
+var _marker_t: float = 0.0
+var _lunge: float = 2.6
+signal lock_changed(target: Actor)
 
 
 func _ready() -> void:
@@ -38,6 +52,10 @@ func _ready() -> void:
 	add_to_group("player")
 	collision_layer = LAYER_PARTY
 	collision_mask = LAYER_WORLD | LAYER_ENEMY
+	air_control = 0.8
+	fall_gravity_mult = 1.55
+	low_jump_gravity_mult = 2.2
+	landed.connect(_on_landed)
 	GameState.player = self
 
 
@@ -51,6 +69,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
+		if mb.pressed and not GameState.is_input_locked():
+			if mb.button_index == MOUSE_BUTTON_MIDDLE:
+				toggle_lock()
+				return
+			if mb.button_index == MOUSE_BUTTON_WHEEL_UP or mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+				if lock_target != null:
+					switch_lock(1 if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1)
+				return
 		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
 			if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 				if not get_tree().paused and not Dialogue.active:
@@ -68,6 +94,27 @@ func _physics_process(delta: float) -> void:
 	cast_cd = maxf(0.0, cast_cd - delta)
 	_update_resources(delta)
 	var locked := GameState.is_input_locked()
+	_update_lock()
+	if is_on_floor():
+		_coyote = COYOTE_TIME
+	else:
+		_coyote = maxf(0.0, _coyote - delta)
+	_jump_buf = maxf(0.0, _jump_buf - delta)
+	jump_held = Input.is_action_pressed("jump")
+	if not locked:
+		if Input.is_action_just_pressed("jump"):
+			_jump_buf = JUMP_BUFFER
+		if Input.is_action_just_pressed("lock_on"):
+			toggle_lock()
+		if Input.is_action_just_pressed("lock_next"):
+			switch_lock(1)
+		if Input.is_action_just_pressed("lock_prev"):
+			switch_lock(-1)
+		var fl: int = UI.touch.consume_flick()
+		if fl != 0 and lock_target != null:
+			switch_lock(fl)
+	if _jump_buf > 0.0 and _coyote > 0.0 and (state == "move" or state == "cast") and bool(GameState.abilities.get("jump", true)):
+		_do_jump()
 	var iv := Vector2.ZERO
 	if not locked:
 		iv = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -86,7 +133,10 @@ func _physics_process(delta: float) -> void:
 	match state:
 		"move":
 			apply_move(move_dir * move_speed, delta)
-			if move_dir.length() > 0.1:
+			if lock_target != null and lock_target.global_position.distance_to(global_position) < 12.0:
+				face_dir(lock_target.global_position - global_position, delta, 14.0)  # strafe while locked
+				visual.play("run" if move_dir.length() > 0.1 else "idle")
+			elif move_dir.length() > 0.1:
 				face_dir(move_dir, delta, 12.0)
 				visual.play("run")
 			else:
@@ -105,6 +155,7 @@ func _physics_process(delta: float) -> void:
 				state = "move"
 		_:
 			apply_move(Vector3.ZERO, delta)
+	visual.set_air(airborne and state == "move")
 	_update_focus()
 	UI.update_player(self)
 
@@ -153,15 +204,23 @@ func _start_swing() -> void:
 	state_t = 0.0
 	hit_done = false
 	combo_queued = false
-	var t := Combat.find_target(self, global_position, forward(), 4.5, 75.0)
+	var t: Actor = null
+	if lock_target != null and lock_target.global_position.distance_to(global_position) < 6.0:
+		t = lock_target
+	else:
+		t = Combat.find_target(self, global_position, forward(), 4.5, 75.0)
+	_lunge = 2.6
 	if t != null:
 		face_now(t.global_position - global_position)
+		var gap := t.global_position.distance_to(global_position) - t.body_radius - body_radius
+		if gap > 1.0:
+			_lunge = clampf(gap * 4.0, 2.6, 9.0)  # close the distance to a locked/aimed target
 	visual.play("attack")
 
 
 func _tick_attack(delta: float) -> void:
 	var c: Dictionary = COMBO[combo_idx]
-	var lunge := 2.6 if state_t < 0.12 else 0.0
+	var lunge := _lunge if state_t < 0.12 else 0.0
 	apply_move(forward() * lunge, delta)
 	if not hit_done and state_t >= float(c["hit"]):
 		hit_done = true
@@ -217,7 +276,9 @@ func _aim_direction() -> Vector3:
 	if camera_rig != null and camera_rig.camera != null:
 		cam_fwd = -camera_rig.camera.global_transform.basis.z
 	var origin := global_position + Vector3(0, 1.3, 0)
-	var t := Combat.find_target(self, global_position, cam_fwd, 30.0, 28.0)
+	var t: Actor = lock_target
+	if t == null:
+		t = Combat.find_target(self, global_position, cam_fwd, 30.0, 28.0)
 	if t != null:
 		return ((t.global_position + Vector3(0, t.body_height * 0.55, 0)) - origin).normalized()
 	var d := cam_fwd
@@ -280,7 +341,147 @@ func revive_at(xf: Transform3D) -> void:
 	heat = 0.0
 	overheated = false
 	visual.set_downed(false)
+	set_lock(null)
 	UI.show_death(false)
 	hp_changed.emit(hp, max_hp)
 	if camera_rig:
 		camera_rig.snap()
+
+
+# ---------- jump ----------
+func _do_jump() -> void:
+	jump_impulse = JUMP_VELOCITY
+	_jump_buf = 0.0
+	_coyote = 0.0
+	jumps += 1
+	visual.pulse_squash(-0.12)
+
+
+func _on_landed(fall_speed: float) -> void:
+	if fall_speed > 3.0:
+		visual.pulse_squash(clampf(fall_speed * 0.014, 0.05, 0.2))
+	if fall_speed > 12.0 and camera_rig:
+		camera_rig.shake(0.25)
+
+
+# ---------- lock-on ----------
+func _cam_forward() -> Vector3:
+	if camera_rig != null:
+		return Basis(Vector3.UP, camera_rig.yaw) * Vector3.FORWARD
+	return forward()
+
+
+func _lock_ok(t: Actor, max_d: float) -> bool:
+	return t != null and is_instance_valid(t) and not t.dead and t.is_inside_tree() and t.global_position.distance_to(global_position) <= max_d
+
+
+func toggle_lock() -> void:
+	if lock_target != null:
+		set_lock(null)
+		return
+	var t := Combat.find_target(self, global_position, _cam_forward(), LOCK_RANGE, 75.0)
+	if t == null:
+		t = Combat.find_target(self, global_position, _cam_forward(), LOCK_RANGE * 0.6, 180.0)
+	if t == null:
+		UI.show_caption("No enemy in range to lock on to.", 1.2)
+	set_lock(t)
+
+
+func _bearing(t: Actor) -> float:
+	var d := t.global_position - global_position
+	return atan2(-d.x, -d.z)
+
+
+## dir +1 = next target to the right on screen, -1 = to the left (wraps around).
+func switch_lock(dir: int) -> void:
+	if lock_target == null:
+		toggle_lock()
+		return
+	var bc := _bearing(lock_target)
+	var best: Actor = null
+	var best_d := INF
+	for n in Combat.hostiles_of(self):
+		var t := n as Actor
+		if t == lock_target or not _lock_ok(t, LOCK_RANGE):
+			continue
+		var d := fposmod(-angle_difference(bc, _bearing(t)) * float(dir), TAU)
+		if d < best_d:
+			best_d = d
+			best = t
+	if best != null:
+		set_lock(best)
+
+
+func set_lock(t: Actor) -> void:
+	lock_target = t
+	if camera_rig != null:
+		camera_rig.lock_target = t
+	_ensure_marker()
+	_lock_marker.visible = t != null
+	lock_changed.emit(t)
+
+
+func _update_lock() -> void:
+	if lock_target == null:
+		return
+	if not _lock_ok(lock_target, LOCK_KEEP):
+		var next: Actor = null
+		var bd := INF
+		for n in Combat.hostiles_of(self):
+			var e := n as Actor
+			if e != lock_target and _lock_ok(e, LOCK_REPICK):
+				var d := e.global_position.distance_to(global_position)
+				if d < bd:
+					bd = d
+					next = e
+		set_lock(next)
+
+
+func _ensure_marker() -> void:
+	if _lock_marker != null and is_instance_valid(_lock_marker):
+		return
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(1.0, 0.45, 0.12)
+	m.no_depth_test = true
+	m.render_priority = 10
+	_lock_marker = Node3D.new()
+	_lock_marker.name = "LockMarker"
+	var ring := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.62
+	tm.outer_radius = 0.74
+	ring.mesh = tm
+	ring.material_override = m
+	ring.name = "Ring"
+	ring.position.y = 0.06
+	_lock_marker.add_child(ring)
+	var arrow := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.22
+	cm.bottom_radius = 0.0
+	cm.height = 0.38
+	cm.radial_segments = 4
+	arrow.mesh = cm
+	arrow.material_override = m
+	arrow.name = "Arrow"
+	_lock_marker.add_child(arrow)
+	_lock_marker.visible = false
+	get_parent().add_child(_lock_marker)
+
+
+func _process(delta: float) -> void:
+	if _lock_marker == null or not is_instance_valid(_lock_marker) or not _lock_marker.visible:
+		return
+	if lock_target == null or not is_instance_valid(lock_target):
+		_lock_marker.visible = false
+		return
+	_marker_t += delta
+	var r := maxf(lock_target.body_radius * 1.6, 0.6)
+	_lock_marker.global_position = lock_target.global_position
+	var ring := _lock_marker.get_node("Ring") as Node3D
+	ring.scale = Vector3.ONE * (r / 0.68) * (1.0 + sin(_marker_t * 6.0) * 0.05)
+	ring.rotation.y = _marker_t * 1.5
+	var arrow := _lock_marker.get_node("Arrow") as Node3D
+	arrow.position.y = lock_target.body_height + 0.55 + sin(_marker_t * 4.0) * 0.08
+	arrow.rotation.y = _marker_t * 2.0
