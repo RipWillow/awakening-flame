@@ -6,6 +6,9 @@ func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	var view := args[0] if args.size() > 0 else "front"
 	if args.size() > 1: out_path = args[1]
+	var names: Array = ["gabriel","will","elira","aeryn"]
+	if args.size() > 2: names = Array(args[2].split(","))
+	var spacing := 2.0 if args.size() < 4 else float(args[3])
 	var cfgs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/characters.json"))
 	var world := Node3D.new()
 	get_root().add_child(world)
@@ -25,12 +28,13 @@ func _initialize() -> void:
 	floor_m.mesh = pm
 	world.add_child(floor_m)
 	var x := -3.0
-	for n in ["gabriel","will","elira","aeryn"]:
+	for n in names:
 		var v := CharacterVisual.new()
 		world.add_child(v)
 		v.configure(cfgs[n])
+		v.play("idle")
 		v.position = Vector3(x, 0, 0)
-		x += 2.0
+		x += spacing
 		# marker pole at 1.8 m
 		var pole := MeshInstance3D.new()
 		var cm := CylinderMesh.new(); cm.height = 1.8; cm.top_radius = 0.02; cm.bottom_radius = 0.02

@@ -1,8 +1,10 @@
 extends Node
 ## Offscreen game-view screenshots (needs a display, e.g. xvfb):
+##   [--spawn=kind,x,z;...]
 ##   xvfb-run -a godot --rendering-driver opengl3 --resolution 1280x720 --path . -- --shot [--views=x,z,yaw;x,z,yaw] [--out=prefix] [--low] [--hud]
 ## Loads Chapter 1, skips the opening dialogue, then for each view teleports Gabriel, turns the camera and saves <prefix>_<i>.png.
 var _views: Array = [[0.0, 6.0, 0.0]]
+var _spawns: Array = []  # --spawn=kind,x,z;kind,x,z  (enemies placed after load, for creature shots)
 var _prefix := "/workspace/awakening-game/screenshots/game_view"
 
 
@@ -16,6 +18,10 @@ func _ready() -> void:
 				_views.append([float(f[0]), float(f[1]), deg_to_rad(float(f[2]))])
 		elif a.begins_with("--out="):
 			_prefix = a.substr(6)
+		elif a.begins_with("--spawn="):
+			for v in a.substr(8).split(";"):
+				var f := v.split(",")
+				_spawns.append([f[0], float(f[1]), float(f[2])])
 		elif a == "--low":
 			GameState.settings["graphics"] = "low"
 	_run()
@@ -39,6 +45,8 @@ func _run() -> void:
 	GameState.apply_graphics()
 	var hud := "--hud" in OS.get_cmdline_user_args()
 	var ch := GameState.chapter as ChapterBase
+	for sp in _spawns:
+		ch.spawn_enemy(sp[0], Vector3(sp[1], 0.0, sp[2]))
 	for i in _views.size():
 		var v: Array = _views[i]
 		UI.set_hud_visible(hud)

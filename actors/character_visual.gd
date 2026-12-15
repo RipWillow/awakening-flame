@@ -25,6 +25,10 @@ var anim_map: Dictionary = {"idle": "Idle", "run": "Run", "attack": "Attack", "c
 var anim_player: AnimationPlayer = null
 var model_root: Node3D = null
 var model_y_offset: float = 0.0
+## Optional "fx" config (creatures): recolour + energy rim via shaders/creature_fx.gdshader.
+var fx_cfg: Dictionary = {}
+var _fx_mats: Array[ShaderMaterial] = []
+const CREATURE_FX := preload("res://shaders/creature_fx.gdshader")
 var is_placeholder: bool = true
 var _body: Node3D = null
 var _weapon_pivot: Node3D = null
@@ -56,6 +60,7 @@ func configure(cfg: Dictionary) -> void:
 	radius = float(cfg.get("radius", radius))
 	model_scale = float(cfg.get("scale", 1.0))
 	model_y_offset = float(cfg.get("y_offset", 0.0))
+	fx_cfg = cfg.get("fx", {}) if cfg.get("fx", null) is Dictionary else {}
 	model_yaw_offset_deg = float(cfg.get("yaw_offset", 180.0))
 	var am: Variant = cfg.get("anims", null)
 	if am is Dictionary:
@@ -86,6 +91,8 @@ func build() -> void:
 				model_root.position.y = model_y_offset
 				add_child(model_root)
 				anim_player = _find_anim_player(model_root)
+				if not fx_cfg.is_empty():
+					_apply_fx(model_root)
 				is_placeholder = false
 				play("idle")
 				return
@@ -152,10 +159,61 @@ func play(state: String, speed: float = 1.0) -> void:
 func flash(col: Color = Color.WHITE) -> void:
 	_flash_t = 0.12
 	_flash_col = col
+	for m in _fx_mats:
+		m.set_shader_parameter("flash_color", col)
+
+
+func _fx_color(key: String, def: Color) -> Color:
+	var v: Variant = fx_cfg.get(key, null)
+	if v is Array and (v as Array).size() >= 3:
+		return Color(float(v[0]), float(v[1]), float(v[2]))
+	return def
+
+
+## Swap every surface of the model for a creature_fx ShaderMaterial that keeps the original albedo/texture.
+## fx keys: tint, energy (rgb), recolor, rim, bands, metal, rough, eyes (list of material names that glow).
+func _apply_fx(root: Node) -> void:
+	_fx_mats.clear()
+	var eyes: Array = fx_cfg.get("eyes", [])
+	var cache := {}
+	for n in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		for si in mi.mesh.get_surface_count():
+			var src: Material = mi.get_active_material(si)
+			if cache.has(src):
+				mi.set_surface_override_material(si, cache[src])
+				continue
+			var sm := ShaderMaterial.new()
+			sm.shader = CREATURE_FX
+			if src is BaseMaterial3D:
+				var b := src as BaseMaterial3D
+				sm.set_shader_parameter("albedo_color", b.albedo_color)
+				if b.albedo_texture != null:
+					sm.set_shader_parameter("albedo_tex", b.albedo_texture)
+			sm.set_shader_parameter("tint", _fx_color("tint", Color(1, 1, 1)))
+			sm.set_shader_parameter("energy", _fx_color("energy", Color(0.3, 0.8, 1.0)))
+			sm.set_shader_parameter("recolor", float(fx_cfg.get("recolor", 0.0)))
+			sm.set_shader_parameter("rim", float(fx_cfg.get("rim", 1.2)))
+			sm.set_shader_parameter("bands", float(fx_cfg.get("bands", 0.0)))
+			sm.set_shader_parameter("metal", float(fx_cfg.get("metal", 0.0)))
+			sm.set_shader_parameter("rough", float(fx_cfg.get("rough", 0.7)))
+			var nm := src.resource_name if src != null else ""
+			sm.set_shader_parameter("eye", 1.0 if eyes.has(nm) else 0.0)
+			cache[src] = sm
+			_fx_mats.append(sm)
+			mi.set_surface_override_material(si, sm)
+
+
+func has_clip(state: String) -> bool:
+	return _resolve_anim(state) != ""
 
 
 func set_alpha(a: float) -> void:
 	_alpha = a
+	for fm in _fx_mats:
+		fm.set_shader_parameter("alpha", a)
 	for i in _materials.size():
 		var m := _materials[i]
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if a < 0.99 else BaseMaterial3D.TRANSPARENCY_DISABLED
@@ -164,6 +222,8 @@ func set_alpha(a: float) -> void:
 
 
 func set_core_glow(k: float) -> void:
+	for fm in _fx_mats:
+		fm.set_shader_parameter("glow", k)
 	for i in _core_mats.size():
 		_core_mats[i].emission_energy_multiplier = _core_base[i] * (1.0 + k * 3.0)
 
@@ -208,6 +268,8 @@ func _process(delta: float) -> void:
 	if _flash_t > 0.0:
 		_flash_t -= delta
 		var k := clampf(_flash_t / 0.12, 0.0, 1.0) * 0.8
+		for fm in _fx_mats:
+			fm.set_shader_parameter("flash", k if _flash_t > 0.0 else 0.0)
 		for i in _materials.size():
 			var c := _base_colors[i].lerp(_flash_col, k)
 			c.a = _base_colors[i].a * _alpha

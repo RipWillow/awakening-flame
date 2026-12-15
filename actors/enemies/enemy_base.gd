@@ -96,5 +96,8 @@ func _on_died() -> void:
 	Combat.spawn_burst(get_parent(), global_position + Vector3(0, body_height * 0.5, 0), Color(0.5, 0.9, 1.0), 24, 5.0)
 	defeated.emit(self)
 	var tw := create_tween()
+	if visual.has_clip("death"):
+		visual.play("death")
+		tw.tween_interval(1.1)
 	tw.tween_property(visual, "scale", Vector3.ONE * 0.05, 0.35)
 	tw.tween_callback(queue_free)

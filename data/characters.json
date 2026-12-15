@@ -173,7 +173,7 @@
   },
   "ley_wyrmling": {
     "name": "Ley Wyrmling",
-    "model": "",
+    "model": "res://assets/creatures_q/Snake_angry.glb",
     "shape": "wyrm",
     "color": [
       0.18,
@@ -183,11 +183,42 @@
     "height": 0.7,
     "radius": 0.3,
     "max_hp": 32,
-    "speed": 6.2
+    "speed": 6.2,
+    "scale": 0.3,
+    "yaw_offset": 180,
+    "anims": {
+      "idle": "Snake_Idle",
+      "run": "Snake_Walk",
+      "attack": "Snake_Attack",
+      "cast": "Snake_Attack",
+      "dodge": "Snake_Jump",
+      "death": ""
+    },
+    "fx": {
+      "tint": [
+        0.25,
+        0.6,
+        1.0
+      ],
+      "energy": [
+        0.25,
+        0.75,
+        1.0
+      ],
+      "recolor": 0.85,
+      "rim": 1.6,
+      "bands": 0.9,
+      "rough": 0.35,
+      "eyes": [
+        "Yellow",
+        "Red",
+        "Teeth"
+      ]
+    }
   },
   "voltstalker_sentinel": {
     "name": "Voltstalker Sentinel",
-    "model": "",
+    "model": "res://assets/creatures_q/Stan.glb",
     "shape": "sentinel",
     "color": [
       0.32,
@@ -197,6 +228,32 @@
     "height": 2.6,
     "radius": 0.55,
     "max_hp": 140,
-    "speed": 2.4
+    "speed": 2.4,
+    "scale": 0.4,
+    "yaw_offset": 180,
+    "anims": {
+      "idle": "Idle",
+      "run": "Walk",
+      "attack": "Punch",
+      "cast": "Shoot",
+      "dodge": "Run",
+      "death": "Death"
+    },
+    "fx": {
+      "tint": [
+        0.36,
+        0.36,
+        0.38
+      ],
+      "energy": [
+        0.35,
+        0.85,
+        1.0
+      ],
+      "recolor": 0.75,
+      "rim": 0.9,
+      "metal": 0.6,
+      "rough": 0.4
+    }
   }
 }
