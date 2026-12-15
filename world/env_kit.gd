@@ -42,6 +42,7 @@ static func m(key: String) -> Material:
 				sm.set_shader_parameter("base_color", Color(0.2, 0.32, 0.19))
 				sm.set_shader_parameter("tip_color", Color(0.5, 0.68, 0.45))
 				sm.set_shader_parameter("normal_up", 0.85)
+				sm.set_shader_parameter("height_ref", 0.8)
 				sm.set_shader_parameter("shimmer", 0.25)
 				sm.set_shader_parameter("detail_tile", 1.5)
 		"rock", "moss":

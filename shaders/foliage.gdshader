@@ -25,13 +25,14 @@ void vertex() {
 	VERTEX.x += sin(TIME * 1.3 + ph) * w;
 	VERTEX.z += cos(TIME * 1.07 + ph * 1.3) * w * 0.7;
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	NORMAL = normalize(mix(NORMAL, vec3(0.0, 1.0, 0.0), normal_up));
 }
 
 void fragment() {
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}
+	// bias toward world up (view space) so thin cards light like the ground they stand on
+	NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, normal_up));
 	vec3 d = texture(detail, wp.xz * detail_tile + wp.y * 0.3).rgb;
 	vec3 c = mix(base_color, tip_color, h);
 	c *= 1.0 + (rnd - 0.5) * variation * 2.0;

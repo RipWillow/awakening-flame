@@ -84,6 +84,7 @@ func build_level() -> void:
 	_build_forest_and_props()
 	_build_ground_cover()
 	_build_ruins()
+	_build_wildlife()
 	_build_stone_circle()
 	_build_ley_veins()
 	_build_surge_site()
@@ -407,6 +408,53 @@ func _build_ground_cover() -> void:
 	scatter_props("Plant_3", ferns, {"DarkGreen": "leaf_low"}, 24.0, 60.0, false)
 	scatter_props("Plant_1", ferns2, {"Green": "leaf_low"}, 24.0, 60.0, false)
 	scatter_props("Flowers", flowers, {"Green": "grass"}, 24.0, 50.0, false, true)
+
+
+const WILD := preload("res://world/wildlife.gd")
+const BIRDS := preload("res://world/birds.gd")
+const CREATURES := "res://assets/creatures_q/"
+
+
+## Glowing elk (stag with capacitor antlers), deer, foxes and bird flocks.
+func _build_wildlife() -> void:
+	var antler := StandardMaterial3D.new()
+	antler.albedo_color = Color(0.55, 0.95, 0.9)
+	antler.emission_enabled = true
+	antler.emission = Color(0.25, 1.0, 0.9)
+	antler.emission_energy_multiplier = 2.4
+	var sheen := ShaderMaterial.new()
+	var sh := Shader.new()
+	sh.code = "shader_type spatial;\nrender_mode blend_add, unshaded, cull_back;\nuniform vec3 col : source_color = vec3(0.2, 0.8, 0.75);\nvoid fragment() { float f = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0); ALBEDO = col * f * (0.7 + 0.3 * sin(TIME * 2.0)); }"
+	sheen.shader = sh
+	var herds := [Vector3(14, 0, -30), Vector3(-14, 0, -74), Vector3(13, 0, -128), Vector3(-13, 0, -150)]
+	var n := 0
+	for i in herds.size():
+		var c: Vector3 = herds[i]
+		var members := [["Stag", 2.6], ["Deer", 1.9], ["Deer", 1.7]] if i % 2 == 0 else [["Deer", 1.9], ["Stag", 2.4]]
+		for m in members:
+			var off := Vector3(randf_range(-3.0, 3.0), 0, randf_range(-3.0, 3.0))
+			var w: Node3D = WILD.make(CREATURES + str(m[0]) + ".glb", c + off, float(m[1]), 100 + n)
+			n += 1
+			w.set("is_clear", _clear_of_landmarks)
+			add_child(w)
+			for mi in w.find_children("*", "MeshInstance3D", true, false):
+				var mesh_i := mi as MeshInstance3D
+				if String(mesh_i.name).contains("Horns"):
+					mesh_i.material_override = antler
+				else:
+					mesh_i.material_overlay = sheen
+	for c in [Vector3(-10, 0, -46), Vector3(10, 0, -112), Vector3(-9, 0, -8)]:
+		var f: Node3D = WILD.make(CREATURES + "Fox.glb", c, 0.8, 300 + n)
+		n += 1
+		f.set("is_clear", _clear_of_landmarks)
+		f.set("walk_speed", 1.6)
+		f.set("run_speed", 7.5)
+		add_child(f)
+	for c in [Vector3(0, 0, -20), Vector3(-4, 0, -95), Vector3(6, 0, -150)]:
+		var b: MultiMeshInstance3D = BIRDS.new()
+		b.set("center", c)
+		b.set("height", randf_range(14.0, 20.0))
+		add_child(b)
 
 
 ## Ruins of the old wardens: broken pillars, a standing arch, tumbled blocks.

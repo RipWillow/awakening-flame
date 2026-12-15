@@ -24,6 +24,7 @@ var anim_map: Dictionary = {"idle": "Idle", "run": "Run", "attack": "Attack", "c
 
 var anim_player: AnimationPlayer = null
 var model_root: Node3D = null
+var model_y_offset: float = 0.0
 var is_placeholder: bool = true
 var _body: Node3D = null
 var _weapon_pivot: Node3D = null
@@ -54,6 +55,7 @@ func configure(cfg: Dictionary) -> void:
 	height = float(cfg.get("height", height))
 	radius = float(cfg.get("radius", radius))
 	model_scale = float(cfg.get("scale", 1.0))
+	model_y_offset = float(cfg.get("y_offset", 0.0))
 	model_yaw_offset_deg = float(cfg.get("yaw_offset", 180.0))
 	var am: Variant = cfg.get("anims", null)
 	if am is Dictionary:
@@ -81,6 +83,7 @@ func build() -> void:
 			if model_root != null:
 				model_root.scale = Vector3.ONE * model_scale
 				model_root.rotation.y = deg_to_rad(model_yaw_offset_deg)
+				model_root.position.y = model_y_offset
 				add_child(model_root)
 				anim_player = _find_anim_player(model_root)
 				is_placeholder = false
