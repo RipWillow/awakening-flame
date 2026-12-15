@@ -1,18 +1,54 @@
 extends Node
-## Cheap offscreen game-view screenshot. Run (not headless, needs xvfb):
-##   xvfb-run -a godot --rendering-driver opengl3 --resolution 1280x720 --path . --script ... (as node in scene)
-var frames := 0
-var started := false
-var out := "/workspace/awakening-game/screenshots/game_view.png"
+## Offscreen game-view screenshots (needs a display, e.g. xvfb):
+##   xvfb-run -a godot --rendering-driver opengl3 --resolution 1280x720 --path . -- --shot [--views=x,z,yaw;x,z,yaw] [--out=prefix] [--low] [--hud]
+## Loads Chapter 1, skips the opening dialogue, then for each view teleports Gabriel, turns the camera and saves <prefix>_<i>.png.
+var _views: Array = [[0.0, 6.0, 0.0]]
+var _prefix := "/workspace/awakening-game/screenshots/game_view"
 
-func _process(_d: float) -> void:
-	frames += 1
-	if frames == 5 and not started:
-		started = true
-		GameState.new_game()
-		SceneRouter.go_to_chapter("ch1")
-	if frames == 240:
-		Dialogue.auto_advance = false
-		get_viewport().get_texture().get_image().save_png(out)
-		print("saved ", out)
-		get_tree().quit()
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--views="):
+			_views.clear()
+			for v in a.substr(8).split(";"):
+				var f := v.split(",")
+				_views.append([float(f[0]), float(f[1]), deg_to_rad(float(f[2]))])
+		elif a.begins_with("--out="):
+			_prefix = a.substr(6)
+		elif a == "--low":
+			GameState.settings["graphics"] = "low"
+	_run()
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _run() -> void:
+	await _frames(5)
+	GameState.new_game()
+	Dialogue.auto_advance = true
+	await SceneRouter.go_to_chapter("ch1")
+	var t := 0
+	while (Dialogue.active or SceneRouter.busy) and t < 600:
+		await _frames(1)
+		t += 1
+	Dialogue.auto_advance = false
+	GameState.apply_graphics()
+	var hud := "--hud" in OS.get_cmdline_user_args()
+	var ch := GameState.chapter as ChapterBase
+	for i in _views.size():
+		var v: Array = _views[i]
+		UI.set_hud_visible(hud)
+		ch.dbg_teleport(Vector3(v[0], 0.5, v[1]))
+		ch.player.rotation.y = v[2]
+		ch.camera_rig.yaw = v[2]
+		ch.camera_rig.snap()
+		ch.camera_rig.yaw = v[2]
+		await _frames(45)
+		var path := "%s_%d.png" % [_prefix, i]
+		get_viewport().get_texture().get_image().save_png(path)
+		print("saved ", path)
+	get_tree().quit()

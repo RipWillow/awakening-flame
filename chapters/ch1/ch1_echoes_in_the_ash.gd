@@ -89,17 +89,75 @@ func build_level() -> void:
 		aeryn.add_collision_exception_with(_cage_body)  # don't get pushed out of the cage
 
 
+const TERRAIN_SHADER := preload("res://shaders/terrain_splat.gdshader")
+const SPLAT_RECT := Vector4(-30.0, -180.0, 60.0, 200.0)
+var terrain_mat: ShaderMaterial = null
+
+
 func _build_terrain() -> void:
-	var gm := ShaderMaterial.new()
-	gm.shader = GROUND_SHADER
-	add_box(Vector3(0, -0.5, -80), Vector3(60, 1.0, 200), gm, true)
+	terrain_mat = ShaderMaterial.new()
+	terrain_mat.shader = TERRAIN_SHADER
+	for layer in ["grass", "forest", "path", "rock"]:
+		terrain_mat.set_shader_parameter(layer + "_alb", load("res://assets/terrain/%s_alb.jpg" % layer))
+		terrain_mat.set_shader_parameter(layer + "_nrm", load("res://assets/terrain/%s_nrm.jpg" % layer))
+	terrain_mat.set_shader_parameter("splat_rect", SPLAT_RECT)
+	terrain_mat.set_shader_parameter("splat", _bake_splat())
+	# visual ground: a flat plane with tangents; collision stays the simple box
+	var plane := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(SPLAT_RECT.z, SPLAT_RECT.w)
+	plane.mesh = pm
+	plane.material_override = terrain_mat
+	plane.position = Vector3(SPLAT_RECT.x + SPLAT_RECT.z * 0.5, 0.0, SPLAT_RECT.y + SPLAT_RECT.w * 0.5)
+	add_child(plane)
+	var body := add_box(Vector3(0, -0.5, -80), Vector3(60, 1.0, 200), terrain_mat, true)
+	body.visible = false
 	add_wall(Vector3(-23.5, 4, -80), Vector3(1, 10, 200))
 	add_wall(Vector3(23.5, 4, -80), Vector3(1, 10, 200))
 	add_wall(Vector3(0, 4, 15), Vector3(60, 10, 1))
 	add_wall(Vector3(0, 4, -176), Vector3(60, 10, 1))
-	var path_m := mat("path", Color(0.25, 0.23, 0.2), 1.0)
-	for i in PATH.size() - 1:
-		add_strip(PATH[i], PATH[i + 1], 2.6, path_m, 0.0)
+
+
+## Splat mask at 0.5 m per pixel: R = dirt path, G = forest floor, B = rock / gravel, remainder = grass.
+func _bake_splat() -> ImageTexture:
+	var w := int(SPLAT_RECT.z * 2.0)
+	var h := int(SPLAT_RECT.w * 2.0)
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var nz := FastNoiseLite.new()
+	nz.seed = 4242
+	nz.frequency = 0.08
+	var nz2 := FastNoiseLite.new()
+	nz2.seed = 99
+	nz2.frequency = 0.3
+	for y in h:
+		for x in w:
+			var wx := SPLAT_RECT.x + (x + 0.5) * 0.5
+			var wz := SPLAT_RECT.y + (y + 0.5) * 0.5
+			var p := Vector3(wx, 0, wz)
+			var n := nz.get_noise_2d(wx, wz)
+			var n2 := nz2.get_noise_2d(wx, wz)
+			var dp := _dist_to_polyline(p, PATH) + n * 0.7 + n2 * 0.25
+			var r := 1.0 - smoothstep(0.9, 2.1, dp)
+			# worn verge: patchy dirt either side of the path
+			r = maxf(r, (1.0 - smoothstep(2.0, 3.6, dp)) * clampf(n2 * 1.5 + 0.2, 0.0, 0.6))
+			var ds := _dist_to_polyline(p, STREAM)
+			var b := (1.0 - smoothstep(1.4, 2.8, ds + n2 * 0.5)) * 0.85
+			var g := smoothstep(11.0, 16.0, absf(wx) + n * 3.0)
+			g = maxf(g, clampf(n * 2.2 - 0.6, 0.0, 0.8))
+			# landmarks: surge site gravel, stone circle surround, the ledge
+			var da := Vector2(wx - AERYN_POS.x, wz - AERYN_POS.z).length()
+			b = maxf(b, (1.0 - smoothstep(4.0, 7.5, da + n * 1.5)) * 0.8)
+			var dc := Vector2(wx - CIRCLE_CENTER.x, wz - CIRCLE_CENTER.z).length()
+			r = maxf(r, (1.0 - smoothstep(10.0, 13.0, dc + n2)) * 0.5)
+			var dl := Vector2(wx - LEDGE_ZONE.x, wz - LEDGE_ZONE.z).length()
+			b = maxf(b, (1.0 - smoothstep(3.0, 6.0, dl + n)) * 0.9)
+			var tot := r + g + b
+			if tot > 1.0:
+				r /= tot
+				g /= tot
+				b /= tot
+			img.set_pixel(x, y, Color(r, g, b, 1.0))
+	return ImageTexture.create_from_image(img)
 
 
 func _build_jump_spots() -> void:
@@ -152,7 +210,7 @@ func _build_jump_spots() -> void:
 	add_box(Vector3(-7.9, 0.75, -113.6), Vector3(1.5, 1.5, 1.5), rock, true, 0.2)
 	add_box(Vector3(6.5, 0.28, -138), Vector3(3.6, 0.56, 0.64), wood, true, -0.4)
 	# gentle terrain variation: low walkable rises away from the path and landmarks
-	var ground := mat("mound", Color(0.17, 0.17, 0.165), 1.0)
+	var ground: Material = terrain_mat
 	for m in [[Vector3(-13, 0, 4), 5.5, 0.7], [Vector3(4.8, 0, -22), 2.6, 0.4], [Vector3(-12, 0, -60), 6.0, 0.9], [Vector3(-16, 0, -80), 4.5, 0.6], [Vector3(-12, 0, -104), 4.5, 0.7], [Vector3(-12, 0, -128), 5.0, 0.7], [Vector3(-11, 0, -164), 5.0, 0.6], [Vector3(11, 0, -160), 4.5, 0.5]]:
 		add_mound(m[0], m[1], m[2], ground)
 

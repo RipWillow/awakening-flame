@@ -206,6 +206,9 @@ func apply_graphics() -> void:
 	var ml: Variant = ch.get("moon_light")
 	if ml is DirectionalLight3D:
 		(ml as DirectionalLight3D).shadow_enabled = high
+	var tm: Variant = ch.get("terrain_mat")
+	if tm is ShaderMaterial:
+		(tm as ShaderMaterial).set_shader_parameter("hq", high)
 	var we: Variant = ch.get("world_env")
 	if we is WorldEnvironment and (we as WorldEnvironment).environment != null:
 		(we as WorldEnvironment).environment.glow_enabled = high
