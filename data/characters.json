@@ -3,7 +3,7 @@
  "gabriel": {
   "name": "Gabriel",
   "model": "res://assets/characters/gabriel/gabriel.glb",
-  "scale": 1.013,
+  "scale": 1.008,
   "yaw_offset": 180,
   "anims": {
    "idle": "Idle",
