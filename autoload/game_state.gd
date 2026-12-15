@@ -212,6 +212,9 @@ func apply_graphics() -> void:
 	var we: Variant = ch.get("world_env")
 	if we is WorldEnvironment and (we as WorldEnvironment).environment != null:
 		(we as WorldEnvironment).environment.glow_enabled = high
+	var sm: Variant = ch.get("sky_mat")
+	if sm is ShaderMaterial:
+		(sm as ShaderMaterial).set_shader_parameter("clouds", high)
 	for n in ch.get_tree().get_nodes_in_group("hq_detail"):
 		if n is Node3D:
 			(n as Node3D).visible = high

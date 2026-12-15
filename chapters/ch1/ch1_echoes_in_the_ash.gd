@@ -55,14 +55,22 @@ func _init() -> void:
 # =====================================================================
 func build_level() -> void:
 	setup_environment({
-		"top_color": Color(0.015, 0.035, 0.06),
-		"horizon_color": Color(0.1, 0.2, 0.22),
-		"ambient": Color(0.3, 0.42, 0.48),
-		"ambient_energy": 0.75,
-		"fog_color": Color(0.11, 0.19, 0.21),
-		"fog_density": 0.022,
-		"moon_color": Color(0.72, 0.82, 1.0),
-		"moon_energy": 0.65,
+		"top_color": Color(0.035, 0.055, 0.15),
+		"mid_color": Color(0.18, 0.21, 0.4),
+		"horizon_color": Color(0.45, 0.38, 0.52),
+		"glow_color": Color(1.0, 0.55, 0.3),
+		"sun_dir": Vector3(-0.15, -0.05, -1.0),
+		"moon1_dir": Vector3(0.62, 0.55, -0.56),
+		"moon2_dir": Vector3(-0.35, 0.3, -0.89),
+		"ambient": Color(0.33, 0.38, 0.55),
+		"ambient_energy": 0.85,
+		"fog_color": Color(0.2, 0.2, 0.32),
+		"fog_sun_scatter": 0.12,
+		"fog_density": 0.018,
+		"moon_color": Color(0.72, 0.8, 1.0),
+		"moon_energy": 0.95,
+		"dusk_color": Color(1.0, 0.58, 0.36),
+		"dusk_energy": 0.5,
 	})
 	register_checkpoint("start", Vector3(0, 0, 6), 0.0)
 	register_checkpoint("stone_circle", CIRCLE_CENTER + Vector3(0, 0, 11), 0.0)
@@ -431,7 +439,7 @@ func _build_ruins() -> void:
 
 func _build_stone_circle() -> void:
 	var stone := ENV.m("rock")
-	var floor_m := mat("circle_floor", Color(0.27, 0.27, 0.26), 1.0)
+	var floor_m := mat("circle_floor", Color(0.14, 0.14, 0.15), 1.0)
 	var scorched := mat("scorched", Color(0.05, 0.04, 0.035), 1.0, Color(1.0, 0.35, 0.08), 0.12)
 	add_cyl(CIRCLE_CENTER + Vector3(0, 0.03, 0), 10.5, 0.06, floor_m, false, 32)
 	for i in 5:

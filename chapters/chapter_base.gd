@@ -23,6 +23,8 @@ var checkpoints: Dictionary = {}
 var char_db: Dictionary = {}
 var world_env: WorldEnvironment = null
 var moon_light: DirectionalLight3D = null
+var dusk_light: DirectionalLight3D = null
+var sky_mat: ShaderMaterial = null
 var beacon: Node3D = null
 var _mat_cache: Dictionary = {}
 var _leaving: bool = false
@@ -94,41 +96,62 @@ func setup_environment(p: Dictionary) -> void:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
-	var sm := ShaderMaterial.new()
-	sm.shader = SKY_SHADER
-	for k in ["top_color", "horizon_color", "ground_color", "moon1_dir", "moon2_dir"]:
+	sky_mat = ShaderMaterial.new()
+	sky_mat.shader = SKY_SHADER
+	for k in ["top_color", "mid_color", "horizon_color", "glow_color", "ground_color", "sun_dir", "moon1_dir", "moon2_dir", "cloud_dark", "cloud_lit", "glow_strength"]:
 		if p.has(k):
-			sm.set_shader_parameter(k, p[k])
-	sky.sky_material = sm
+			sky_mat.set_shader_parameter(k, p[k])
+	sky.sky_material = sky_mat
 	sky.radiance_size = Sky.RADIANCE_SIZE_32
+	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = p.get("ambient", Color(0.3, 0.4, 0.45))
-	env.ambient_light_energy = float(p.get("ambient_energy", 0.7))
+	env.ambient_light_color = p.get("ambient", Color(0.34, 0.38, 0.55))
+	env.ambient_light_energy = float(p.get("ambient_energy", 0.85))
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	# cinematic grade: filmic ACES curve, gentle contrast and saturation lift
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = float(p.get("exposure", 1.05))
+	env.tonemap_white = 6.0
+	env.adjustment_enabled = true
+	env.adjustment_contrast = float(p.get("contrast", 1.06))
+	env.adjustment_saturation = float(p.get("saturation", 1.12))
 	env.fog_enabled = true
-	env.fog_light_color = p.get("fog_color", Color(0.12, 0.2, 0.22))
-	env.fog_density = float(p.get("fog_density", 0.02))
-	env.fog_sky_affect = 0.2
+	env.fog_light_color = p.get("fog_color", Color(0.26, 0.27, 0.4))
+	env.fog_density = float(p.get("fog_density", 0.018))
+	env.fog_sky_affect = 0.15
+	env.fog_sun_scatter = float(p.get("fog_sun_scatter", 0.25))
 	env.fog_height = float(p.get("fog_height", 0.8))
 	env.fog_height_density = float(p.get("fog_height_density", 0.1))
 	env.glow_enabled = true
-	env.glow_intensity = 0.7
-	env.glow_bloom = 0.05
+	env.glow_intensity = 0.8
+	env.glow_bloom = 0.06
 	env.glow_hdr_threshold = 0.9
 	world_env = WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)
+	# key light: the larger moon, cool, with shadows (off on Low)
 	moon_light = DirectionalLight3D.new()
 	moon_light.light_color = p.get("moon_color", Color(0.72, 0.8, 1.0))
-	moon_light.light_energy = float(p.get("moon_energy", 0.6))
+	moon_light.light_energy = float(p.get("moon_energy", 0.9))
 	moon_light.shadow_enabled = true
+	moon_light.shadow_blur = 1.5
 	moon_light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	moon_light.directional_shadow_max_distance = 45.0
 	add_child(moon_light)
-	var md: Vector3 = p.get("moon1_dir", Vector3(-0.45, 0.42, -0.79))
+	var md: Vector3 = p.get("moon1_dir", Vector3(0.62, 0.55, -0.56))
 	moon_light.look_at_from_position(Vector3.ZERO, -md.normalized(), Vector3.UP)
+	# warm rim: afterglow from the set sun, low on the horizon, no shadows
+	dusk_light = DirectionalLight3D.new()
+	dusk_light.light_color = p.get("dusk_color", Color(1.0, 0.6, 0.38))
+	dusk_light.light_energy = float(p.get("dusk_energy", 0.45))
+	dusk_light.shadow_enabled = false
+	dusk_light.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+	add_child(dusk_light)
+	var sd: Vector3 = p.get("sun_dir", Vector3(-0.15, -0.05, -1.0))
+	var ld := Vector3(sd.x, 0.18, sd.z).normalized()
+	dusk_light.look_at_from_position(Vector3.ZERO, -ld, Vector3.UP)
+	moon_light.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 
 
 # ---------- materials / primitives ----------
