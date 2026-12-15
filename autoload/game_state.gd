@@ -155,3 +155,25 @@ func _add_axis(action: String, axis: JoyAxis, value: float) -> void:
 	ev.axis = axis
 	ev.axis_value = value
 	InputMap.action_add_event(action, ev)
+
+
+# --- web debug probe: window.__aof (read by automated browser tests; cheap, 4x per second) ---
+var _probe_t: float = 0.0
+
+
+func _process(delta: float) -> void:
+	if not OS.has_feature("web"):
+		return
+	_probe_t += delta
+	if _probe_t < 0.25:
+		return
+	_probe_t = 0.0
+	var d := {"touch_mode": touch_mode, "locked": is_input_locked(), "chapter": chapter_id,
+		"dialogue": Dialogue.active, "paused": get_tree().paused, "vp": [get_viewport().get_visible_rect().size.x, get_viewport().get_visible_rect().size.y]}
+	if UI.touch != null:
+		d["touch_visible"] = UI.touch.visible
+		d["move"] = [UI.touch.move_vector.x, UI.touch.move_vector.y]
+	if is_instance_valid(player):
+		var p: Vector3 = (player as Node3D).global_position
+		d["pos"] = [snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01)]
+	JavaScriptBridge.eval("window.__aof=" + JSON.stringify(d) + ";", true)

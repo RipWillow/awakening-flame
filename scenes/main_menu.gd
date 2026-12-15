@@ -10,6 +10,9 @@ func _ready() -> void:
 	if "--smoke" in OS.get_cmdline_user_args():
 		var s: Node = (load("res://tools/smoke_test.gd") as Script).new()
 		get_tree().root.add_child.call_deferred(s)
+	elif "--touchtest" in OS.get_cmdline_user_args():
+		var tt: Node = (load("res://tools/touch_test.gd") as Script).new()
+		get_tree().root.add_child.call_deferred(tt)
 
 
 func _build() -> void:
