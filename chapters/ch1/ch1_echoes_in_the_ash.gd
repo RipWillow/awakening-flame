@@ -185,9 +185,9 @@ func _bake_splat() -> ImageTexture:
 
 
 func _build_jump_spots() -> void:
-	var rock := mat("jump_rock", Color(0.36, 0.37, 0.36), 0.95)
-	var moss := mat("jump_moss", Color(0.2, 0.27, 0.24), 1.0)
-	var wood := mat("jump_wood", Color(0.24, 0.17, 0.11), 0.95)
+	var rock := ENV.m("rock")
+	var moss := ENV.m("rock")
+	var wood := ENV.m("bark")
 	var c := LEDGE_ZONE
 	# stepped ledge: 0.8 m rises (a jump clears ~1.4 m), shard on the top
 	add_box(c + Vector3(4.6, 0.4, 0.6), Vector3(2.0, 0.8, 2.0), rock, true, 0.15)
