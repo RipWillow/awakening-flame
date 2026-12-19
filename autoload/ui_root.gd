@@ -363,6 +363,7 @@ func _pill_button(text: String, bg_col: Color) -> Button:
 	hb.bg_color = bg_col.lightened(0.15)
 	b.add_theme_stylebox_override("hover", hb)
 	b.add_theme_stylebox_override("pressed", hb)
+	b.pressed.connect(func() -> void: AudioManager.play_ui("click"))
 	return b
 
 
@@ -412,6 +413,7 @@ func _button(text: String) -> Button:
 	b.text = text
 	b.custom_minimum_size = Vector2(300, 52)
 	b.add_theme_font_size_override("font_size", 22)
+	b.pressed.connect(func() -> void: AudioManager.play_ui("click"))
 	return b
 
 
@@ -500,6 +502,7 @@ func show_caption(text: String, secs: float = 3.0) -> void:
 func toast(text: String, secs: float = 2.5) -> void:
 	toast_label.text = text
 	_toast_t = secs
+	AudioManager.play_ui("toast_chime")
 
 
 func show_title_card(title: String, subtitle: String) -> void:

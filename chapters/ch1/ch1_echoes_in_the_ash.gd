@@ -54,6 +54,7 @@ func shard_pos() -> Vector3:
 	return Vector3(SHARD_POS.x, shard_top, SHARD_POS.z)
 var _shard: Node3D = null
 var _shard_light: OmniLight3D = null
+var world_streamer: WorldStreamer = null
 
 
 func _init() -> void:
@@ -1407,6 +1408,12 @@ func restore_state() -> void:
 
 
 func begin() -> void:
+	if world_streamer == null:
+		world_streamer = WorldStreamer.new()
+		add_child(world_streamer)
+		world_streamer.brazier_spawned.connect(AudioManager.attach_brazier_emitter)
+		world_streamer.setup(player, terrain_field, TESTBED_SKIP_QUEST)
+		AudioManager.bind_world(player, terrain_field, world_streamer)
 	if _is_testbed_free_roam():
 		GameState.set_flag("ch1_woke")
 		set_objective("")
@@ -1896,7 +1903,7 @@ func _build_open_world_landmarks() -> void:
 			Vector2(180.0, -185.0), Vector2(360.0, -210.0), Vector2(210.0, -420.0), Vector2(-145.0, -260.0),
 			Vector2(-290.0, -175.0), Vector2(-380.0, -390.0), Vector2(-460.0, -40.0), Vector2(-190.0, 210.0),
 			Vector2(-410.0, 290.0), Vector2(140.0, 220.0), Vector2(340.0, 150.0), Vector2(490.0, -40.0),
-			Vector2(450.0, -410.0), Vector2(-40.0, -490.0), Vector2(40.0, 390.0), Vector2(-520.0, -260.0),
+			Vector2(40.0, 390.0), Vector2(-520.0, -260.0),
 		]
 		var gxforms: Array = []
 		for gp in gspecs:
@@ -1914,7 +1921,6 @@ func _build_open_world_landmarks() -> void:
 	var landmarks := [
 		[Vector2(175.0, -235.0), "arch", ley_glow],     # North-East Lakeshore Ruined Arch
 		[Vector2(-265.0, -330.0), "spire", ley_glow],   # North-West Ridge Ley Spire
-		[Vector2(15.0, -510.0), "arch", fire_glow],     # Far North Mountain Pass Gate
 		[Vector2(-220.0, 255.0), "beacon", fire_glow],  # South-West Ancient Watch Beacon
 		[Vector2(305.0, 230.0), "beacon", fire_glow],   # South-East Frontier Outpost
 		[Vector2(455.0, -85.0), "spire", ley_glow],     # Far East Ridge Monolith

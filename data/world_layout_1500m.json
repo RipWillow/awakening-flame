@@ -1,0 +1,3741 @@
+{
+  "schema": "awakening.world_layout",
+  "schema_version": 1,
+  "milestone": "H",
+  "title": "Awakening of the Flame - Milestone H open-world biome layout (1,500 m x 1,500 m)",
+  "units": "metres; positions are [x, z] world coordinates, Y up; yaw_deg about +Y",
+  "world": {
+    "size_m": [
+      1500,
+      1500
+    ],
+    "x_min": -750.0,
+    "x_max": 750.0,
+    "z_min": -825.0,
+    "z_max": 675.0,
+    "center": [
+      0.0,
+      -75.0
+    ],
+    "north_axis": "-Z (Chapter 1 runs north along -Z)",
+    "water_y": -0.25,
+    "perimeter_walls": {
+      "x": [
+        -740.0,
+        740.0
+      ],
+      "z": [
+        -815.0,
+        665.0
+      ],
+      "note": "free-roam only; --smoke keeps the Chapter 1 corridor walls"
+    },
+    "terrain_tiles": [
+      {
+        "name": "SculptedTerrain",
+        "step_m": 1.0,
+        "x": [
+          -48.0,
+          48.0
+        ],
+        "z": [
+          -200.0,
+          36.0
+        ]
+      },
+      {
+        "name": "LookoutPeakTerrain",
+        "step_m": 2.0,
+        "x": [
+          48.0,
+          176.0
+        ],
+        "z": [
+          -140.0,
+          -12.0
+        ]
+      },
+      {
+        "name": "OuterTerrainChunks",
+        "step_m": 5.0,
+        "grid": [
+          10,
+          10
+        ],
+        "chunk_size_m": 150.0
+      }
+    ],
+    "terrain_source": "game/world/terrain_field.gd (TerrainField)",
+    "lakes": [
+      {
+        "id": "ne_twilight_lake",
+        "center": [
+          260.0,
+          -290.0
+        ],
+        "radius_m": 92.0,
+        "bed_y": -2.1
+      },
+      {
+        "id": "sw_twilight_lake",
+        "center": [
+          -290.0,
+          120.0
+        ],
+        "radius_m": 72.0,
+        "bed_y": -1.85
+      }
+    ]
+  },
+  "protected_chapter1_corridor": {
+    "hard_exclusion_rect": {
+      "x_min": -48.0,
+      "x_max": 48.0,
+      "z_min": -200.0,
+      "z_max": 36.0
+    },
+    "exact_inner_terrain_rect": {
+      "x_min": -26.0,
+      "x_max": 26.0,
+      "z_min": -180.0,
+      "z_max": 18.0
+    },
+    "blend_band_note": "Terrain blends inner->outer across |x| 26..46, z -198..-180 and z 18..34.",
+    "milestone_g_scatter_exclusion_rect": {
+      "x_min": -46.0,
+      "x_max": 46.0,
+      "z_min": -198.0,
+      "z_max": 34.0
+    },
+    "smoke_corridor_walls": {
+      "x": [
+        -23.5,
+        23.5
+      ],
+      "z": [
+        -176.0,
+        15.0
+      ]
+    },
+    "rule": "No Milestone H hero footprint, medium prop, scatter instance or proxy collider may be placed inside hard_exclusion_rect. Hero footprints are tested as circles.",
+    "checkpoints": {
+      "start": [
+        0,
+        6
+      ],
+      "stone_circle": [
+        -2,
+        -31
+      ],
+      "ley_lines": [
+        3,
+        -62
+      ],
+      "surge_site": [
+        1.5,
+        -97
+      ],
+      "conduit_path": [
+        0,
+        -133
+      ],
+      "meeting": [
+        0,
+        -148
+      ]
+    }
+  },
+  "lookout_peak": {
+    "center": [
+      110.0,
+      -75.0
+    ],
+    "summit_y_m": 52.0,
+    "top_radius_m": 11.5,
+    "base_radius_m": 60.0,
+    "apron_radius_m": 76.0,
+    "tile_rect": {
+      "x_min": 48.0,
+      "x_max": 176.0,
+      "z_min": -140.0,
+      "z_max": -12.0
+    },
+    "spiral_trail": {
+      "turns": 1.5,
+      "start_angle_rad": 2.65,
+      "start_radius_m": 56.0,
+      "grade_deg": 9.4,
+      "trailhead": [
+        60.6,
+        -48.6
+      ],
+      "summit_arrival": [
+        120.6,
+        -80.7
+      ]
+    },
+    "keep_clear_radius_m": 68.0,
+    "existing_features": "Milestone G summit terrace, parapet, north vista arch, amber brazier + beacon beam, 12 spiral lanterns (procedural, not library slugs)"
+  },
+  "existing_milestone_g_features": {
+    "giant_ancient_tree_positions": [
+      [
+        180,
+        -185
+      ],
+      [
+        360,
+        -210
+      ],
+      [
+        210,
+        -420
+      ],
+      [
+        -145,
+        -260
+      ],
+      [
+        -290,
+        -175
+      ],
+      [
+        -380,
+        -390
+      ],
+      [
+        -460,
+        -40
+      ],
+      [
+        -190,
+        210
+      ],
+      [
+        -410,
+        290
+      ],
+      [
+        140,
+        220
+      ],
+      [
+        340,
+        150
+      ],
+      [
+        490,
+        -40
+      ],
+      [
+        450,
+        -410
+      ],
+      [
+        -40,
+        -490
+      ],
+      [
+        -520,
+        -260
+      ]
+    ],
+    "procedural_landmarks": [
+      {
+        "position": [
+          175,
+          -235
+        ],
+        "kind": "arch",
+        "label": "North-East Lakeshore Ruined Arch"
+      },
+      {
+        "position": [
+          -265,
+          -330
+        ],
+        "kind": "spire",
+        "label": "North-West Ridge Ley Spire"
+      },
+      {
+        "position": [
+          15,
+          -510
+        ],
+        "kind": "arch",
+        "label": "Far North Mountain Pass Gate"
+      },
+      {
+        "position": [
+          -220,
+          255
+        ],
+        "kind": "beacon",
+        "label": "South-West Ancient Watch Beacon"
+      },
+      {
+        "position": [
+          305,
+          230
+        ],
+        "kind": "beacon",
+        "label": "South-East Frontier Outpost"
+      },
+      {
+        "position": [
+          455,
+          -85
+        ],
+        "kind": "spire",
+        "label": "Far East Ridge Monolith"
+      }
+    ],
+    "open_world_scatter": "620 attempts of Quaternius pines/common trees + wave2/boulder_cluster_mossy, skipped inside corridor rect and lookout r<68"
+  },
+  "region_partition_note": "Regions are unions of axis-aligned rects that tile the world without overlap; inner_valley owns the corridor and Lookout Peak.",
+  "trails": [
+    {
+      "id": "lookout_spiral",
+      "name": "Lookout Peak 1.5-turn spiral trail",
+      "points": [
+        [
+          60.6,
+          -48.6
+        ],
+        [
+          63.6,
+          -97.5
+        ],
+        [
+          101.7,
+          -121.5
+        ],
+        [
+          139.6,
+          -105.9
+        ],
+        [
+          148.0,
+          -69.8
+        ],
+        [
+          126.0,
+          -45.0
+        ],
+        [
+          97.1,
+          -48.4
+        ],
+        [
+          85.2,
+          -70.6
+        ],
+        [
+          95.0,
+          -89.4
+        ],
+        [
+          112.2,
+          -91.2
+        ],
+        [
+          120.6,
+          -80.7
+        ]
+      ],
+      "grade_deg": 9.4,
+      "width_m": 6.0
+    },
+    {
+      "id": "valley_to_lookout",
+      "name": "Chapter 1 valley east exit to Lookout trailhead",
+      "points": [
+        [
+          24,
+          -60
+        ],
+        [
+          48,
+          -55
+        ],
+        [
+          60.6,
+          -48.6
+        ]
+      ],
+      "width_m": 5.0
+    },
+    {
+      "id": "north_grove_trail",
+      "name": "North trail to Ashwood Ridge & Ancient Grove",
+      "points": [
+        [
+          0,
+          -176
+        ],
+        [
+          -10,
+          -240
+        ],
+        [
+          -40,
+          -330
+        ],
+        [
+          -40,
+          -490
+        ],
+        [
+          15,
+          -505
+        ],
+        [
+          0,
+          -640
+        ]
+      ],
+      "width_m": 5.0
+    },
+    {
+      "id": "east_river_trail",
+      "name": "East trail to River Crossing & Marsh",
+      "points": [
+        [
+          60,
+          -48
+        ],
+        [
+          60.6,
+          -48.6
+        ],
+        [
+          150,
+          -20
+        ],
+        [
+          240,
+          -40
+        ],
+        [
+          330,
+          -120
+        ],
+        [
+          445,
+          -85
+        ],
+        [
+          470,
+          -200
+        ]
+      ],
+      "width_m": 5.0
+    },
+    {
+      "id": "south_monastery_trail",
+      "name": "South trail to Monastery Approach",
+      "points": [
+        [
+          0,
+          16
+        ],
+        [
+          -30,
+          90
+        ],
+        [
+          -60,
+          190
+        ],
+        [
+          0,
+          300
+        ],
+        [
+          0,
+          440
+        ]
+      ],
+      "width_m": 5.0
+    },
+    {
+      "id": "west_gearhollow_trail",
+      "name": "West trail to Gearhollow Outskirts",
+      "points": [
+        [
+          -24,
+          -70
+        ],
+        [
+          -90,
+          -70
+        ],
+        [
+          -200,
+          -60
+        ],
+        [
+          -330,
+          -60
+        ],
+        [
+          -430,
+          -60
+        ],
+        [
+          -520,
+          60
+        ],
+        [
+          -520,
+          230
+        ]
+      ],
+      "width_m": 5.0
+    }
+  ],
+  "regions": [
+    {
+      "id": "inner_valley",
+      "name": "Inner Valley (Chapter 1: Echoes in the Ash)",
+      "biome": "Ashen Wilds valley floor: ash meadow, stream, ley stone circle, rim forest",
+      "lore": "Book 1 Ch 1 \"Echoes in the Ash\": Gabriel wakes in the Ashen Wilds, follows the stream, finds the dragon stone circle and the empty scorched fifth pedestal, frees Aeryn at the Class Three ley surge, and meets Will and Elira.",
+      "splat": {
+        "primary": "grass",
+        "secondary": "forest (leaf litter)",
+        "path": "path",
+        "rock": "rock / gravel on ridges",
+        "note": "inside SPLAT_RECT (-30,-180,60x200) keep the baked Chapter 1 splat untouched"
+      },
+      "mood": "Painted twilight: indigo-violet zenith, mauve horizon, warm amber afterglow; the amber Lookout beacon is the valley anchor.",
+      "protected": true,
+      "bounds_rects": [
+        {
+          "x_min": -190,
+          "x_max": 220,
+          "z_min": -250,
+          "z_max": 160
+        }
+      ],
+      "elevation_slope_profile": {
+        "height_min_m": -2.1,
+        "height_p10_m": 1.4,
+        "height_median_m": 7.2,
+        "height_p90_m": 18.7,
+        "height_max_m": 52.0,
+        "slope_median_deg": 7.1,
+        "slope_p90_deg": 15.7,
+        "slope_max_deg": 80.2,
+        "below_water_pct": 1.4,
+        "source": "sampled from the analytic TerrainField._eval_outer replica (3000 samples)"
+      },
+      "hero_landmarks": [
+        {
+          "slug": "vanguard_watchtower",
+          "wave": "custom",
+          "position": [
+            -120,
+            -60
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 90,
+          "scale": 1.0,
+          "footprint_radius_m": 6,
+          "collision": "static_box",
+          "visibility_range_end_m": 650,
+          "narrative_role": "West rim watchtower silhouette framing the Chapter 1 valley",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 3.08
+        },
+        {
+          "slug": "giant_ancient_tree",
+          "wave": "wave2",
+          "position": [
+            60,
+            -225
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 20,
+          "scale": 1.8,
+          "footprint_radius_m": 9,
+          "collision": "static_convex",
+          "visibility_range_end_m": 780,
+          "narrative_role": "Ancient grove sentinel north of the meeting clearing, first skyline seen from spawn",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 1.4
+        },
+        {
+          "slug": "sylvanthorn_weirwood_arch",
+          "wave": "custom",
+          "position": [
+            -110,
+            105
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 35,
+          "scale": 1.0,
+          "footprint_radius_m": 8,
+          "collision": "static_trimesh",
+          "visibility_range_end_m": 650,
+          "narrative_role": "Weirwood arch marking the south trail out of the valley toward the monastery approach",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 1.4
+        },
+        {
+          "slug": "ley_pylon_conduit",
+          "wave": "custom",
+          "position": [
+            72,
+            30
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 0,
+          "scale": 1.1,
+          "footprint_radius_m": 3,
+          "collision": "static_box",
+          "visibility_range_end_m": 650,
+          "narrative_role": "Ley pylon at the lookout trailhead apron, guiding players east to the spiral trail",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 16.06
+        },
+        {
+          "slug": "vanguard_mage_lamp",
+          "wave": "custom",
+          "position": [
+            190,
+            -70
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 0,
+          "scale": 1.0,
+          "footprint_radius_m": 1.5,
+          "collision": "static_box",
+          "visibility_range_end_m": 500,
+          "narrative_role": "Mage lamp cluster lighting the east foot of Lookout Peak",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 2.03
+        },
+        {
+          "slug": "frontier_patrol_tower_distant",
+          "wave": "wave5a",
+          "position": [
+            -150,
+            -215
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 140,
+          "scale": 1.0,
+          "footprint_radius_m": 7,
+          "collision": "static_box",
+          "visibility_range_end_m": 700,
+          "narrative_role": "Distant patrol tower on the north-west rim, visible from the summit",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 14.57
+        }
+      ],
+      "medium_props": [
+        {
+          "slug": "pre_vanguard_marker_stones",
+          "wave": "wave3",
+          "count_target": 14,
+          "min_elevation_m": -2,
+          "max_elevation_m": 30,
+          "max_slope_deg": 18,
+          "min_spacing_m": 12,
+          "scale_range": [
+            0.9,
+            1.2
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 240,
+          "note": "perimeter trail markers outside the corridor"
+        },
+        {
+          "slug": "vanguard_signpost",
+          "wave": "custom",
+          "count_target": 6,
+          "min_elevation_m": -2,
+          "max_elevation_m": 25,
+          "max_slope_deg": 14,
+          "min_spacing_m": 40,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 220,
+          "note": "trail junctions to the four outer regions"
+        },
+        {
+          "slug": "rock_outcrop_stack",
+          "wave": "wave2",
+          "count_target": 8,
+          "min_elevation_m": 0,
+          "max_elevation_m": 32,
+          "max_slope_deg": 30,
+          "min_spacing_m": 25,
+          "scale_range": [
+            1.0,
+            1.6
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 240,
+          "note": "rim framing"
+        },
+        {
+          "slug": "log_light_moss",
+          "wave": "wave2",
+          "count_target": 10,
+          "min_elevation_m": -1,
+          "max_elevation_m": 20,
+          "max_slope_deg": 16,
+          "min_spacing_m": 10,
+          "scale_range": [
+            0.9,
+            1.2
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 200,
+          "note": ""
+        },
+        {
+          "slug": "boulder_cluster_mossy",
+          "wave": "wave2",
+          "count_target": 12,
+          "min_elevation_m": 0,
+          "max_elevation_m": 34,
+          "max_slope_deg": 28,
+          "min_spacing_m": 18,
+          "scale_range": [
+            1.0,
+            1.8
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 220,
+          "note": "matches Milestone G open-world rock scatter"
+        },
+        {
+          "slug": "vanguard_crystal_lantern",
+          "wave": "wave4_p0",
+          "count_target": 10,
+          "min_elevation_m": -2,
+          "max_elevation_m": 54,
+          "max_slope_deg": 20,
+          "min_spacing_m": 14,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 220,
+          "note": "approach lanterns to the lookout trailhead"
+        }
+      ],
+      "scatter_pools": [
+        {
+          "slug": "boulder_01",
+          "wave": "rocks",
+          "kind": "rocks",
+          "density_per_100m2": 0.25,
+          "max_instances_per_chunk": 40,
+          "slope_range_deg": [
+            0,
+            30
+          ],
+          "elevation_range_m": [
+            -1,
+            40
+          ],
+          "scale_range": [
+            0.8,
+            1.6
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_convex",
+            "radius_m": 0.9,
+            "note": "convex hull proxy per instance inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 150,
+          "visibility_range_fade_m": 15
+        },
+        {
+          "slug": "rock_moss_set_01",
+          "wave": "rocks",
+          "kind": "rocks",
+          "density_per_100m2": 0.6,
+          "max_instances_per_chunk": 90,
+          "slope_range_deg": [
+            0,
+            28
+          ],
+          "elevation_range_m": [
+            -1,
+            36
+          ],
+          "scale_range": [
+            0.8,
+            1.4
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 110,
+          "visibility_range_fade_m": 12
+        },
+        {
+          "slug": "fir_sapling",
+          "wave": "trees",
+          "kind": "trees",
+          "density_per_100m2": 0.35,
+          "max_instances_per_chunk": 60,
+          "slope_range_deg": [
+            0,
+            24
+          ],
+          "elevation_range_m": [
+            -1,
+            34
+          ],
+          "scale_range": [
+            1.4,
+            2.4
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_cylinder",
+            "radius_m": 0.25,
+            "note": "one StaticBody cylinder per instance, only for instances inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 160,
+          "visibility_range_fade_m": 18
+        },
+        {
+          "slug": "fern_02",
+          "wave": "foliage",
+          "kind": "foliage",
+          "density_per_100m2": 2.2,
+          "max_instances_per_chunk": 260,
+          "slope_range_deg": [
+            0,
+            26
+          ],
+          "elevation_range_m": [
+            -1,
+            30
+          ],
+          "scale_range": [
+            0.8,
+            1.3
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 70,
+          "visibility_range_fade_m": 10
+        },
+        {
+          "slug": "grass_medium_01",
+          "wave": "foliage",
+          "kind": "foliage",
+          "density_per_100m2": 4.0,
+          "max_instances_per_chunk": 420,
+          "slope_range_deg": [
+            0,
+            22
+          ],
+          "elevation_range_m": [
+            -1,
+            28
+          ],
+          "scale_range": [
+            0.8,
+            1.4
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 55,
+          "visibility_range_fade_m": 8
+        },
+        {
+          "slug": "twilight_wildflower_tuft",
+          "wave": "wave2",
+          "kind": "foliage",
+          "density_per_100m2": 1.2,
+          "max_instances_per_chunk": 160,
+          "slope_range_deg": [
+            0,
+            20
+          ],
+          "elevation_range_m": [
+            -1,
+            26
+          ],
+          "scale_range": [
+            0.9,
+            1.3
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 60,
+          "visibility_range_fade_m": 8
+        },
+        {
+          "slug": "ash_and_ember_scatter",
+          "wave": "wave4e",
+          "kind": "debris",
+          "density_per_100m2": 0.8,
+          "max_instances_per_chunk": 120,
+          "slope_range_deg": [
+            0,
+            18
+          ],
+          "elevation_range_m": [
+            -1,
+            24
+          ],
+          "scale_range": [
+            0.9,
+            1.2
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 50,
+          "visibility_range_fade_m": 8
+        }
+      ]
+    },
+    {
+      "id": "north_ashwood_ridge",
+      "name": "North: Ashwood Ridge & Ancient Grove",
+      "biome": "Ashwood Ridge conifer and silver-bark forest rising to an Ancient Grove and Old Elven ruins",
+      "lore": "Sylvanthorn border woods and Old Elven ruins (Book 1 Ch 13-16): silver-bark trees, pale lichens, thorny vines, serpent roots, defaced Old Elven statues and the collapsed central tower.",
+      "splat": {
+        "primary": "forest (leaf litter)",
+        "secondary": "moss",
+        "path": "path (grove trails)",
+        "rock": "rock on ridge crests"
+      },
+      "mood": "Cooler, shaded twilight under canopy; violet bioluminescent accents; ridge silhouettes against the afterglow.",
+      "protected": false,
+      "bounds_rects": [
+        {
+          "x_min": -750,
+          "x_max": 190,
+          "z_min": -825,
+          "z_max": -250
+        },
+        {
+          "x_min": 190,
+          "x_max": 750,
+          "z_min": -825,
+          "z_max": -560
+        }
+      ],
+      "elevation_slope_profile": {
+        "height_min_m": -2.1,
+        "height_p10_m": 1.4,
+        "height_median_m": 10.9,
+        "height_p90_m": 25.9,
+        "height_max_m": 40.1,
+        "slope_median_deg": 8.3,
+        "slope_p90_deg": 15.5,
+        "slope_max_deg": 28.1,
+        "below_water_pct": 0.2,
+        "source": "sampled from the analytic TerrainField._eval_outer replica (3000 samples)"
+      },
+      "hero_landmarks": [
+        {
+          "slug": "giant_ancient_tree",
+          "wave": "wave2",
+          "position": [
+            -40,
+            -490
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 0,
+          "scale": 2.0,
+          "footprint_radius_m": 10,
+          "collision": "static_convex",
+          "visibility_range_end_m": 780,
+          "narrative_role": "Crown tree of the Ancient Grove",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 4.38
+        },
+        {
+          "slug": "old_elven_collapsed_tower",
+          "wave": "wave5b",
+          "position": [
+            -300,
+            -560
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 25,
+          "scale": 1.0,
+          "footprint_radius_m": 14,
+          "collision": "static_trimesh",
+          "visibility_range_end_m": 750,
+          "narrative_role": "Collapsed Old Elven tower on Ashwood Ridge, skyline landmark from the Lookout",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 8.19
+        },
+        {
+          "slug": "sylvanthorn_weirwood_arch",
+          "wave": "custom",
+          "position": [
+            15,
+            -505
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 0,
+          "scale": 1.2,
+          "footprint_radius_m": 9,
+          "collision": "static_trimesh",
+          "visibility_range_end_m": 700,
+          "narrative_role": "Far North Mountain Pass gate arch (library replacement for the Milestone G greybox arch at (15,-510))",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 11.76
+        },
+        {
+          "slug": "old_elven_ruin_archway",
+          "wave": "wave4",
+          "position": [
+            -265,
+            -330
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 200,
+          "scale": 1.1,
+          "footprint_radius_m": 8,
+          "collision": "static_trimesh",
+          "visibility_range_end_m": 700,
+          "narrative_role": "North-West Ridge ruin arch beside the Milestone G ley spire",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 21.83
+        },
+        {
+          "slug": "sylvan_root_overhang_shelter",
+          "wave": "wave4d",
+          "position": [
+            -150,
+            -600
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 160,
+          "scale": 1.0,
+          "footprint_radius_m": 9,
+          "collision": "static_trimesh",
+          "visibility_range_end_m": 600,
+          "narrative_role": "Root-overhang shelter, optional camp in the deep grove",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 1.4
+        },
+        {
+          "slug": "sylvan_tree_dwelling_module",
+          "wave": "wave5b",
+          "position": [
+            -430,
+            -420
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 110,
+          "scale": 1.0,
+          "footprint_radius_m": 10,
+          "collision": "static_trimesh",
+          "visibility_range_end_m": 650,
+          "narrative_role": "Living-wood tree dwelling on the west shoulder of Ashwood Ridge",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 3.12
+        }
+      ],
+      "medium_props": [
+        {
+          "slug": "sylvan_living_wood_waymarker",
+          "wave": "wave5b",
+          "count_target": 10,
+          "min_elevation_m": 0,
+          "max_elevation_m": 36,
+          "max_slope_deg": 18,
+          "min_spacing_m": 30,
+          "scale_range": [
+            1.0,
+            1.1
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 240,
+          "note": ""
+        },
+        {
+          "slug": "sylvan_carved_sigil_oak",
+          "wave": "wave4d",
+          "count_target": 5,
+          "min_elevation_m": 2,
+          "max_elevation_m": 32,
+          "max_slope_deg": 20,
+          "min_spacing_m": 45,
+          "scale_range": [
+            1.0,
+            1.3
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 260,
+          "note": "cultist sigil trail clue"
+        },
+        {
+          "slug": "sylvan_patrol_marker_tree",
+          "wave": "wave4e",
+          "count_target": 12,
+          "min_elevation_m": 0,
+          "max_elevation_m": 34,
+          "max_slope_deg": 25,
+          "min_spacing_m": 20,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": false,
+            "shape": null
+          },
+          "visibility_range_end_m": 200,
+          "note": "small plate; trunk proxy comes from tree pool"
+        },
+        {
+          "slug": "old_elven_wall_kit",
+          "wave": "wave4c",
+          "count_target": 16,
+          "min_elevation_m": 0,
+          "max_elevation_m": 34,
+          "max_slope_deg": 22,
+          "min_spacing_m": 6,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 260,
+          "note": "ruin wall runs"
+        },
+        {
+          "slug": "old_elven_statue_defaced",
+          "wave": "wave4d",
+          "count_target": 9,
+          "min_elevation_m": 0,
+          "max_elevation_m": 32,
+          "max_slope_deg": 18,
+          "min_spacing_m": 8,
+          "scale_range": [
+            1.0,
+            1.2
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 240,
+          "note": ""
+        },
+        {
+          "slug": "old_elven_colonnade",
+          "wave": "wave4d",
+          "count_target": 6,
+          "min_elevation_m": 0,
+          "max_elevation_m": 30,
+          "max_slope_deg": 14,
+          "min_spacing_m": 10,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 260,
+          "note": ""
+        },
+        {
+          "slug": "log_fallen_giant_mossy",
+          "wave": "wave4_p0",
+          "count_target": 7,
+          "min_elevation_m": 0,
+          "max_elevation_m": 28,
+          "max_slope_deg": 20,
+          "min_spacing_m": 30,
+          "scale_range": [
+            1.0,
+            1.4
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 240,
+          "note": "climbable fallen giants"
+        },
+        {
+          "slug": "sylvan_patrol_gear_scatter",
+          "wave": "wave4d",
+          "count_target": 6,
+          "min_elevation_m": 0,
+          "max_elevation_m": 26,
+          "max_slope_deg": 16,
+          "min_spacing_m": 25,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": false,
+            "shape": null
+          },
+          "visibility_range_end_m": 180,
+          "note": "vanished patrol site"
+        }
+      ],
+      "scatter_pools": [
+        {
+          "slug": "sylvan_silver_bark_tree",
+          "wave": "wave4_p0",
+          "kind": "trees",
+          "density_per_100m2": 0.45,
+          "max_instances_per_chunk": 80,
+          "slope_range_deg": [
+            0,
+            26
+          ],
+          "elevation_range_m": [
+            0,
+            40
+          ],
+          "scale_range": [
+            1.6,
+            2.8
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_cylinder",
+            "radius_m": 0.45,
+            "note": "one StaticBody cylinder per instance, only for instances inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 190,
+          "visibility_range_fade_m": 20
+        },
+        {
+          "slug": "island_tree_02",
+          "wave": "trees",
+          "kind": "trees",
+          "density_per_100m2": 0.3,
+          "max_instances_per_chunk": 55,
+          "slope_range_deg": [
+            0,
+            24
+          ],
+          "elevation_range_m": [
+            0,
+            38
+          ],
+          "scale_range": [
+            1.8,
+            3.0
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_cylinder",
+            "radius_m": 0.4,
+            "note": "one StaticBody cylinder per instance, only for instances inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 190,
+          "visibility_range_fade_m": 20
+        },
+        {
+          "slug": "tree_small_02",
+          "wave": "trees",
+          "kind": "trees",
+          "density_per_100m2": 0.5,
+          "max_instances_per_chunk": 80,
+          "slope_range_deg": [
+            0,
+            26
+          ],
+          "elevation_range_m": [
+            0,
+            38
+          ],
+          "scale_range": [
+            1.2,
+            2.0
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_cylinder",
+            "radius_m": 0.25,
+            "note": "one StaticBody cylinder per instance, only for instances inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 160,
+          "visibility_range_fade_m": 18
+        },
+        {
+          "slug": "boulder_cluster_mossy",
+          "wave": "wave2",
+          "kind": "rocks",
+          "density_per_100m2": 0.2,
+          "max_instances_per_chunk": 35,
+          "slope_range_deg": [
+            0,
+            34
+          ],
+          "elevation_range_m": [
+            0,
+            40
+          ],
+          "scale_range": [
+            1.0,
+            2.0
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_convex",
+            "radius_m": 1.4,
+            "note": "convex hull proxy per instance inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 160,
+          "visibility_range_fade_m": 16
+        },
+        {
+          "slug": "ancient_fern_clump",
+          "wave": "wave3_cc0",
+          "kind": "foliage",
+          "density_per_100m2": 2.0,
+          "max_instances_per_chunk": 240,
+          "slope_range_deg": [
+            0,
+            28
+          ],
+          "elevation_range_m": [
+            0,
+            36
+          ],
+          "scale_range": [
+            0.9,
+            1.4
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 70,
+          "visibility_range_fade_m": 10
+        },
+        {
+          "slug": "pale_blue_flower_cluster",
+          "wave": "wave4_p0",
+          "kind": "foliage",
+          "density_per_100m2": 1.0,
+          "max_instances_per_chunk": 140,
+          "slope_range_deg": [
+            0,
+            22
+          ],
+          "elevation_range_m": [
+            0,
+            34
+          ],
+          "scale_range": [
+            0.9,
+            1.3
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 60,
+          "visibility_range_fade_m": 8
+        },
+        {
+          "slug": "sylvan_violet_blossom_canopy",
+          "wave": "wave5b",
+          "kind": "foliage",
+          "density_per_100m2": 0.4,
+          "max_instances_per_chunk": 60,
+          "slope_range_deg": [
+            0,
+            30
+          ],
+          "elevation_range_m": [
+            2,
+            40
+          ],
+          "scale_range": [
+            1.0,
+            1.4
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 120,
+          "visibility_range_fade_m": 14
+        },
+        {
+          "slug": "pale_fungus_cluster",
+          "wave": "wave4c",
+          "kind": "fungi",
+          "density_per_100m2": 0.7,
+          "max_instances_per_chunk": 100,
+          "slope_range_deg": [
+            0,
+            30
+          ],
+          "elevation_range_m": [
+            0,
+            34
+          ],
+          "scale_range": [
+            0.8,
+            1.3
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 55,
+          "visibility_range_fade_m": 8
+        },
+        {
+          "slug": "sylvan_serpent_root_ground",
+          "wave": "wave4_p0",
+          "kind": "debris",
+          "density_per_100m2": 0.5,
+          "max_instances_per_chunk": 70,
+          "slope_range_deg": [
+            0,
+            20
+          ],
+          "elevation_range_m": [
+            0,
+            32
+          ],
+          "scale_range": [
+            1.0,
+            1.3
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 80,
+          "visibility_range_fade_m": 10
+        }
+      ]
+    },
+    {
+      "id": "east_river_marsh_ruins",
+      "name": "East: River Crossing, Marsh & Sunken Ruins",
+      "biome": "River crossing into the North-East Twilight Lake, marsh shallows and half-sunken ruins",
+      "lore": "Shadowfen Mire (Book 1 Ch 6-8): black-barked trees, greasy moss curtains, looping roots, scum-coated water, mud islands and black stone ridges; Whisperwood riverbank (Ch 16).",
+      "splat": {
+        "primary": "mud / wet bank",
+        "secondary": "moss",
+        "path": "gravel riverbank",
+        "rock": "black mire rock"
+      },
+      "mood": "Low mist over water, sickly phosphorescent fungi glow, cold blue-green reflections of the twilight sky.",
+      "protected": false,
+      "bounds_rects": [
+        {
+          "x_min": 190,
+          "x_max": 750,
+          "z_min": -560,
+          "z_max": -250
+        },
+        {
+          "x_min": 220,
+          "x_max": 750,
+          "z_min": -250,
+          "z_max": 160
+        }
+      ],
+      "elevation_slope_profile": {
+        "height_min_m": -2.1,
+        "height_p10_m": 0.8,
+        "height_median_m": 7.5,
+        "height_p90_m": 19.5,
+        "height_max_m": 40.6,
+        "slope_median_deg": 7.0,
+        "slope_p90_deg": 15.6,
+        "slope_max_deg": 29.1,
+        "below_water_pct": 8.8,
+        "source": "sampled from the analytic TerrainField._eval_outer replica (3000 samples)"
+      },
+      "hero_landmarks": [
+        {
+          "slug": "shadowfen_ruin_arch",
+          "wave": "custom",
+          "position": [
+            420,
+            -230
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 270,
+          "scale": 1.1,
+          "footprint_radius_m": 8,
+          "collision": "static_trimesh",
+          "visibility_range_end_m": 700,
+          "narrative_role": "Sunken ruin arch on the east lakeshore",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 6.72
+        },
+        {
+          "slug": "whisperwood_riverbank_kit",
+          "wave": "wave4d",
+          "position": [
+            445,
+            -85
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 90,
+          "scale": 1.2,
+          "footprint_radius_m": 12,
+          "collision": "static_trimesh",
+          "visibility_range_end_m": 600,
+          "narrative_role": "River crossing bank at the Far East Ridge monolith",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 1.4
+        },
+        {
+          "slug": "shadowfen_crypt_pillar",
+          "wave": "custom",
+          "position": [
+            392,
+            -352
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 0,
+          "scale": 1.3,
+          "footprint_radius_m": 4,
+          "collision": "static_convex",
+          "visibility_range_end_m": 650,
+          "narrative_role": "Half-submerged crypt pillar in the marsh shallows",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 7.35
+        },
+        {
+          "slug": "ritual_stone_ring",
+          "wave": "custom",
+          "position": [
+            470,
+            -440
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 15,
+          "scale": 1.0,
+          "footprint_radius_m": 11,
+          "collision": "static_convex",
+          "visibility_range_end_m": 650,
+          "narrative_role": "Sunken ritual ring on the marsh rise",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 17.7
+        },
+        {
+          "slug": "giant_ancient_tree",
+          "wave": "wave2",
+          "position": [
+            450,
+            -410
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 60,
+          "scale": 1.7,
+          "footprint_radius_m": 9,
+          "collision": "static_convex",
+          "visibility_range_end_m": 780,
+          "narrative_role": "Giant tree over the marsh, Lookout skyline",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 16.89
+        },
+        {
+          "slug": "echo_engine_dome",
+          "wave": "wave3",
+          "position": [
+            560,
+            -520
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 220,
+          "scale": 1.0,
+          "footprint_radius_m": 16,
+          "collision": "static_trimesh",
+          "visibility_range_end_m": 750,
+          "narrative_role": "Buried Echo Engine dome on the far north-east shore",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 1.4
+        }
+      ],
+      "medium_props": [
+        {
+          "slug": "shadowfen_black_stone_ridge",
+          "wave": "wave3",
+          "count_target": 10,
+          "min_elevation_m": -1,
+          "max_elevation_m": 24,
+          "max_slope_deg": 32,
+          "min_spacing_m": 20,
+          "scale_range": [
+            1.0,
+            1.6
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 240,
+          "note": ""
+        },
+        {
+          "slug": "wet_bank_rock",
+          "wave": "wave4_p0",
+          "count_target": 18,
+          "min_elevation_m": -1.5,
+          "max_elevation_m": 8,
+          "max_slope_deg": 30,
+          "min_spacing_m": 8,
+          "scale_range": [
+            0.9,
+            1.5
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 200,
+          "note": ""
+        },
+        {
+          "slug": "log_mire_black_rot",
+          "wave": "wave4b",
+          "count_target": 12,
+          "min_elevation_m": -1.5,
+          "max_elevation_m": 8,
+          "max_slope_deg": 18,
+          "min_spacing_m": 10,
+          "scale_range": [
+            0.9,
+            1.3
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 200,
+          "note": ""
+        },
+        {
+          "slug": "shadowfen_mud_island",
+          "wave": "wave3_cc0",
+          "count_target": 10,
+          "min_elevation_m": -1.8,
+          "max_elevation_m": 1.0,
+          "max_slope_deg": 10,
+          "min_spacing_m": 14,
+          "scale_range": [
+            1.0,
+            1.8
+          ],
+          "collision": {
+            "enabled": false,
+            "shape": null
+          },
+          "visibility_range_end_m": 200,
+          "note": "CC0 source folder (terrain blend), not a standalone GLB"
+        },
+        {
+          "slug": "pale_ruin_block",
+          "wave": "wave4d",
+          "count_target": 14,
+          "min_elevation_m": -1.5,
+          "max_elevation_m": 12,
+          "max_slope_deg": 25,
+          "min_spacing_m": 6,
+          "scale_range": [
+            0.9,
+            1.4
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 220,
+          "note": "sunken ruin blocks"
+        },
+        {
+          "slug": "shadowfen_ruin_arch",
+          "wave": "custom",
+          "count_target": 3,
+          "min_elevation_m": -1.5,
+          "max_elevation_m": 12,
+          "max_slope_deg": 20,
+          "min_spacing_m": 30,
+          "scale_range": [
+            0.9,
+            1.1
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_trimesh"
+          },
+          "visibility_range_end_m": 260,
+          "note": "secondary arches"
+        }
+      ],
+      "scatter_pools": [
+        {
+          "slug": "shadowfen_black_bark_tree",
+          "wave": "wave3",
+          "kind": "trees",
+          "density_per_100m2": 0.35,
+          "max_instances_per_chunk": 60,
+          "slope_range_deg": [
+            0,
+            24
+          ],
+          "elevation_range_m": [
+            -1.2,
+            26
+          ],
+          "scale_range": [
+            1.4,
+            2.4
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_cylinder",
+            "radius_m": 0.4,
+            "note": "one StaticBody cylinder per instance, only for instances inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 180,
+          "visibility_range_fade_m": 20
+        },
+        {
+          "slug": "dead_tree_trunk_02",
+          "wave": "trees",
+          "kind": "trees",
+          "density_per_100m2": 0.25,
+          "max_instances_per_chunk": 45,
+          "slope_range_deg": [
+            0,
+            22
+          ],
+          "elevation_range_m": [
+            -1.2,
+            26
+          ],
+          "scale_range": [
+            1.2,
+            2.0
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_cylinder",
+            "radius_m": 0.35,
+            "note": "one StaticBody cylinder per instance, only for instances inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 170,
+          "visibility_range_fade_m": 18
+        },
+        {
+          "slug": "sylvan_reed_clump",
+          "wave": "wave2",
+          "kind": "foliage",
+          "density_per_100m2": 2.4,
+          "max_instances_per_chunk": 280,
+          "slope_range_deg": [
+            0,
+            14
+          ],
+          "elevation_range_m": [
+            -1.6,
+            2.0
+          ],
+          "scale_range": [
+            0.9,
+            1.4
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 80,
+          "visibility_range_fade_m": 10
+        },
+        {
+          "slug": "scum_lily_patch",
+          "wave": "wave5c",
+          "kind": "foliage",
+          "density_per_100m2": 1.2,
+          "max_instances_per_chunk": 150,
+          "slope_range_deg": [
+            0,
+            6
+          ],
+          "elevation_range_m": [
+            -1.8,
+            -0.1
+          ],
+          "scale_range": [
+            0.9,
+            1.5
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 70,
+          "visibility_range_fade_m": 10
+        },
+        {
+          "slug": "shadowfen_phosphorescent_fungi",
+          "wave": "wave3",
+          "kind": "fungi",
+          "density_per_100m2": 0.8,
+          "max_instances_per_chunk": 110,
+          "slope_range_deg": [
+            0,
+            32
+          ],
+          "elevation_range_m": [
+            -1,
+            26
+          ],
+          "scale_range": [
+            0.8,
+            1.3
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 60,
+          "visibility_range_fade_m": 8
+        },
+        {
+          "slug": "rock_mire_black",
+          "wave": "wave4_p0",
+          "kind": "rocks",
+          "density_per_100m2": 0.5,
+          "max_instances_per_chunk": 80,
+          "slope_range_deg": [
+            0,
+            32
+          ],
+          "elevation_range_m": [
+            -1.6,
+            20
+          ],
+          "scale_range": [
+            0.8,
+            1.6
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 110,
+          "visibility_range_fade_m": 12
+        },
+        {
+          "slug": "river_stone_smooth_grey",
+          "wave": "wave3_cc0",
+          "kind": "rocks",
+          "density_per_100m2": 1.4,
+          "max_instances_per_chunk": 180,
+          "slope_range_deg": [
+            0,
+            20
+          ],
+          "elevation_range_m": [
+            -1.6,
+            4
+          ],
+          "scale_range": [
+            0.8,
+            1.3
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 80,
+          "visibility_range_fade_m": 10
+        },
+        {
+          "slug": "mire_dead_leaf_mat",
+          "wave": "wave4b",
+          "kind": "debris",
+          "density_per_100m2": 1.0,
+          "max_instances_per_chunk": 140,
+          "slope_range_deg": [
+            0,
+            14
+          ],
+          "elevation_range_m": [
+            -1.2,
+            10
+          ],
+          "scale_range": [
+            0.9,
+            1.4
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 50,
+          "visibility_range_fade_m": 8
+        }
+      ]
+    },
+    {
+      "id": "west_gearhollow_outskirts",
+      "name": "West: Gearhollow Outskirts, Salvage Yard & Basalt Crags",
+      "biome": "Gearhollow industrial outskirts, salvage yard, South-West Twilight Lake shore and basalt crags",
+      "lore": "Gearhollow / Outpost Kappa-9 (Book 1 Ch 9 onward): stone-and-metal patrol towers, conduits, pipes and steam machinery; Ironmaw basalt.",
+      "splat": {
+        "primary": "gravel / slag",
+        "secondary": "ash",
+        "path": "path (service road)",
+        "rock": "basalt rock"
+      },
+      "mood": "Industrial twilight; amber work lamps and cyan ley glow; steam wisps over the salvage yard.",
+      "protected": false,
+      "bounds_rects": [
+        {
+          "x_min": -750,
+          "x_max": -190,
+          "z_min": -250,
+          "z_max": 160
+        },
+        {
+          "x_min": -750,
+          "x_max": -200,
+          "z_min": 160,
+          "z_max": 675
+        }
+      ],
+      "elevation_slope_profile": {
+        "height_min_m": -1.9,
+        "height_p10_m": 1.4,
+        "height_median_m": 8.8,
+        "height_p90_m": 24.9,
+        "height_max_m": 36.9,
+        "slope_median_deg": 7.6,
+        "slope_p90_deg": 15.0,
+        "slope_max_deg": 25.8,
+        "below_water_pct": 4.4,
+        "source": "sampled from the analytic TerrainField._eval_outer replica (3000 samples)"
+      },
+      "hero_landmarks": [
+        {
+          "slug": "gearharrow_gate",
+          "wave": "wave5b",
+          "position": [
+            -430,
+            -60
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 90,
+          "scale": 1.0,
+          "footprint_radius_m": 12,
+          "collision": "static_box",
+          "visibility_range_end_m": 750,
+          "narrative_role": "Gearhollow outskirts gate on the west road",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 6.77
+        },
+        {
+          "slug": "kappa_main_gate",
+          "wave": "wave3",
+          "position": [
+            -520,
+            230
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 60,
+          "scale": 1.0,
+          "footprint_radius_m": 12,
+          "collision": "static_box",
+          "visibility_range_end_m": 720,
+          "narrative_role": "Outpost Kappa-9 main gate above the salvage yard",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 9.88
+        },
+        {
+          "slug": "vanguard_watchtower",
+          "wave": "custom",
+          "position": [
+            -220,
+            255
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 45,
+          "scale": 1.1,
+          "footprint_radius_m": 6,
+          "collision": "static_box",
+          "visibility_range_end_m": 720,
+          "narrative_role": "South-West ancient watch beacon tower beside the Milestone G beacon",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 13.18
+        },
+        {
+          "slug": "echo_engine_siphon_core",
+          "wave": "wave3",
+          "position": [
+            -600,
+            420
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 0,
+          "scale": 1.0,
+          "footprint_radius_m": 10,
+          "collision": "static_convex",
+          "visibility_range_end_m": 700,
+          "narrative_role": "Salvaged siphon core dumped in the salvage yard",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 1.4
+        },
+        {
+          "slug": "rock_outcrop_stack",
+          "wave": "wave2",
+          "position": [
+            -560,
+            -150
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 30,
+          "scale": 2.2,
+          "footprint_radius_m": 12,
+          "collision": "static_convex",
+          "visibility_range_end_m": 720,
+          "narrative_role": "Basalt crag stack on the north-west edge of the outskirts",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 3.65
+        },
+        {
+          "slug": "gearhollow_facade_module",
+          "wave": "wave4",
+          "position": [
+            -380,
+            420
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 200,
+          "scale": 1.0,
+          "footprint_radius_m": 9,
+          "collision": "static_box",
+          "visibility_range_end_m": 650,
+          "narrative_role": "Collapsed Gearhollow facade at the salvage yard edge",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 16.09
+        }
+      ],
+      "medium_props": [
+        {
+          "slug": "gearhollow_bridge_post",
+          "wave": "wave2",
+          "count_target": 10,
+          "min_elevation_m": 0,
+          "max_elevation_m": 26,
+          "max_slope_deg": 18,
+          "min_spacing_m": 8,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 220,
+          "note": ""
+        },
+        {
+          "slug": "gearhollow_pipe_vent_cluster",
+          "wave": "wave4",
+          "count_target": 12,
+          "min_elevation_m": 0,
+          "max_elevation_m": 28,
+          "max_slope_deg": 22,
+          "min_spacing_m": 10,
+          "scale_range": [
+            1.0,
+            1.3
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 220,
+          "note": ""
+        },
+        {
+          "slug": "gearhollow_steam_cog_regulator",
+          "wave": "wave4",
+          "count_target": 5,
+          "min_elevation_m": 0,
+          "max_elevation_m": 24,
+          "max_slope_deg": 14,
+          "min_spacing_m": 25,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 240,
+          "note": ""
+        },
+        {
+          "slug": "vanguard_supply_crate",
+          "wave": "custom",
+          "count_target": 20,
+          "min_elevation_m": 0,
+          "max_elevation_m": 26,
+          "max_slope_deg": 14,
+          "min_spacing_m": 3,
+          "scale_range": [
+            0.9,
+            1.1
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 180,
+          "note": "salvage stacks"
+        },
+        {
+          "slug": "vanguard_supply_barrel",
+          "wave": "wave2",
+          "count_target": 16,
+          "min_elevation_m": 0,
+          "max_elevation_m": 26,
+          "max_slope_deg": 14,
+          "min_spacing_m": 3,
+          "scale_range": [
+            0.9,
+            1.1
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 180,
+          "note": ""
+        },
+        {
+          "slug": "kappa_barricade_temporary",
+          "wave": "wave4_p0",
+          "count_target": 8,
+          "min_elevation_m": 0,
+          "max_elevation_m": 24,
+          "max_slope_deg": 14,
+          "min_spacing_m": 10,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 200,
+          "note": ""
+        },
+        {
+          "slug": "clockmaw_rubble_twisted_metal",
+          "wave": "wave4c",
+          "count_target": 14,
+          "min_elevation_m": 0,
+          "max_elevation_m": 30,
+          "max_slope_deg": 26,
+          "min_spacing_m": 8,
+          "scale_range": [
+            0.9,
+            1.5
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 200,
+          "note": ""
+        },
+        {
+          "slug": "ironmaw_ore_cart",
+          "wave": "wave5a",
+          "count_target": 6,
+          "min_elevation_m": 0,
+          "max_elevation_m": 26,
+          "max_slope_deg": 16,
+          "min_spacing_m": 12,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 220,
+          "note": ""
+        }
+      ],
+      "scatter_pools": [
+        {
+          "slug": "ironmaw_basalt_rock",
+          "wave": "wave5c",
+          "kind": "rocks",
+          "density_per_100m2": 0.5,
+          "max_instances_per_chunk": 80,
+          "slope_range_deg": [
+            0,
+            36
+          ],
+          "elevation_range_m": [
+            0,
+            38
+          ],
+          "scale_range": [
+            1.0,
+            2.2
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_convex",
+            "radius_m": 1.2,
+            "note": "convex hull proxy per instance inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 160,
+          "visibility_range_fade_m": 16
+        },
+        {
+          "slug": "boulder_ashen",
+          "wave": "wave5c",
+          "kind": "rocks",
+          "density_per_100m2": 0.3,
+          "max_instances_per_chunk": 50,
+          "slope_range_deg": [
+            0,
+            34
+          ],
+          "elevation_range_m": [
+            0,
+            38
+          ],
+          "scale_range": [
+            1.0,
+            2.0
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_convex",
+            "radius_m": 1.0,
+            "note": "convex hull proxy per instance inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 150,
+          "visibility_range_fade_m": 16
+        },
+        {
+          "slug": "rock_cliff_module",
+          "wave": "wave4c",
+          "kind": "rocks",
+          "density_per_100m2": 0.12,
+          "max_instances_per_chunk": 20,
+          "slope_range_deg": [
+            18,
+            60
+          ],
+          "elevation_range_m": [
+            0,
+            40
+          ],
+          "scale_range": [
+            1.2,
+            2.2
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_trimesh",
+            "radius_m": 3.0,
+            "note": "cliff modules use their own trimesh"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 220,
+          "visibility_range_fade_m": 20
+        },
+        {
+          "slug": "scorched_debris_scatter",
+          "wave": "wave4_p0",
+          "kind": "debris",
+          "density_per_100m2": 1.0,
+          "max_instances_per_chunk": 140,
+          "slope_range_deg": [
+            0,
+            22
+          ],
+          "elevation_range_m": [
+            0,
+            32
+          ],
+          "scale_range": [
+            0.9,
+            1.4
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 70,
+          "visibility_range_fade_m": 10
+        },
+        {
+          "slug": "stump_burned",
+          "wave": "wave4c",
+          "kind": "debris",
+          "density_per_100m2": 0.3,
+          "max_instances_per_chunk": 45,
+          "slope_range_deg": [
+            0,
+            22
+          ],
+          "elevation_range_m": [
+            0,
+            32
+          ],
+          "scale_range": [
+            0.9,
+            1.3
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_cylinder",
+            "radius_m": 0.4,
+            "note": "one StaticBody cylinder per instance, only for instances inside the active chunk radius"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 120,
+          "visibility_range_fade_m": 14
+        },
+        {
+          "slug": "kappa_slag_mass",
+          "wave": "wave4e",
+          "kind": "debris",
+          "density_per_100m2": 0.15,
+          "max_instances_per_chunk": 25,
+          "slope_range_deg": [
+            0,
+            26
+          ],
+          "elevation_range_m": [
+            0,
+            32
+          ],
+          "scale_range": [
+            1.0,
+            1.6
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_convex",
+            "radius_m": 1.3,
+            "note": "convex hull proxy per instance inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 160,
+          "visibility_range_fade_m": 16
+        },
+        {
+          "slug": "tree_stump_01",
+          "wave": "props",
+          "kind": "debris",
+          "density_per_100m2": 0.25,
+          "max_instances_per_chunk": 40,
+          "slope_range_deg": [
+            0,
+            22
+          ],
+          "elevation_range_m": [
+            0,
+            32
+          ],
+          "scale_range": [
+            0.9,
+            1.3
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_cylinder",
+            "radius_m": 0.45,
+            "note": "one StaticBody cylinder per instance, only for instances inside the active chunk radius"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 120,
+          "visibility_range_fade_m": 14
+        },
+        {
+          "slug": "pebble_gravel_scatter",
+          "wave": "wave3_cc0",
+          "kind": "debris",
+          "density_per_100m2": 2.0,
+          "max_instances_per_chunk": 220,
+          "slope_range_deg": [
+            0,
+            18
+          ],
+          "elevation_range_m": [
+            0,
+            30
+          ],
+          "scale_range": [
+            0.9,
+            1.3
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 45,
+          "visibility_range_fade_m": 6
+        }
+      ]
+    },
+    {
+      "id": "south_monastery_sanctum",
+      "name": "South: Monastery Approach, Courtyard & Sanctum Ruins",
+      "biome": "Monastery approach road, walled courtyard and sanctum ruins on dry rising ground",
+      "lore": "The Mire Monastery (Book 1 Ch 6-7): slumped moss-draped walls, the crooked leaning tower, the collapsed main gate and the side breach near the tower base.",
+      "splat": {
+        "primary": "grass (dry, scorched)",
+        "secondary": "gravel",
+        "path": "path (pilgrim approach)",
+        "rock": "masonry rubble / wet flagstones in courtyard"
+      },
+      "mood": "Solemn dusk; long shadows from broken walls; warm brazier light against cool stone.",
+      "protected": false,
+      "bounds_rects": [
+        {
+          "x_min": -200,
+          "x_max": 750,
+          "z_min": 160,
+          "z_max": 675
+        }
+      ],
+      "elevation_slope_profile": {
+        "height_min_m": 1.4,
+        "height_p10_m": 1.4,
+        "height_median_m": 10.4,
+        "height_p90_m": 21.9,
+        "height_max_m": 38.1,
+        "slope_median_deg": 8.0,
+        "slope_p90_deg": 14.7,
+        "slope_max_deg": 23.3,
+        "below_water_pct": 0.0,
+        "source": "sampled from the analytic TerrainField._eval_outer replica (3000 samples)"
+      },
+      "hero_landmarks": [
+        {
+          "slug": "monastery_collapsed_gate",
+          "wave": "wave3",
+          "position": [
+            0,
+            300
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 0,
+          "scale": 1.0,
+          "footprint_radius_m": 9,
+          "collision": "static_trimesh",
+          "visibility_range_end_m": 700,
+          "narrative_role": "Collapsed monastery gate at the head of the approach",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 3.55
+        },
+        {
+          "slug": "monastery_leaning_tower",
+          "wave": "wave3",
+          "position": [
+            -35,
+            520
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 0,
+          "scale": 1.0,
+          "footprint_radius_m": 10,
+          "collision": "static_trimesh",
+          "visibility_range_end_m": 780,
+          "narrative_role": "Crooked leaning tower, the south skyline landmark",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 8.64
+        },
+        {
+          "slug": "monastery_chancel",
+          "wave": "wave4e",
+          "position": [
+            40,
+            545
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 180,
+          "scale": 1.0,
+          "footprint_radius_m": 14,
+          "collision": "static_box",
+          "visibility_range_end_m": 650,
+          "narrative_role": "Sanctum chancel ruins behind the courtyard",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 5.73
+        },
+        {
+          "slug": "monastery_wall_kit",
+          "wave": "wave3",
+          "position": [
+            -80,
+            440
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 90,
+          "scale": 1.0,
+          "footprint_radius_m": 10,
+          "collision": "static_box",
+          "visibility_range_end_m": 600,
+          "narrative_role": "West courtyard wall run, slumped and moss-draped",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 9.06
+        },
+        {
+          "slug": "monastery_wall_kit",
+          "wave": "wave3",
+          "position": [
+            85,
+            440
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 90,
+          "scale": 1.0,
+          "footprint_radius_m": 10,
+          "collision": "static_box",
+          "visibility_range_end_m": 600,
+          "narrative_role": "East courtyard wall run",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 1.4
+        },
+        {
+          "slug": "monastery_side_breach",
+          "wave": "wave4_p0",
+          "position": [
+            -55,
+            500
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 80,
+          "scale": 1.0,
+          "footprint_radius_m": 6,
+          "collision": "static_trimesh",
+          "visibility_range_end_m": 550,
+          "narrative_role": "Side breach near the base of the leaning tower",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 5.96
+        },
+        {
+          "slug": "frontier_patrol_tower_distant",
+          "wave": "wave5a",
+          "position": [
+            305,
+            230
+          ],
+          "y_offset": 0.0,
+          "snap_to_terrain": true,
+          "yaw_deg": 300,
+          "scale": 1.0,
+          "footprint_radius_m": 7,
+          "collision": "static_box",
+          "visibility_range_end_m": 700,
+          "narrative_role": "South-East frontier outpost tower (library stand-in beside the Milestone G beacon)",
+          "allow_water": false,
+          "placement": "dry_ground",
+          "terrain_height_m_estimate": 3.84
+        }
+      ],
+      "medium_props": [
+        {
+          "slug": "monastery_broken_altar",
+          "wave": "wave2",
+          "count_target": 3,
+          "min_elevation_m": 0,
+          "max_elevation_m": 24,
+          "max_slope_deg": 12,
+          "min_spacing_m": 20,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 240,
+          "note": ""
+        },
+        {
+          "slug": "monastery_stone_brazier",
+          "wave": "wave2",
+          "count_target": 10,
+          "min_elevation_m": 0,
+          "max_elevation_m": 24,
+          "max_slope_deg": 14,
+          "min_spacing_m": 12,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 220,
+          "note": ""
+        },
+        {
+          "slug": "monastery_sarcophagus_collapsed",
+          "wave": "wave4",
+          "count_target": 8,
+          "min_elevation_m": 0,
+          "max_elevation_m": 22,
+          "max_slope_deg": 14,
+          "min_spacing_m": 8,
+          "scale_range": [
+            1.0,
+            1.1
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 220,
+          "note": ""
+        },
+        {
+          "slug": "monastery_broken_pews",
+          "wave": "wave3",
+          "count_target": 10,
+          "min_elevation_m": 0,
+          "max_elevation_m": 22,
+          "max_slope_deg": 14,
+          "min_spacing_m": 6,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 200,
+          "note": ""
+        },
+        {
+          "slug": "monastery_black_binding_stone",
+          "wave": "wave3",
+          "count_target": 6,
+          "min_elevation_m": 0,
+          "max_elevation_m": 24,
+          "max_slope_deg": 16,
+          "min_spacing_m": 15,
+          "scale_range": [
+            1.0,
+            1.2
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 240,
+          "note": ""
+        },
+        {
+          "slug": "gothic_statue",
+          "wave": "ruins",
+          "count_target": 6,
+          "min_elevation_m": 0,
+          "max_elevation_m": 24,
+          "max_slope_deg": 14,
+          "min_spacing_m": 12,
+          "scale_range": [
+            1.0,
+            1.2
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 240,
+          "note": ""
+        },
+        {
+          "slug": "monastery_rubble_masonry",
+          "wave": "wave4_p0",
+          "count_target": 16,
+          "min_elevation_m": 0,
+          "max_elevation_m": 26,
+          "max_slope_deg": 24,
+          "min_spacing_m": 6,
+          "scale_range": [
+            0.9,
+            1.5
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_convex"
+          },
+          "visibility_range_end_m": 200,
+          "note": ""
+        },
+        {
+          "slug": "monastery_corridor_kit",
+          "wave": "wave4",
+          "count_target": 6,
+          "min_elevation_m": 0,
+          "max_elevation_m": 22,
+          "max_slope_deg": 12,
+          "min_spacing_m": 6,
+          "scale_range": [
+            1.0,
+            1.0
+          ],
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          },
+          "visibility_range_end_m": 240,
+          "note": "exposed corridor runs"
+        }
+      ],
+      "scatter_pools": [
+        {
+          "slug": "dead_tree_trunk",
+          "wave": "trees",
+          "kind": "trees",
+          "density_per_100m2": 0.25,
+          "max_instances_per_chunk": 45,
+          "slope_range_deg": [
+            0,
+            24
+          ],
+          "elevation_range_m": [
+            0,
+            34
+          ],
+          "scale_range": [
+            1.2,
+            2.0
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_cylinder",
+            "radius_m": 0.35,
+            "note": "one StaticBody cylinder per instance, only for instances inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 170,
+          "visibility_range_fade_m": 18
+        },
+        {
+          "slug": "ossaria_dead_tree",
+          "wave": "wave5c",
+          "kind": "trees",
+          "density_per_100m2": 0.15,
+          "max_instances_per_chunk": 30,
+          "slope_range_deg": [
+            0,
+            24
+          ],
+          "elevation_range_m": [
+            0,
+            34
+          ],
+          "scale_range": [
+            1.2,
+            1.8
+          ],
+          "collision": {
+            "enabled": true,
+            "rule": "proxy_collider",
+            "shape": "static_cylinder",
+            "radius_m": 0.35,
+            "note": "one StaticBody cylinder per instance, only for instances inside the active chunk radius"
+          },
+          "cast_shadow": true,
+          "visibility_range_end_m": 180,
+          "visibility_range_fade_m": 18
+        },
+        {
+          "slug": "rubble_masonry_pile",
+          "wave": "wave4_p0",
+          "kind": "debris",
+          "density_per_100m2": 0.5,
+          "max_instances_per_chunk": 80,
+          "slope_range_deg": [
+            0,
+            28
+          ],
+          "elevation_range_m": [
+            0,
+            34
+          ],
+          "scale_range": [
+            0.9,
+            1.5
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 110,
+          "visibility_range_fade_m": 12
+        },
+        {
+          "slug": "rock_07",
+          "wave": "rocks",
+          "kind": "rocks",
+          "density_per_100m2": 0.5,
+          "max_instances_per_chunk": 80,
+          "slope_range_deg": [
+            0,
+            32
+          ],
+          "elevation_range_m": [
+            0,
+            36
+          ],
+          "scale_range": [
+            0.8,
+            1.5
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 110,
+          "visibility_range_fade_m": 12
+        },
+        {
+          "slug": "scorched_scrub_patch",
+          "wave": "wave4c",
+          "kind": "foliage",
+          "density_per_100m2": 1.0,
+          "max_instances_per_chunk": 140,
+          "slope_range_deg": [
+            0,
+            22
+          ],
+          "elevation_range_m": [
+            0,
+            32
+          ],
+          "scale_range": [
+            0.9,
+            1.3
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 60,
+          "visibility_range_fade_m": 8
+        },
+        {
+          "slug": "moss_01",
+          "wave": "foliage",
+          "kind": "foliage",
+          "density_per_100m2": 1.6,
+          "max_instances_per_chunk": 200,
+          "slope_range_deg": [
+            0,
+            30
+          ],
+          "elevation_range_m": [
+            0,
+            32
+          ],
+          "scale_range": [
+            0.9,
+            1.4
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 50,
+          "visibility_range_fade_m": 8
+        },
+        {
+          "slug": "monastery_parchment_scatter",
+          "wave": "wave5c",
+          "kind": "debris",
+          "density_per_100m2": 0.4,
+          "max_instances_per_chunk": 60,
+          "slope_range_deg": [
+            0,
+            12
+          ],
+          "elevation_range_m": [
+            0,
+            24
+          ],
+          "scale_range": [
+            0.9,
+            1.1
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 40,
+          "visibility_range_fade_m": 6
+        },
+        {
+          "slug": "ashen_bramble_patch",
+          "wave": "wave2",
+          "kind": "foliage",
+          "density_per_100m2": 0.6,
+          "max_instances_per_chunk": 90,
+          "slope_range_deg": [
+            0,
+            24
+          ],
+          "elevation_range_m": [
+            0,
+            32
+          ],
+          "scale_range": [
+            0.9,
+            1.3
+          ],
+          "collision": {
+            "enabled": false,
+            "rule": "visual_only_multimesh"
+          },
+          "cast_shadow": false,
+          "visibility_range_end_m": 80,
+          "visibility_range_fade_m": 10
+        }
+      ]
+    }
+  ],
+  "streaming_budget": {
+    "target_device": "Samsung Galaxy Note 10+ (Snapdragon 855 / Adreno 640), Godot 4 gl_compatibility (GLES3)",
+    "fps_targets": {
+      "default": 30,
+      "optional_high": 60
+    },
+    "chunk_size_m": 150.0,
+    "grid_dims": [
+      10,
+      10
+    ],
+    "grid_origin": [
+      -750.0,
+      -825.0
+    ],
+    "chunk_alignment_note": "Identical to TerrainField outer chunks (CHUNK_CELLS 30 x OUTER_STEP 5 m), so prop chunks map 1:1 onto terrain chunks.",
+    "active_chunk_radius": 2,
+    "active_window_chunks": [
+      5,
+      5
+    ],
+    "prefetch_ring_chunks": 1,
+    "unload_hysteresis_chunks": 1,
+    "collision_chunk_radius": 1,
+    "streaming_budget_per_frame": {
+      "max_chunk_builds": 1,
+      "max_instances_added": 400,
+      "max_main_thread_ms": 2.0
+    },
+    "multimesh_subchunk_m": {
+      "scatter_detail": 32.0,
+      "trees_rocks": 75.0
+    },
+    "visibility_tiers_m": {
+      "hero": {
+        "range_end": 650,
+        "range_end_max": 780,
+        "fade_margin": 60,
+        "shadows": true
+      },
+      "medium": {
+        "range_end": 220,
+        "fade_margin": 25,
+        "shadows": true
+      },
+      "scatter_trees_rocks": {
+        "range_end": 160,
+        "fade_margin": 18,
+        "shadows": "near chunks only (within 1 chunk)"
+      },
+      "scatter_foliage_detail": {
+        "range_end": 70,
+        "fade_margin": 10,
+        "shadows": false
+      }
+    },
+    "visibility_fade_mode": "self (dither) - Compatibility renderer",
+    "summit_override": {
+      "when": "player within 40 m of lookout center and above 40 m",
+      "hero_range_end": 900,
+      "scatter_trees_rocks_range_end": 260
+    },
+    "frame_budgets": {
+      "draw_calls_max_30fps": 150,
+      "draw_calls_target": 120,
+      "draw_calls_max_60fps": 100,
+      "triangles_max_30fps": 250000,
+      "triangles_target": 180000,
+      "active_static_physics_bodies_max": 220,
+      "multimesh_instances_visible_max": 9000,
+      "multimesh_nodes_visible_max": 90,
+      "shadow_casting_lights_max": 1
+    },
+    "vram_budget_mb": {
+      "total_texture_budget_mb": 320,
+      "hero_1k": {
+        "resolution": 1024,
+        "per_map_mb_etc2_rgba": 1.0,
+        "allocation_mb": 120
+      },
+      "medium_512": {
+        "resolution": 512,
+        "per_map_mb_etc2_rgba": 0.25,
+        "allocation_mb": 70
+      },
+      "scatter_512": {
+        "resolution": 512,
+        "allocation_mb": 40
+      },
+      "terrain_splat_and_sky_mb": 30,
+      "render_targets_mb": 40,
+      "mesh_buffers_mb": 20,
+      "import_note": "Ship ETC2/ASTC VRAM-compressed textures; 1K only for hero landmarks and terrain, 512 for medium and scatter."
+    },
+    "package_budget": {
+      "web_index_pck_limit_mib": 60,
+      "web_index_pck_current_bytes": 62155752,
+      "web_index_pck_headroom_mib": 0.72,
+      "rule": "Do not add wave GLBs to the web pck without downscaling textures; Android builds deliver new biome assets as a separate .pck / asset pack."
+    },
+    "shader_warmup_materials": [
+      "terrain_splat (5 albedo + normal layers, splat mask)",
+      "water_stream",
+      "ash_ground",
+      "foliage / leaf_card / bush_bend alpha-scissor",
+      "grass_blade (High only)",
+      "emissive ley runes / beacon / fungi (emission variants)",
+      "painted_twilight_sky / ashen_sky + fog",
+      "mountain_ridge",
+      "MultiMesh variants (use_multimesh instance path) of every scatter pool material",
+      "rock_tri / bark_tri / bark_photo triplanar",
+      "ambient_mote / light_shaft particles",
+      "character + creature shaders in both 3P and 1P camera framing"
+    ]
+  },
+  "slug_library": {
+    "ancient_fern_clump": {
+      "wave": "wave3_cc0",
+      "status": "cc0_source_folder",
+      "path": "assets_lib/wave3_cc0/ancient_fern_clump",
+      "glbs": 1
+    },
+    "ash_and_ember_scatter": {
+      "wave": "wave4e",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4e/w4e_wilds_frontier_clutter.py"
+    },
+    "ashen_bramble_patch": {
+      "wave": "wave2",
+      "status": "baked_glb",
+      "path": "assets_lib/wave2/ashen_bramble_patch",
+      "glbs": 1
+    },
+    "boulder_01": {
+      "wave": "rocks",
+      "status": "baked_glb",
+      "path": "assets_lib/rocks/boulder_01",
+      "glbs": 1
+    },
+    "boulder_ashen": {
+      "wave": "wave5c",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave5c/w5c_biome_foliage_rocks.py"
+    },
+    "boulder_cluster_mossy": {
+      "wave": "wave2",
+      "status": "baked_glb",
+      "path": "assets_lib/wave2/boulder_cluster_mossy",
+      "glbs": 1
+    },
+    "clockmaw_rubble_twisted_metal": {
+      "wave": "wave4c",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4c/w4c_gearhollow_kappa.py"
+    },
+    "dead_tree_trunk": {
+      "wave": "trees",
+      "status": "baked_glb",
+      "path": "assets_lib/trees/dead_tree_trunk",
+      "glbs": 1
+    },
+    "dead_tree_trunk_02": {
+      "wave": "trees",
+      "status": "baked_glb",
+      "path": "assets_lib/trees/dead_tree_trunk_02",
+      "glbs": 1
+    },
+    "echo_engine_dome": {
+      "wave": "wave3",
+      "status": "baked_glb",
+      "path": "assets_lib/wave3/echo_engine_dome",
+      "glbs": 1
+    },
+    "echo_engine_siphon_core": {
+      "wave": "wave3",
+      "status": "baked_glb",
+      "path": "assets_lib/wave3/echo_engine_siphon_core",
+      "glbs": 1
+    },
+    "fern_02": {
+      "wave": "foliage",
+      "status": "baked_glb",
+      "path": "assets_lib/foliage/fern_02",
+      "glbs": 1
+    },
+    "fir_sapling": {
+      "wave": "trees",
+      "status": "baked_glb",
+      "path": "assets_lib/trees/fir_sapling",
+      "glbs": 1
+    },
+    "frontier_patrol_tower_distant": {
+      "wave": "wave5a",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave5a/w5a_earth_prologue_vistas.py"
+    },
+    "gearharrow_gate": {
+      "wave": "wave5b",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave5b/w5b_gearhollow_citadel.py"
+    },
+    "gearhollow_bridge_post": {
+      "wave": "wave2",
+      "status": "baked_glb",
+      "path": "assets_lib/wave2/gearhollow_bridge_post",
+      "glbs": 1
+    },
+    "gearhollow_facade_module": {
+      "wave": "wave4",
+      "status": "baked_glb",
+      "path": "assets_lib/wave4/gearhollow_facade_module",
+      "glbs": 1
+    },
+    "gearhollow_pipe_vent_cluster": {
+      "wave": "wave4",
+      "status": "baked_glb",
+      "path": "assets_lib/wave4/gearhollow_pipe_vent_cluster",
+      "glbs": 1
+    },
+    "gearhollow_steam_cog_regulator": {
+      "wave": "wave4",
+      "status": "baked_glb",
+      "path": "assets_lib/wave4/gearhollow_steam_cog_regulator",
+      "glbs": 1
+    },
+    "giant_ancient_tree": {
+      "wave": "wave2",
+      "status": "baked_glb",
+      "path": "assets_lib/wave2/giant_ancient_tree",
+      "glbs": 1
+    },
+    "gothic_statue": {
+      "wave": "ruins",
+      "status": "baked_glb",
+      "path": "assets_lib/ruins/gothic_statue",
+      "glbs": 1
+    },
+    "grass_medium_01": {
+      "wave": "foliage",
+      "status": "baked_glb",
+      "path": "assets_lib/foliage/grass_medium_01",
+      "glbs": 1
+    },
+    "ironmaw_basalt_rock": {
+      "wave": "wave5c",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave5c/w5c_biome_foliage_rocks.py"
+    },
+    "ironmaw_ore_cart": {
+      "wave": "wave5a",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave5a/w5a_stonehearth_forge.py"
+    },
+    "island_tree_02": {
+      "wave": "trees",
+      "status": "baked_glb",
+      "path": "assets_lib/trees/island_tree_02",
+      "glbs": 1
+    },
+    "kappa_barricade_temporary": {
+      "wave": "wave4_p0",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4_p0/w4p0_kappa_echo_outpost.py"
+    },
+    "kappa_main_gate": {
+      "wave": "wave3",
+      "status": "baked_glb",
+      "path": "assets_lib/wave3/kappa_main_gate",
+      "glbs": 1
+    },
+    "kappa_slag_mass": {
+      "wave": "wave4e",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4e/w4e_kappa_transit_prologue.py"
+    },
+    "ley_pylon_conduit": {
+      "wave": "custom",
+      "status": "baked_glb",
+      "path": "assets_lib/custom/ley_pylon_conduit",
+      "glbs": 1
+    },
+    "log_fallen_giant_mossy": {
+      "wave": "wave4_p0",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4_p0/w4p0_sylvan_flora_trees.py"
+    },
+    "log_light_moss": {
+      "wave": "wave2",
+      "status": "baked_glb",
+      "path": "assets_lib/wave2/log_light_moss",
+      "glbs": 1
+    },
+    "log_mire_black_rot": {
+      "wave": "wave4b",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4b/w4b_shadowfen_mire.py"
+    },
+    "mire_dead_leaf_mat": {
+      "wave": "wave4b",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4b/w4b_shadowfen_mire.py"
+    },
+    "monastery_black_binding_stone": {
+      "wave": "wave3",
+      "status": "baked_glb",
+      "path": "assets_lib/wave3/monastery_black_binding_stone",
+      "glbs": 1
+    },
+    "monastery_broken_altar": {
+      "wave": "wave2",
+      "status": "baked_glb",
+      "path": "assets_lib/wave2/monastery_broken_altar",
+      "glbs": 1
+    },
+    "monastery_broken_pews": {
+      "wave": "wave3",
+      "status": "baked_glb",
+      "path": "assets_lib/wave3/monastery_broken_pews",
+      "glbs": 1
+    },
+    "monastery_chancel": {
+      "wave": "wave4e",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4e/w4e_clockmaw_nexus_landmarks.py"
+    },
+    "monastery_collapsed_gate": {
+      "wave": "wave3",
+      "status": "baked_glb",
+      "path": "assets_lib/wave3/monastery_collapsed_gate",
+      "glbs": 1
+    },
+    "monastery_corridor_kit": {
+      "wave": "wave4",
+      "status": "baked_glb",
+      "path": "assets_lib/wave4/monastery_corridor_kit",
+      "glbs": 1
+    },
+    "monastery_leaning_tower": {
+      "wave": "wave3",
+      "status": "baked_glb",
+      "path": "assets_lib/wave3/monastery_leaning_tower",
+      "glbs": 1
+    },
+    "monastery_parchment_scatter": {
+      "wave": "wave5c",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave5c/w5c_decals_story_clutter.py"
+    },
+    "monastery_rubble_masonry": {
+      "wave": "wave4_p0",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4_p0/w4p0_sylvan_flora_trees.py"
+    },
+    "monastery_sarcophagus_collapsed": {
+      "wave": "wave4",
+      "status": "baked_glb",
+      "path": "assets_lib/wave4/monastery_sarcophagus_collapsed",
+      "glbs": 1
+    },
+    "monastery_side_breach": {
+      "wave": "wave4_p0",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4_p0/w4p0_sylvan_flora_trees.py"
+    },
+    "monastery_stone_brazier": {
+      "wave": "wave2",
+      "status": "baked_glb",
+      "path": "assets_lib/wave2/monastery_stone_brazier",
+      "glbs": 1
+    },
+    "monastery_wall_kit": {
+      "wave": "wave3",
+      "status": "baked_glb",
+      "path": "assets_lib/wave3/monastery_wall_kit",
+      "glbs": 1
+    },
+    "moss_01": {
+      "wave": "foliage",
+      "status": "baked_glb",
+      "path": "assets_lib/foliage/moss_01",
+      "glbs": 1
+    },
+    "old_elven_collapsed_tower": {
+      "wave": "wave5b",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave5b/w5b_sylvanthorn_elven.py"
+    },
+    "old_elven_colonnade": {
+      "wave": "wave4d",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4d/w4d_sylvanthorn_ruins.py"
+    },
+    "old_elven_ruin_archway": {
+      "wave": "wave4",
+      "status": "baked_glb",
+      "path": "assets_lib/wave4/old_elven_ruin_archway",
+      "glbs": 1
+    },
+    "old_elven_statue_defaced": {
+      "wave": "wave4d",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4d/w4d_sylvanthorn_ruins.py"
+    },
+    "old_elven_wall_kit": {
+      "wave": "wave4c",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4c/w4c_sylvan_shadowfen.py"
+    },
+    "ossaria_dead_tree": {
+      "wave": "wave5c",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave5c/w5c_biome_foliage_rocks.py"
+    },
+    "pale_blue_flower_cluster": {
+      "wave": "wave4_p0",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4_p0/w4p0_sylvan_flora_trees.py"
+    },
+    "pale_fungus_cluster": {
+      "wave": "wave4c",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4c/w4c_foliage_rocks.py"
+    },
+    "pale_ruin_block": {
+      "wave": "wave4d",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4d/w4d_sylvanthorn_ruins.py"
+    },
+    "pebble_gravel_scatter": {
+      "wave": "wave3_cc0",
+      "status": "cc0_source_folder",
+      "path": "assets_lib/wave3_cc0/pebble_gravel_scatter",
+      "glbs": 0
+    },
+    "pre_vanguard_marker_stones": {
+      "wave": "wave3",
+      "status": "baked_glb",
+      "path": "assets_lib/wave3/pre_vanguard_marker_stones",
+      "glbs": 1
+    },
+    "ritual_stone_ring": {
+      "wave": "custom",
+      "status": "baked_glb",
+      "path": "assets_lib/custom/ritual_stone_ring",
+      "glbs": 1
+    },
+    "river_stone_smooth_grey": {
+      "wave": "wave3_cc0",
+      "status": "cc0_source_folder",
+      "path": "assets_lib/wave3_cc0/river_stone_smooth_grey",
+      "glbs": 2
+    },
+    "rock_07": {
+      "wave": "rocks",
+      "status": "baked_glb",
+      "path": "assets_lib/rocks/rock_07",
+      "glbs": 1
+    },
+    "rock_cliff_module": {
+      "wave": "wave4c",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4c/w4c_foliage_rocks.py"
+    },
+    "rock_mire_black": {
+      "wave": "wave4_p0",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4_p0/w4p0_shadowfen_mire_rocks.py"
+    },
+    "rock_moss_set_01": {
+      "wave": "rocks",
+      "status": "baked_glb",
+      "path": "assets_lib/rocks/rock_moss_set_01",
+      "glbs": 1
+    },
+    "rock_outcrop_stack": {
+      "wave": "wave2",
+      "status": "baked_glb",
+      "path": "assets_lib/wave2/rock_outcrop_stack",
+      "glbs": 1
+    },
+    "rubble_masonry_pile": {
+      "wave": "wave4_p0",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4_p0/w4p0_shadowfen_mire_rocks.py"
+    },
+    "scorched_debris_scatter": {
+      "wave": "wave4_p0",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4_p0/w4p0_kappa_echo_outpost.py"
+    },
+    "scorched_scrub_patch": {
+      "wave": "wave4c",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4c/w4c_foliage_rocks.py"
+    },
+    "scum_lily_patch": {
+      "wave": "wave5c",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave5c/w5c_biome_foliage_rocks.py"
+    },
+    "shadowfen_black_bark_tree": {
+      "wave": "wave3",
+      "status": "baked_glb",
+      "path": "assets_lib/wave3/shadowfen_black_bark_tree",
+      "glbs": 1
+    },
+    "shadowfen_black_stone_ridge": {
+      "wave": "wave3",
+      "status": "baked_glb",
+      "path": "assets_lib/wave3/shadowfen_black_stone_ridge",
+      "glbs": 1
+    },
+    "shadowfen_crypt_pillar": {
+      "wave": "custom",
+      "status": "baked_glb",
+      "path": "assets_lib/custom/shadowfen_crypt_pillar",
+      "glbs": 1
+    },
+    "shadowfen_mud_island": {
+      "wave": "wave3_cc0",
+      "status": "cc0_source_folder",
+      "path": "assets_lib/wave3_cc0/shadowfen_mud_island",
+      "glbs": 0
+    },
+    "shadowfen_phosphorescent_fungi": {
+      "wave": "wave3",
+      "status": "baked_glb",
+      "path": "assets_lib/wave3/shadowfen_phosphorescent_fungi",
+      "glbs": 1
+    },
+    "shadowfen_ruin_arch": {
+      "wave": "custom",
+      "status": "baked_glb",
+      "path": "assets_lib/custom/shadowfen_ruin_arch",
+      "glbs": 1
+    },
+    "stump_burned": {
+      "wave": "wave4c",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4c/w4c_foliage_rocks.py"
+    },
+    "sylvan_carved_sigil_oak": {
+      "wave": "wave4d",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4d/w4d_sylvan_frontier.py"
+    },
+    "sylvan_living_wood_waymarker": {
+      "wave": "wave5b",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave5b/w5b_sylvanthorn_elven.py"
+    },
+    "sylvan_patrol_gear_scatter": {
+      "wave": "wave4d",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4d/w4d_sylvan_frontier.py"
+    },
+    "sylvan_patrol_marker_tree": {
+      "wave": "wave4e",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4e/w4e_wilds_frontier_clutter.py"
+    },
+    "sylvan_reed_clump": {
+      "wave": "wave2",
+      "status": "baked_glb",
+      "path": "assets_lib/wave2/sylvan_reed_clump",
+      "glbs": 1
+    },
+    "sylvan_root_overhang_shelter": {
+      "wave": "wave4d",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4d/w4d_sylvanthorn_ruins.py"
+    },
+    "sylvan_serpent_root_ground": {
+      "wave": "wave4_p0",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4_p0/w4p0_sylvan_flora_trees.py"
+    },
+    "sylvan_silver_bark_tree": {
+      "wave": "wave4_p0",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4_p0/w4p0_sylvan_flora_trees.py"
+    },
+    "sylvan_tree_dwelling_module": {
+      "wave": "wave5b",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave5b/w5b_sylvanthorn_elven.py"
+    },
+    "sylvan_violet_blossom_canopy": {
+      "wave": "wave5b",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave5b/w5b_sylvanthorn_elven.py"
+    },
+    "sylvanthorn_weirwood_arch": {
+      "wave": "custom",
+      "status": "baked_glb",
+      "path": "assets_lib/custom/sylvanthorn_weirwood_arch",
+      "glbs": 1
+    },
+    "tree_small_02": {
+      "wave": "trees",
+      "status": "baked_glb",
+      "path": "assets_lib/trees/tree_small_02",
+      "glbs": 1
+    },
+    "tree_stump_01": {
+      "wave": "props",
+      "status": "baked_glb",
+      "path": "assets_lib/props/tree_stump_01",
+      "glbs": 1
+    },
+    "twilight_wildflower_tuft": {
+      "wave": "wave2",
+      "status": "baked_glb",
+      "path": "assets_lib/wave2/twilight_wildflower_tuft",
+      "glbs": 1
+    },
+    "vanguard_crystal_lantern": {
+      "wave": "wave4_p0",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4_p0/w4p0_signage_lantern_camp.py"
+    },
+    "vanguard_mage_lamp": {
+      "wave": "custom",
+      "status": "baked_glb",
+      "path": "assets_lib/custom/vanguard_mage_lamp",
+      "glbs": 1
+    },
+    "vanguard_signpost": {
+      "wave": "custom",
+      "status": "baked_glb",
+      "path": "assets_lib/custom/vanguard_signpost",
+      "glbs": 1
+    },
+    "vanguard_supply_barrel": {
+      "wave": "wave2",
+      "status": "baked_glb",
+      "path": "assets_lib/wave2/vanguard_supply_barrel",
+      "glbs": 1
+    },
+    "vanguard_supply_crate": {
+      "wave": "custom",
+      "status": "baked_glb",
+      "path": "assets_lib/custom/vanguard_supply_crate",
+      "glbs": 1
+    },
+    "vanguard_watchtower": {
+      "wave": "custom",
+      "status": "baked_glb",
+      "path": "assets_lib/custom/vanguard_watchtower",
+      "glbs": 1
+    },
+    "wet_bank_rock": {
+      "wave": "wave4_p0",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4_p0/w4p0_shadowfen_mire_rocks.py"
+    },
+    "whisperwood_riverbank_kit": {
+      "wave": "wave4d",
+      "status": "staged_to_bake",
+      "path": "assets_lib/_build/wave4d/w4d_sylvan_frontier.py"
+    }
+  }
+}

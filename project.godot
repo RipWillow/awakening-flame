@@ -21,6 +21,7 @@ SaveManager="*res://autoload/save_manager.gd"
 Dialogue="*res://autoload/dialogue_runner.gd"
 UI="*res://autoload/ui_root.gd"
 SceneRouter="*res://autoload/scene_router.gd"
+AudioManager="*res://autoload/audio_manager.gd"
 
 [display]
 

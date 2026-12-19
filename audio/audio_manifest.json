@@ -1,0 +1,877 @@
+{
+  "schema": "awakening.audio_manifest",
+  "schema_version": 1,
+  "milestone": "H",
+  "title": "Awakening of the Flame - open-world audio & SFX library",
+  "license": "CC0-1.0 (original procedural synthesis)",
+  "spec": "docs/AUDIO_SOUNDSCAPE_SPEC.md",
+  "sources": "audio_lib/SOURCES.md",
+  "generator": "audio_lib/_gen/generate_audio_lib.py",
+  "path_root": "audio_lib/ (paths below are relative to audio_lib/; prefix res://audio/ after copying into the Godot project)",
+  "format": {
+    "container": "ogg",
+    "codec": "vorbis",
+    "sample_rate_hz": 44100
+  },
+  "world_layout_ref": "docs/world_layout_1500m.json",
+  "buses": [
+    {
+      "name": "Master",
+      "send": "-",
+      "effects": [
+        "soft_limiter"
+      ],
+      "target_lufs_integrated": -16.0,
+      "ceiling_dbtp": -1.0
+    },
+    {
+      "name": "Ambient",
+      "send": "Master",
+      "volume_db": -4.0,
+      "max_voices": 4
+    },
+    {
+      "name": "SFX_World3D",
+      "send": "Master",
+      "volume_db": -2.0,
+      "max_voices": 12
+    },
+    {
+      "name": "SFX_Player",
+      "send": "Master",
+      "volume_db": 0.0,
+      "max_voices": 8
+    },
+    {
+      "name": "UI",
+      "send": "Master",
+      "volume_db": -3.0,
+      "max_voices": 3
+    }
+  ],
+  "regions": [
+    {
+      "id": "inner_valley",
+      "bed": "amb_ashwood_twilight",
+      "bed_volume_db": -9.0,
+      "proximity_layers": [
+        {
+          "clip": "amb_river_stream",
+          "source": "chapter1_stream",
+          "full_within_m": 6.0,
+          "silent_beyond_m": 40.0
+        }
+      ]
+    },
+    {
+      "id": "north_ashwood_ridge",
+      "bed": "amb_ashwood_twilight",
+      "bed_volume_db": -7.0,
+      "proximity_layers": []
+    },
+    {
+      "id": "east_river_marsh_ruins",
+      "bed": "amb_marsh_dusk",
+      "bed_volume_db": -8.0,
+      "proximity_layers": [
+        {
+          "clip": "amb_river_stream",
+          "source": "ne_twilight_lake + river crossing",
+          "full_within_m": 12.0,
+          "silent_beyond_m": 70.0
+        }
+      ]
+    },
+    {
+      "id": "south_monastery_sanctum",
+      "bed": "amb_monastery_hollow",
+      "bed_volume_db": -8.0,
+      "proximity_layers": []
+    },
+    {
+      "id": "west_gearhollow_outskirts",
+      "bed": "amb_gearhollow_hum",
+      "bed_volume_db": -8.0,
+      "proximity_layers": [
+        {
+          "clip": "amb_river_stream",
+          "source": "sw_twilight_lake",
+          "full_within_m": 10.0,
+          "silent_beyond_m": 60.0,
+          "layer_volume_db": -4.0
+        }
+      ]
+    }
+  ],
+  "crossfade": {
+    "method": "two AudioStreamPlayer ping-pong on Ambient bus, equal-power curves",
+    "boundary_band_m": 40.0,
+    "min_duration_s": 2.5,
+    "max_duration_s": 6.0,
+    "region_hysteresis_m": 8.0,
+    "lookout_peak": {
+      "center_xz": [
+        110.0,
+        -75.0
+      ],
+      "summit_y_m": 52.0,
+      "wind_blend_start_y_m": 22.0,
+      "wind_blend_full_y_m": 50.0,
+      "wind_layer_clip": "amb_ashwood_twilight",
+      "wind_layer_pitch_scale": 1.06,
+      "wind_layer_highpass_hz": 300,
+      "wind_layer_max_gain_db": -6.0
+    }
+  },
+  "emitters": [
+    {
+      "id": "lookout_beacon",
+      "clip": "emit_lookout_beacon",
+      "position": [
+        110.0,
+        55.0,
+        -75.0
+      ],
+      "anchor": "Milestone G amber brazier + beacon on Lookout Peak summit (lc = lookout_peak.center)",
+      "region": "inner_valley"
+    },
+    {
+      "id": "lookout_summit_brazier_flame",
+      "clip": "emit_brazier_flame",
+      "position": [
+        110.0,
+        54.5,
+        -75.0
+      ],
+      "anchor": "same summit brazier bowl; optional, beacon hum dominates",
+      "region": "inner_valley"
+    },
+    {
+      "id": "chapter1_stream",
+      "clip": "amb_river_stream",
+      "polyline_xz": [
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          -20
+        ],
+        [
+          7,
+          -45
+        ],
+        [
+          12,
+          -70
+        ],
+        [
+          9.5,
+          -84
+        ],
+        [
+          14,
+          -100
+        ],
+        [
+          16,
+          -130
+        ],
+        [
+          18,
+          -175
+        ]
+      ],
+      "playback": "2D proximity layer on Ambient (stereo clip); move a virtual point to nearest polyline point",
+      "region": "inner_valley",
+      "source": "game/chapters/ch1/ch1_echoes_in_the_ash.gd STREAM"
+    },
+    {
+      "id": "ne_twilight_lake",
+      "clip": "amb_river_stream",
+      "center_xz": [
+        260.0,
+        -290.0
+      ],
+      "radius_m": 92.0,
+      "water_y": -0.25,
+      "playback": "2D proximity layer on Ambient, distance to shoreline",
+      "region": "east_river_marsh_ruins"
+    },
+    {
+      "id": "sw_twilight_lake",
+      "clip": "amb_river_stream",
+      "center_xz": [
+        -290.0,
+        120.0
+      ],
+      "radius_m": 72.0,
+      "water_y": -0.25,
+      "playback": "2D proximity layer on Ambient, distance to shoreline",
+      "region": "west_gearhollow_outskirts"
+    },
+    {
+      "id": "east_river_crossing",
+      "clip": "amb_river_stream",
+      "position_xz": [
+        445.0,
+        -85.0
+      ],
+      "anchor": "whisperwood_riverbank_kit hero landmark",
+      "playback": "2D proximity layer on Ambient",
+      "region": "east_river_marsh_ruins"
+    },
+    {
+      "id": "monastery_braziers",
+      "clip": "emit_brazier_flame",
+      "placement": "attach to each monastery_stone_brazier instance placed by the Milestone H scatter (10 target, courtyard)",
+      "region": "south_monastery_sanctum"
+    },
+    {
+      "id": "sw_ancient_watch_beacon",
+      "clip": "emit_lookout_beacon",
+      "position_xz": [
+        -220.0,
+        255.0
+      ],
+      "anchor": "Milestone G procedural beacon 'South-West Ancient Watch Beacon' beside vanguard_watchtower",
+      "region": "west_gearhollow_outskirts",
+      "optional": true,
+      "volume_db_offset": -4.0
+    }
+  ],
+  "footsteps": {
+    "water_y": -0.25,
+    "shallow_water_rule": "surface = water when ground_y <= water_y + 0.05 and ground_y >= water_y - 0.6 (wading); deeper = swim (no step)",
+    "splat_rule": "sample terrain splat weights at foot position; stone if rock/masonry/gravel weight is dominant (>0.5) or on path stones/flagstones; otherwise ash_dirt",
+    "cadence_walk_s": 0.5,
+    "cadence_run_s": 0.32,
+    "pitch_jitter": 0.06,
+    "volume_jitter_db": 1.5,
+    "groups": {
+      "ash_dirt": [
+        "step_ash_dirt_01",
+        "step_ash_dirt_02",
+        "step_ash_dirt_03"
+      ],
+      "stone": [
+        "step_stone_01",
+        "step_stone_02",
+        "step_stone_03"
+      ],
+      "water": [
+        "step_water_01",
+        "step_water_02",
+        "step_water_03"
+      ]
+    }
+  },
+  "ducking": [
+    {
+      "trigger": "sfx_sword_impact | sfx_flame_cast",
+      "target_bus": "Ambient",
+      "duck_db": -3.0,
+      "attack_ms": 30,
+      "release_ms": 400
+    },
+    {
+      "trigger": "dialogue line active",
+      "target_bus": "Ambient",
+      "duck_db": -4.0,
+      "attack_ms": 150,
+      "release_ms": 600
+    },
+    {
+      "trigger": "ui_toast_chime",
+      "target_bus": "Ambient",
+      "duck_db": -2.0,
+      "attack_ms": 50,
+      "release_ms": 800
+    }
+  ],
+  "voice_limits": {
+    "total_max_voices_note10": 24,
+    "per_clip_max_instances": 3,
+    "steal_policy": "steal lowest priority, then oldest; never steal UI"
+  },
+  "clips": [
+    {
+      "id": "amb_ashwood_twilight",
+      "path": "ambient/amb_ashwood_twilight.ogg",
+      "category": "ambient_bed",
+      "description": "Twilight ashwood wind: low/mid gusts, dry-branch rustle, airy pad",
+      "bus": "Ambient",
+      "loop": true,
+      "loop_mode": "forward",
+      "spatial": "non_positional_stereo",
+      "default_volume_db": -8.0,
+      "pitch_jitter": 0.0,
+      "regions": [
+        "north_ashwood_ridge",
+        "inner_valley"
+      ],
+      "duration_s": 14.0,
+      "channels": 2,
+      "sample_rate": 44100,
+      "size_bytes": 198135
+    },
+    {
+      "id": "amb_river_stream",
+      "path": "ambient/amb_river_stream.ogg",
+      "category": "ambient_bed",
+      "description": "River/stream rush with bubbles and low waterbed rumble (proximity layer)",
+      "bus": "Ambient",
+      "loop": true,
+      "loop_mode": "forward",
+      "spatial": "non_positional_stereo",
+      "default_volume_db": -7.0,
+      "pitch_jitter": 0.0,
+      "regions": [
+        "east_river_marsh_ruins",
+        "inner_valley"
+      ],
+      "duration_s": 15.0,
+      "channels": 2,
+      "sample_rate": 44100,
+      "size_bytes": 208693
+    },
+    {
+      "id": "amb_marsh_dusk",
+      "path": "ambient/amb_marsh_dusk.ogg",
+      "category": "ambient_bed",
+      "description": "Marsh dusk: humid breeze, distant crickets/frogs, soft water lap",
+      "bus": "Ambient",
+      "loop": true,
+      "loop_mode": "forward",
+      "spatial": "non_positional_stereo",
+      "default_volume_db": -8.0,
+      "pitch_jitter": 0.0,
+      "regions": [
+        "east_river_marsh_ruins"
+      ],
+      "duration_s": 16.0,
+      "channels": 2,
+      "sample_rate": 44100,
+      "size_bytes": 215816
+    },
+    {
+      "id": "amb_monastery_hollow",
+      "path": "ambient/amb_monastery_hollow.ogg",
+      "category": "ambient_bed",
+      "description": "Monastery hollow wind: stone-arch formant swells, deep cavern air",
+      "bus": "Ambient",
+      "loop": true,
+      "loop_mode": "forward",
+      "spatial": "non_positional_stereo",
+      "default_volume_db": -8.0,
+      "pitch_jitter": 0.0,
+      "regions": [
+        "south_monastery_sanctum"
+      ],
+      "duration_s": 14.0,
+      "channels": 2,
+      "sample_rate": 44100,
+      "size_bytes": 182646
+    },
+    {
+      "id": "amb_gearhollow_hum",
+      "path": "ambient/amb_gearhollow_hum.ogg",
+      "category": "ambient_bed",
+      "description": "Gearhollow industrial bed: turbine drone, metallic creaks, steam hiss",
+      "bus": "Ambient",
+      "loop": true,
+      "loop_mode": "forward",
+      "spatial": "non_positional_stereo",
+      "default_volume_db": -9.0,
+      "pitch_jitter": 0.0,
+      "regions": [
+        "west_gearhollow_outskirts"
+      ],
+      "duration_s": 15.0,
+      "channels": 2,
+      "sample_rate": 44100,
+      "size_bytes": 217681
+    },
+    {
+      "id": "emit_brazier_flame",
+      "path": "ambient/emit_brazier_flame.ogg",
+      "category": "emitter_loop",
+      "description": "Brazier/campfire crackle loop",
+      "bus": "SFX_World3D",
+      "loop": true,
+      "loop_mode": "forward",
+      "spatial": "positional_3d",
+      "default_volume_db": -4.0,
+      "pitch_jitter": 0.0,
+      "attenuation_3d": {
+        "attenuation_model": "inverse_distance",
+        "unit_size": 6.0,
+        "max_distance_m": 45.0,
+        "attenuation_filter_cutoff_hz": 5000,
+        "attenuation_filter_db": -12.0,
+        "doppler_tracking": "disabled",
+        "panning_strength": 1.0,
+        "max_db": 3.0
+      },
+      "max_polyphony_instances": 4,
+      "duration_s": 10.0,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 95478
+    },
+    {
+      "id": "emit_lookout_beacon",
+      "path": "ambient/emit_lookout_beacon.ogg",
+      "category": "emitter_loop",
+      "description": "Lookout Peak amber beacon hum/shimmer loop",
+      "bus": "SFX_World3D",
+      "loop": true,
+      "loop_mode": "forward",
+      "spatial": "positional_3d",
+      "default_volume_db": -8.0,
+      "pitch_jitter": 0.0,
+      "attenuation_3d": {
+        "attenuation_model": "inverse_distance",
+        "unit_size": 14.0,
+        "max_distance_m": 160.0,
+        "attenuation_filter_cutoff_hz": 5000,
+        "attenuation_filter_db": -12.0,
+        "doppler_tracking": "disabled",
+        "panning_strength": 1.0,
+        "max_db": 3.0
+      },
+      "max_polyphony_instances": 1,
+      "duration_s": 12.0,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 117107
+    },
+    {
+      "id": "step_ash_dirt_01",
+      "path": "footsteps/step_ash_dirt_01.ogg",
+      "category": "footstep",
+      "description": "ash/dirt footstep variation 1",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player",
+      "default_volume_db": -9.0,
+      "pitch_jitter": 0.06,
+      "volume_jitter_db": 1.5,
+      "surface_group": "ash_dirt",
+      "surfaces": [
+        "ash",
+        "dirt",
+        "grass",
+        "forest_leaf_litter",
+        "path",
+        "mud_wet_bank",
+        "gravel_slag_light"
+      ],
+      "anti_repeat": "no immediate repeat of the same variation; shuffle bag of 3",
+      "duration_s": 0.357,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 7621
+    },
+    {
+      "id": "step_ash_dirt_02",
+      "path": "footsteps/step_ash_dirt_02.ogg",
+      "category": "footstep",
+      "description": "ash/dirt footstep variation 2",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player",
+      "default_volume_db": -9.0,
+      "pitch_jitter": 0.06,
+      "volume_jitter_db": 1.5,
+      "surface_group": "ash_dirt",
+      "surfaces": [
+        "ash",
+        "dirt",
+        "grass",
+        "forest_leaf_litter",
+        "path",
+        "mud_wet_bank",
+        "gravel_slag_light"
+      ],
+      "anti_repeat": "no immediate repeat of the same variation; shuffle bag of 3",
+      "duration_s": 0.397,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 8153
+    },
+    {
+      "id": "step_ash_dirt_03",
+      "path": "footsteps/step_ash_dirt_03.ogg",
+      "category": "footstep",
+      "description": "ash/dirt footstep variation 3",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player",
+      "default_volume_db": -9.0,
+      "pitch_jitter": 0.06,
+      "volume_jitter_db": 1.5,
+      "surface_group": "ash_dirt",
+      "surfaces": [
+        "ash",
+        "dirt",
+        "grass",
+        "forest_leaf_litter",
+        "path",
+        "mud_wet_bank",
+        "gravel_slag_light"
+      ],
+      "anti_repeat": "no immediate repeat of the same variation; shuffle bag of 3",
+      "duration_s": 0.327,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 7433
+    },
+    {
+      "id": "step_stone_01",
+      "path": "footsteps/step_stone_01.ogg",
+      "category": "footstep",
+      "description": "stone footstep variation 1",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player",
+      "default_volume_db": -10.0,
+      "pitch_jitter": 0.06,
+      "volume_jitter_db": 1.5,
+      "surface_group": "stone",
+      "surfaces": [
+        "stone",
+        "rock",
+        "gravel",
+        "masonry",
+        "flagstone",
+        "basalt",
+        "metal_deck"
+      ],
+      "anti_repeat": "no immediate repeat of the same variation; shuffle bag of 3",
+      "duration_s": 0.277,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 7183
+    },
+    {
+      "id": "step_stone_02",
+      "path": "footsteps/step_stone_02.ogg",
+      "category": "footstep",
+      "description": "stone footstep variation 2",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player",
+      "default_volume_db": -10.0,
+      "pitch_jitter": 0.06,
+      "volume_jitter_db": 1.5,
+      "surface_group": "stone",
+      "surfaces": [
+        "stone",
+        "rock",
+        "gravel",
+        "masonry",
+        "flagstone",
+        "basalt",
+        "metal_deck"
+      ],
+      "anti_repeat": "no immediate repeat of the same variation; shuffle bag of 3",
+      "duration_s": 0.317,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 7393
+    },
+    {
+      "id": "step_stone_03",
+      "path": "footsteps/step_stone_03.ogg",
+      "category": "footstep",
+      "description": "stone footstep variation 3",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player",
+      "default_volume_db": -10.0,
+      "pitch_jitter": 0.06,
+      "volume_jitter_db": 1.5,
+      "surface_group": "stone",
+      "surfaces": [
+        "stone",
+        "rock",
+        "gravel",
+        "masonry",
+        "flagstone",
+        "basalt",
+        "metal_deck"
+      ],
+      "anti_repeat": "no immediate repeat of the same variation; shuffle bag of 3",
+      "duration_s": 0.297,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 7155
+    },
+    {
+      "id": "step_water_01",
+      "path": "footsteps/step_water_01.ogg",
+      "category": "footstep",
+      "description": "water footstep variation 1",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player",
+      "default_volume_db": -7.0,
+      "pitch_jitter": 0.06,
+      "volume_jitter_db": 1.5,
+      "surface_group": "water",
+      "surfaces": [
+        "shallow_water"
+      ],
+      "anti_repeat": "no immediate repeat of the same variation; shuffle bag of 3",
+      "duration_s": 0.417,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 8183
+    },
+    {
+      "id": "step_water_02",
+      "path": "footsteps/step_water_02.ogg",
+      "category": "footstep",
+      "description": "water footstep variation 2",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player",
+      "default_volume_db": -7.0,
+      "pitch_jitter": 0.06,
+      "volume_jitter_db": 1.5,
+      "surface_group": "water",
+      "surfaces": [
+        "shallow_water"
+      ],
+      "anti_repeat": "no immediate repeat of the same variation; shuffle bag of 3",
+      "duration_s": 0.447,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 8466
+    },
+    {
+      "id": "step_water_03",
+      "path": "footsteps/step_water_03.ogg",
+      "category": "footstep",
+      "description": "water footstep variation 3",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player",
+      "default_volume_db": -7.0,
+      "pitch_jitter": 0.06,
+      "volume_jitter_db": 1.5,
+      "surface_group": "water",
+      "surfaces": [
+        "shallow_water"
+      ],
+      "anti_repeat": "no immediate repeat of the same variation; shuffle bag of 3",
+      "duration_s": 0.397,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 8018
+    },
+    {
+      "id": "sfx_sword_slash",
+      "path": "combat/sfx_sword_slash.ogg",
+      "category": "combat",
+      "description": "Sword slash: metallic air whoosh + faint blade ring",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player_or_source",
+      "default_volume_db": -4.0,
+      "pitch_jitter": 0.05,
+      "priority": 3,
+      "enemy_variant_bus": "SFX_World3D",
+      "attenuation_3d": {
+        "attenuation_model": "inverse_distance",
+        "unit_size": 8.0,
+        "max_distance_m": 60.0,
+        "attenuation_filter_cutoff_hz": 5000,
+        "attenuation_filter_db": -12.0,
+        "doppler_tracking": "disabled",
+        "panning_strength": 1.0,
+        "max_db": 3.0
+      },
+      "duration_s": 0.57,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 8944
+    },
+    {
+      "id": "sfx_sword_impact",
+      "path": "combat/sfx_sword_impact.ogg",
+      "category": "combat",
+      "description": "Sword impact: percussive thud + damped metallic bite",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player_or_source",
+      "default_volume_db": -2.0,
+      "pitch_jitter": 0.04,
+      "priority": 4,
+      "enemy_variant_bus": "SFX_World3D",
+      "attenuation_3d": {
+        "attenuation_model": "inverse_distance",
+        "unit_size": 8.0,
+        "max_distance_m": 60.0,
+        "attenuation_filter_cutoff_hz": 5000,
+        "attenuation_filter_db": -12.0,
+        "doppler_tracking": "disabled",
+        "panning_strength": 1.0,
+        "max_db": 3.0
+      },
+      "duration_s": 0.597,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 9145
+    },
+    {
+      "id": "sfx_jump",
+      "path": "combat/sfx_jump.ogg",
+      "category": "combat",
+      "description": "Jump: cloth/boot push-off whoosh",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player_or_source",
+      "default_volume_db": -9.0,
+      "pitch_jitter": 0.05,
+      "priority": 2,
+      "enemy_variant_bus": null,
+      "attenuation_3d": null,
+      "duration_s": 0.317,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 7096
+    },
+    {
+      "id": "sfx_land",
+      "path": "combat/sfx_land.ogg",
+      "category": "combat",
+      "description": "Land: weight thump + dirt settle",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player_or_source",
+      "default_volume_db": -6.0,
+      "pitch_jitter": 0.04,
+      "priority": 2,
+      "enemy_variant_bus": null,
+      "attenuation_3d": null,
+      "duration_s": 0.447,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 8711
+    },
+    {
+      "id": "sfx_dodge",
+      "path": "combat/sfx_dodge.ogg",
+      "category": "combat",
+      "description": "Dodge: quick low-mid dash rush",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player_or_source",
+      "default_volume_db": -8.0,
+      "pitch_jitter": 0.05,
+      "priority": 2,
+      "enemy_variant_bus": null,
+      "attenuation_3d": null,
+      "duration_s": 0.397,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 7535
+    },
+    {
+      "id": "sfx_flame_cast",
+      "path": "magic/sfx_flame_cast.ogg",
+      "category": "magic",
+      "description": "Flame cast: ignition pop, rising ember whoosh, warm flare",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player_or_source",
+      "default_volume_db": -3.0,
+      "pitch_jitter": 0.03,
+      "priority": 3,
+      "enemy_variant_bus": "SFX_World3D",
+      "attenuation_3d": {
+        "attenuation_model": "inverse_distance",
+        "unit_size": 8.0,
+        "max_distance_m": 60.0,
+        "attenuation_filter_cutoff_hz": 5000,
+        "attenuation_filter_db": -12.0,
+        "doppler_tracking": "disabled",
+        "panning_strength": 1.0,
+        "max_db": 3.0
+      },
+      "duration_s": 1.1,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 16233
+    },
+    {
+      "id": "sfx_flame_whoosh",
+      "path": "magic/sfx_flame_whoosh.ogg",
+      "category": "magic",
+      "description": "Flame arc whoosh with crackle tail",
+      "bus": "SFX_Player",
+      "loop": false,
+      "spatial": "attached_to_player_or_source",
+      "default_volume_db": -3.0,
+      "pitch_jitter": 0.04,
+      "priority": 3,
+      "enemy_variant_bus": "SFX_World3D",
+      "attenuation_3d": {
+        "attenuation_model": "inverse_distance",
+        "unit_size": 8.0,
+        "max_distance_m": 60.0,
+        "attenuation_filter_cutoff_hz": 5000,
+        "attenuation_filter_db": -12.0,
+        "doppler_tracking": "disabled",
+        "panning_strength": 1.0,
+        "max_db": 3.0
+      },
+      "duration_s": 0.947,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 13329
+    },
+    {
+      "id": "ui_click",
+      "path": "ui/ui_click.ogg",
+      "category": "ui",
+      "description": "UI click: warm wood/brass mechanical click",
+      "bus": "UI",
+      "loop": false,
+      "spatial": "non_positional",
+      "default_volume_db": -8.0,
+      "pitch_jitter": 0.0,
+      "duration_s": 0.117,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 4964
+    },
+    {
+      "id": "ui_toast_chime",
+      "path": "ui/ui_toast_chime.ogg",
+      "category": "ui",
+      "description": "Quest/milestone toast chime: D5-F#5-A5 bell triad",
+      "bus": "UI",
+      "loop": false,
+      "spatial": "non_positional",
+      "default_volume_db": -6.0,
+      "pitch_jitter": 0.0,
+      "duration_s": 1.6,
+      "channels": 1,
+      "sample_rate": 44100,
+      "size_bytes": 13746
+    }
+  ],
+  "totals": {
+    "clip_count": 25,
+    "ogg_bytes": 1394864,
+    "ogg_mib": 1.33
+  }
+}

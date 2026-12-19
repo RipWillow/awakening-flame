@@ -44,6 +44,7 @@ var _lock_marker: Node3D = null
 var _marker_t: float = 0.0
 var _lunge: float = 2.6
 var speed_mult: float = 1.0
+var _step_t: float = 0.0
 signal lock_changed(target: Actor)
 
 
@@ -145,6 +146,13 @@ func _physics_process(delta: float) -> void:
 				visual.play("run")
 			else:
 				visual.play("idle")
+			if is_on_floor() and Vector2(velocity.x, velocity.z).length() > 0.6:
+				_step_t -= delta
+				if _step_t <= 0.0:
+					AudioManager.play_footstep(global_position)
+					_step_t = 0.32 if speed_mult > 1.2 else 0.50
+			else:
+				_step_t = 0.0
 		"attack":
 			_tick_attack(delta)
 		"dodge":
@@ -220,6 +228,7 @@ func _start_swing() -> void:
 		if gap > 1.0:
 			_lunge = clampf(gap * 4.0, 2.6, 9.0)  # close the distance to a locked/aimed target
 	visual.play("attack")
+	AudioManager.play_combat("sword_slash")
 
 
 func _tick_attack(delta: float) -> void:
@@ -229,6 +238,8 @@ func _tick_attack(delta: float) -> void:
 	if not hit_done and state_t >= float(c["hit"]):
 		hit_done = true
 		var n := Combat.melee_sweep(self, float(c["reach"]), float(c["arc"]), float(c["dmg"]), float(c["kb"]))
+		if n > 0:
+			AudioManager.play_combat("sword_impact")
 		if n > 0 and camera_rig:
 			camera_rig.shake(0.25 if combo_idx < 2 else 0.5)
 	if state_t >= float(c["time"]):
@@ -250,6 +261,7 @@ func _try_dodge(move_dir: Vector3) -> void:
 	state_t = 0.0
 	invulnerable = true
 	visual.play("dodge")
+	AudioManager.play_combat("dodge")
 
 
 # ---------- fire-cast ----------
@@ -272,6 +284,8 @@ func _try_cast() -> void:
 	var cast_origin := global_position + Vector3(0, 1.3, 0) + Vector3(dir.x, 0, dir.z).normalized() * 0.6
 	Combat.spawn_burst(get_parent(), cast_origin, Color(1.0, 0.52, 0.12), 14, 2.8)
 	Projectile.fire(get_parent(), cast_origin, dir, 0, 16.0, Color(1.0, 0.45, 0.1), 20.0, 0.22)
+	AudioManager.play_magic("flame_cast")
+	AudioManager.play_magic("flame_whoosh")
 	state = "cast"
 	state_t = 0.0
 	visual.play("cast")
@@ -361,9 +375,12 @@ func _do_jump() -> void:
 	_coyote = 0.0
 	jumps += 1
 	visual.pulse_squash(-0.12)
+	AudioManager.play_combat("jump")
 
 
 func _on_landed(fall_speed: float) -> void:
+	if fall_speed > 2.0:
+		AudioManager.play_combat("land")
 	if fall_speed > 3.0:
 		visual.pulse_squash(clampf(fall_speed * 0.014, 0.05, 0.2))
 	if fall_speed > 12.0 and camera_rig:
