@@ -63,38 +63,52 @@ func _init() -> void:
 # =====================================================================
 # Level construction
 # =====================================================================
+const PAINTED_SKY := preload("res://shaders/painted_twilight_sky.gdshader")
+
+
+func _grounded(p: Vector3, y_off: float = 0.0) -> Vector3:
+	return Vector3(p.x, ground_height(p.x, p.z) + y_off, p.z)
+
+
 func build_level() -> void:
 	setup_environment({
-		"top_color": Color(0.035, 0.055, 0.15),
-		"mid_color": Color(0.18, 0.21, 0.4),
-		"horizon_color": Color(0.45, 0.38, 0.52),
-		"glow_color": Color(1.0, 0.55, 0.3),
+		"sky_shader": PAINTED_SKY,
+		"top_color": Color(0.05, 0.06, 0.19),
+		"mid_color": Color(0.24, 0.21, 0.44),
+		"horizon_color": Color(0.50, 0.36, 0.50),
+		"glow_color": Color(1.0, 0.56, 0.32),
+		"rose_glow": Color(0.95, 0.44, 0.46),
+		"cloud_dark": Color(0.14, 0.13, 0.27),
+		"cloud_mid": Color(0.30, 0.24, 0.42),
+		"cloud_lit": Color(1.0, 0.58, 0.38),
+		"cloud_speed": 1.0,
 		"sun_dir": Vector3(-0.15, -0.05, -1.0),
 		"moon1_dir": Vector3(0.62, 0.55, -0.56),
 		"moon2_dir": Vector3(-0.35, 0.3, -0.89),
 		"ambient": Color(0.36, 0.42, 0.6),
-		"ambient_energy": 1.5,
-		"exposure": 1.25,
+		"ambient_energy": 1.45,
+		"exposure": 1.22,
 		"contrast": 1.1,
-		"saturation": 1.15,
-		"fog_color": Color(0.2, 0.2, 0.32),
-		"fog_sun_scatter": 0.12,
-		"fog_density": 0.011,
+		"saturation": 1.16,
+		"fog_color": Color(0.22, 0.21, 0.34),
+		"fog_sun_scatter": 0.15,
+		"fog_density": 0.0085,
 		"moon_color": Color(0.72, 0.8, 1.0),
 		"moon_energy": 1.3,
 		"dusk_color": Color(1.0, 0.58, 0.36),
-		"dusk_energy": 0.72,
+		"dusk_energy": 0.78,
 	})
-	register_checkpoint("start", Vector3(0, 0, 6), 0.0)
-	register_checkpoint("stone_circle", CIRCLE_CENTER + Vector3(0, 0, 11), 0.0)
-	register_checkpoint("ley_lines", Vector3(3, 0, -62), 0.0)
-	register_checkpoint("surge_site", Vector3(1.5, 0, -97), 0.0)
-	register_checkpoint("conduit_path", Vector3(0, 0, -133), 0.0)
-	register_checkpoint("meeting", Vector3(0, 0, -148), 0.0)
 	_build_terrain()
+	register_checkpoint("start", _grounded(Vector3(0, 0, 6)), 0.0)
+	register_checkpoint("stone_circle", _grounded(CIRCLE_CENTER + Vector3(0, 0, 11)), 0.0)
+	register_checkpoint("ley_lines", _grounded(Vector3(3, 0, -62)), 0.0)
+	register_checkpoint("surge_site", _grounded(Vector3(1.5, 0, -97)), 0.0)
+	register_checkpoint("conduit_path", _grounded(Vector3(0, 0, -133)), 0.0)
+	register_checkpoint("meeting", _grounded(Vector3(0, 0, -148)), 0.0)
 	_build_jump_spots()
 	_build_stream()
 	_build_forest_and_props()
+	_build_giant_trees()
 	_flush_rock_parts()
 	_build_ground_cover()
 	_build_ruins()
@@ -105,9 +119,9 @@ func build_level() -> void:
 	_build_conduits()
 	_build_critters()
 	_build_triggers()
-	spawn_companion("aeryn", AERYN_POS, -PI * 0.5, false)
-	spawn_companion("will", Vector3(-1.2, 0, -153), PI, false)
-	spawn_companion("elira", Vector3(1.5, 0, -153.6), PI, false)
+	spawn_companion("aeryn", _grounded(AERYN_POS), -PI * 0.5, false)
+	spawn_companion("will", _grounded(Vector3(-1.2, 0, -153)), PI, false)
+	spawn_companion("elira", _grounded(Vector3(1.5, 0, -153.6)), PI, false)
 	var aeryn: Companion = companions["aeryn"]
 	aeryn.visual.scale = Vector3(1.0, 0.7, 1.0)  # kneeling inside the cage
 	if _cage_body != null:
@@ -132,16 +146,11 @@ func _build_terrain() -> void:
 	terrain_mat.set_shader_parameter("detail_nrm", load("res://assets/terrain/detail_nrm.jpg"))
 	terrain_mat.set_shader_parameter("splat_rect", SPLAT_RECT)
 	terrain_mat.set_shader_parameter("splat", _bake_splat())
-	# visual ground: a flat plane with tangents; collision stays the simple box
-	var plane := MeshInstance3D.new()
-	var pm := PlaneMesh.new()
-	pm.size = Vector2(SPLAT_RECT.z, SPLAT_RECT.w)
-	plane.mesh = pm
-	plane.material_override = terrain_mat
-	plane.position = Vector3(SPLAT_RECT.x + SPLAT_RECT.z * 0.5, 0.0, SPLAT_RECT.y + SPLAT_RECT.w * 0.5)
-	add_child(plane)
-	var body := add_box(Vector3(0, -0.5, -80), Vector3(60, 1.0, 200), terrain_mat, true)
-	body.visible = false
+	terrain_mat.set_shader_parameter("water_y", TerrainField.WATER_Y)
+	# Sculpted raised & lowered terrain (ArrayMesh + matching HeightMapShape3D) + distant mountain ring
+	terrain_field = TerrainField.new(STREAM, PATH)
+	add_child(terrain_field.build_node(terrain_mat))
+	MountainRing.build(self)
 	add_wall(Vector3(-23.5, 4, -80), Vector3(1, 10, 200))
 	add_wall(Vector3(23.5, 4, -80), Vector3(1, 10, 200))
 	add_wall(Vector3(0, 4, 15), Vector3(60, 10, 1))
@@ -313,10 +322,7 @@ func _build_jump_spots() -> void:
 		_scatter_lib("wave2/boulder_cluster_mossy", [bxf], 48.0, 100.0, true, false)
 		var bcs := add_convex_part(jbody, LIB + "wave2/boulder_cluster_mossy.glb", -1, bxf)
 		record_collision("rock", jbody, [placed_tight_aabb(LIB + "wave2/boulder_cluster_mossy.glb", -1, bxf)], {"shapes": [bcs], "path": LIB + "wave2/boulder_cluster_mossy.glb"})
-	# gentle terrain variation: low walkable rises away from the path and landmarks
-	var ground: Material = terrain_mat
-	for m in [[Vector3(-13, 0, 4), 5.5, 0.7], [Vector3(4.8, 0, -22), 2.6, 0.4], [Vector3(-12, 0, -60), 6.0, 0.9], [Vector3(-16, 0, -80), 4.5, 0.6], [Vector3(-12, 0, -104), 4.5, 0.7], [Vector3(-12, 0, -128), 5.0, 0.7], [Vector3(-11, 0, -164), 5.0, 0.6], [Vector3(11, 0, -160), 4.5, 0.5]]:
-		add_mound(m[0], m[1], m[2], ground)
+	# Terrain relief is now sculpted directly in TerrainField (no legacy cone mounds).
 
 
 func _collect_shard(p: Player) -> void:
@@ -336,9 +342,7 @@ func _process_shard(delta: float) -> void:
 
 
 func _build_stream() -> void:
-	var water := mat("water", Color(0.1, 0.24, 0.3, 0.82), 0.08, Color(0.15, 0.5, 0.55), 0.25, 0.2)
-	for i in STREAM.size() - 1:
-		add_strip(STREAM[i], STREAM[i + 1], 2.4, water, 0.005)
+	WaterKit.build(self, STREAM, terrain_field)
 
 
 func _dist_to_polyline(p: Vector3, pts: Array) -> float:
@@ -443,9 +447,9 @@ func _build_forest_and_props() -> void:
 		_scatter_lib(pm, peb_x[pm], 40.0, 45.0, false, false)
 	var fungus_spots := [Vector3(-4, 0, 1), Vector3(4.5, 0, -6), Vector3(-6, 0, -20), Vector3(5, 0, -33), Vector3(-9, 0, -52), Vector3(7, 0, -62), Vector3(-7, 0, -80), Vector3(5, 0, -108), Vector3(-6, 0, -138), Vector3(6, 0, -158)]
 	for p in fungus_spots:
-		_crystal_cluster(p, rng, rng.randf_range(0.5, 0.9))
+		_crystal_cluster(_grounded(p), rng, rng.randf_range(0.5, 0.9))
 	for i in 3:
-		add_omni(fungus_spots[i * 3] + Vector3(0, 0.6, 0), Color(0.3, 1.0, 0.85), 0.8, 5.0)
+		add_omni(_grounded(fungus_spots[i * 3], 0.6), Color(0.3, 1.0, 0.85), 0.8, 5.0)
 	# Quaternius CC0 bushes, mossy rocks, stumps and logs.
 	var bushes := {"Bush_1": [], "Bush_2": []}
 	var moss_rocks := {"Rock_Moss_1": [], "Rock_Moss_2": [], "Rock_Moss_4": [], "Rock_Moss_6": []}
@@ -465,8 +469,11 @@ func _build_forest_and_props() -> void:
 	for k in bushes:
 		var lst: Array = []
 		for xf in bushes[k]:
-			lst.append((xf as Transform3D).scaled_local(Vector3.ONE * 0.75))
-		_scatter_lib(shrub_lib[bi % 2], lst, 40.0, 80.0, true, false)
+			var sx: Transform3D = (xf as Transform3D).scaled_local(Vector3.ONE * 0.75)
+			if ground_height(sx.origin.x, sx.origin.z) >= TerrainField.WATER_Y + 0.08:
+				lst.append(sx)
+		_ground_list(lst, 0.04)
+		_scatter_lib(shrub_lib[bi % 2], lst, 40.0, 80.0, true, false, 1.2)
 		bi += 1
 	var mri := 0
 	var set2_parts: int = ENV.parts(LIB + "rocks/rock_moss_set_02.glb").size()
@@ -510,6 +517,49 @@ func _build_forest_and_props() -> void:
 		record_collision("log", stump_body, [placed_tight_aabb(lpath, -1, lxf)], {"shapes": [lcs], "path": lpath})
 	for bi2 in 4:
 		_scatter_lib(log_models[bi2], log_buckets[bi2], 48.0, 100.0, true, false)
+
+
+## Hero giant ancient trees on the flanking valley ridges with trunk + root-buttress cylinder colliders.
+func _build_giant_trees() -> void:
+	var path := LIB + "wave2/giant_ancient_tree.glb"
+	if not ResourceLoader.exists(path):
+		return
+	var specs := [
+		[Vector2(-21.5, -18.0), 1.05, 0.4],
+		[Vector2(21.5, -44.0), 1.00, 1.9],
+		[Vector2(-22.0, -78.0), 1.10, 3.5],
+		[Vector2(21.5, -124.0), 0.95, 5.1],
+		[Vector2(-20.5, -162.0), 1.05, 2.6],
+	]
+	var xforms: Array = []
+	var gbody := new_world_body("GiantTreeCollision")
+	for sp in specs:
+		var pos2: Vector2 = sp[0]
+		var s: float = sp[1]
+		var yaw: float = sp[2]
+		var gy := ground_height(pos2.x, pos2.y) - 0.45 * s
+		xforms.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * s), Vector3(pos2.x, gy, pos2.y)))
+		var shapes: Array = []
+		var trunk := CollisionShape3D.new()
+		var tcyl := CylinderShape3D.new()
+		tcyl.radius = 1.65 * s
+		tcyl.height = 5.0
+		trunk.shape = tcyl
+		trunk.position = Vector3(pos2.x, gy + 2.5, pos2.y)
+		gbody.add_child(trunk)
+		shapes.append(trunk)
+		for ri in 4:
+			var a := yaw + float(ri) * (TAU * 0.25) + 0.35
+			var root_cs := CollisionShape3D.new()
+			var rcyl := CylinderShape3D.new()
+			rcyl.radius = 0.85 * s
+			rcyl.height = 1.3 * s
+			root_cs.shape = rcyl
+			root_cs.position = Vector3(pos2.x + cos(a) * 2.75 * s, gy + 0.55 * s, pos2.y + sin(a) * 2.75 * s)
+			gbody.add_child(root_cs)
+			shapes.append(root_cs)
+		record_collision("giant_tree", gbody, [], {"shapes": shapes, "k": s})
+	ENV.scatter(self, path, xforms, {}, 96.0, 0.0, true, "")
 
 
 ## Place one rock (a whole model, or part `part` of a multi-rock set) centred on p, grounded on the
@@ -579,9 +629,8 @@ func _ground_list(list: Array, sink: float) -> void:
 	for i in list.size():
 		var t: Transform3D = list[i]
 		var g := ground_height(t.origin.x, t.origin.z)
-		if g > 0.0:
-			t.origin.y += g - sink
-			list[i] = t
+		t.origin.y += g - sink
+		list[i] = t
 
 
 ## Solid colliders for a dragon statue above its plinth: body + legs, chest/neck, head, tail.
@@ -643,7 +692,7 @@ func _build_ground_cover() -> void:
 			if rng.randf() < 0.22:
 				var ps := rng.randf_range(0.04, 0.16)
 				pebbles.append(Transform3D(Basis(Vector3(rng.randf(), rng.randf(), rng.randf()).normalized(), rng.randf() * TAU).scaled(Vector3(ps, ps * rng.randf_range(0.5, 0.9), ps)), p + Vector3(0, -ps * 0.25, 0)))
-		if c.r > 0.3 or c.b > 0.45 or c.a > 0.75 or in_circle:
+		if c.r > 0.3 or c.b > 0.45 or c.a > 0.75 or in_circle or ground_height(p.x, p.z) < TerrainField.WATER_Y + 0.06:
 			continue
 		if c.g > 0.5:
 			var r := rng.randf()
@@ -664,10 +713,12 @@ func _build_ground_cover() -> void:
 			grass.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(gs, gs * rng.randf_range(0.8, 1.25), gs)), p))
 	_ground_list(grass, 0.0)
 	_ground_list(pebbles, 0.0)
+	for lst0 in [ferns, flowers, nettles, twigs]:
+		_ground_list(lst0, 0.02)
 	GrassKit.place(self, grass)
-	_scatter_lib("foliage/fern_02", ferns, 30.0, 45.0, false, false)
-	_scatter_lib("foliage/periwinkle_plant", flowers, 24.0, 35.0, false, true)
-	_scatter_lib("foliage/nettle_plant", nettles, 24.0, 35.0, false, true)
+	_scatter_lib("foliage/fern_02", ferns, 30.0, 45.0, false, false, 0.7)
+	_scatter_lib("foliage/periwinkle_plant", flowers, 24.0, 35.0, false, true, 0.55)
+	_scatter_lib("foliage/nettle_plant", nettles, 24.0, 35.0, false, true, 0.55)
 	_scatter_lib("props/dry_branches_medium_01", twigs, 24.0, 30.0, false, true)
 	_scatter_pebbles(pebbles)
 	# Book 1 & concept-art foliage & ground clutter: stream reeds, dark-thorn brambles, glowing ley mushrooms, twilight wildflowers, ley crystals
@@ -681,11 +732,13 @@ func _build_ground_cover() -> void:
 		if not _clear_of_jump_zones(p3):
 			continue
 		var y3 := rng.randf() * TAU
+		var gh3 := ground_height(p3.x, p3.z)
 		var ds3 := _dist_to_polyline(p3, STREAM)
-		if ds3 > 1.2 and ds3 < 3.4:
+		var dp3 := Vector2(p3.x, p3.z).distance_to(TerrainField.POND_CENTER)
+		if ((ds3 > 1.6 and ds3 < 4.5) or (dp3 > TerrainField.POND_R - 0.6 and dp3 < TerrainField.POND_R + 2.8)) and gh3 > TerrainField.WATER_Y - 0.14 and gh3 < TerrainField.WATER_Y + 0.65:
 			reeds.append(Transform3D(Basis(Vector3.UP, y3).scaled(Vector3.ONE * rng.randf_range(0.8, 1.35)), p3))
 			continue
-		if _dist_to_polyline(p3, PATH) < 3.6 or Vector2(p3.x - CIRCLE_CENTER.x, p3.z - CIRCLE_CENTER.z).length() < 11.5:
+		if gh3 < TerrainField.WATER_Y + 0.10 or _dist_to_polyline(p3, PATH) < 3.6 or Vector2(p3.x - CIRCLE_CENTER.x, p3.z - CIRCLE_CENTER.z).length() < 11.5:
 			continue
 		var pick := rng.randf()
 		if pick < 0.24:
@@ -696,11 +749,11 @@ func _build_ground_cover() -> void:
 			glow_flora.append(Transform3D(Basis(Vector3.UP, y3).scaled(Vector3.ONE * rng.randf_range(0.65, 1.2)), p3))
 		else:
 			crystals.append(Transform3D(Basis(Vector3.UP, y3).scaled(Vector3.ONE * rng.randf_range(0.45, 0.85)), p3))
-	for lst in [reeds, brambles, wildf, glow_flora, ferns, twigs, flowers, nettles]:
+	for lst in [reeds, brambles, wildf, glow_flora]:
 		_ground_list(lst, 0.02)
-	_scatter_lib("wave2/sylvan_reed_clump", reeds, 32.0, 55.0, false, false)
-	_scatter_lib("wave2/ashen_bramble_patch", brambles, 36.0, 60.0, false, false)
-	_scatter_lib("wave2/twilight_wildflower_tuft", wildf, 28.0, 42.0, false, true)
+	_scatter_lib("wave2/sylvan_reed_clump", reeds, 32.0, 55.0, false, false, 1.3)
+	_scatter_lib("wave2/ashen_bramble_patch", brambles, 36.0, 60.0, false, false, 0.95)
+	_scatter_lib("wave2/twilight_wildflower_tuft", wildf, 28.0, 42.0, false, true, 0.5)
 	_scatter_lib("wave2/glowing_ley_flora", glow_flora, 32.0, 55.0, false, false)
 	for ci in crystals.size():
 		var ct: Transform3D = crystals[ci]
@@ -718,11 +771,11 @@ func _build_ground_cover() -> void:
 	_build_micro_life(rng)
 
 
-func _scatter_lib(rel: String, xforms: Array, chunk: float, vis_end: float, shadows: bool, hq: bool) -> void:
+func _scatter_lib(rel: String, xforms: Array, chunk: float, vis_end: float, shadows: bool, hq: bool, bend_height: float = 0.0) -> void:
 	var path := LIB + rel + ".glb"
 	if xforms.is_empty() or not ResourceLoader.exists(path):
 		return
-	ENV.scatter(self, path, xforms, {}, chunk, vis_end, shadows, "hq_detail" if hq else "")
+	ENV.scatter(self, path, xforms, {}, chunk, vis_end, shadows, "hq_detail" if hq else "", bend_height)
 
 
 ## Pebbles: three procedural low-poly stones with the triplanar rock + moss material.
@@ -843,7 +896,7 @@ func _build_wildlife() -> void:
 		var members := [["Stag", 2.6], ["Deer", 1.9], ["Deer", 1.7]] if i % 2 == 0 else [["Deer", 1.9], ["Stag", 2.4]]
 		for m in members:
 			var off := Vector3(randf_range(-3.0, 3.0), 0, randf_range(-3.0, 3.0))
-			var w: Node3D = WILD.make(CREATURES + str(m[0]) + ".glb", c + off, float(m[1]), 100 + n)
+			var w: Node3D = WILD.make(CREATURES + str(m[0]) + ".glb", _grounded(c + off), float(m[1]), 100 + n)
 			n += 1
 			w.set("is_clear", _clear_of_landmarks)
 			add_child(w)
@@ -854,7 +907,7 @@ func _build_wildlife() -> void:
 				else:
 					mesh_i.material_overlay = sheen
 	for c in [Vector3(-10, 0, -46), Vector3(10, 0, -112), Vector3(-9, 0, -8)]:
-		var f: Node3D = WILD.make(CREATURES + "Fox.glb", c, 0.8, 300 + n)
+		var f: Node3D = WILD.make(CREATURES + "Fox.glb", _grounded(c), 0.8, 300 + n)
 		n += 1
 		f.set("is_clear", _clear_of_landmarks)
 		f.set("walk_speed", 1.6)
@@ -980,12 +1033,16 @@ func _build_ley_veins() -> void:
 	var p := Vector3(-14, 0, -50)
 	for i in 14:
 		var q := p + Vector3(rng.randf_range(1.5, 3.5), 0, rng.randf_range(-1.5, -3.0))
-		add_strip(p, q, 0.12, _vein_mat, 0.01)
+		var ym := maxf(ground_height(p.x, p.z), ground_height(q.x, q.z))
+		if ym > TerrainField.WATER_Y + 0.05:
+			add_strip(p, q, 0.12, _vein_mat, ym + 0.03)
 		p = q
 	p = Vector3(16, 0, -52)
 	for i in 12:
 		var q := p + Vector3(rng.randf_range(-3.5, -1.5), 0, rng.randf_range(-1.5, -3.0))
-		add_strip(p, q, 0.12, _vein_mat, 0.01)
+		var ym := maxf(ground_height(p.x, p.z), ground_height(q.x, q.z))
+		if ym > TerrainField.WATER_Y + 0.05:
+			add_strip(p, q, 0.12, _vein_mat, ym + 0.03)
 		p = q
 
 
@@ -1034,8 +1091,9 @@ func _build_surge_site() -> void:
 	_surge_light = add_omni(AERYN_POS + Vector3(0, 1.8, 0), Color(0.4, 0.65, 1.0), 3.0, 11.0)
 	# the waterlogged branch on the stream bank
 	var wet := mat("wet_wood", Color(0.13, 0.1, 0.08), 0.15, Color.BLACK, 0.0, 0.1)
-	_branch_prop = add_prop(KENNEY + "log.glb", BRANCH_POS, 1.5, 0.7, 0.0, 0.0, wet)
-	_branch_interact = add_interactable(BRANCH_POS, "Take the waterlogged branch", 2.4, _on_branch)
+	var bpos := _grounded(BRANCH_POS, 0.04)
+	_branch_prop = add_prop(KENNEY + "log.glb", bpos, 1.5, 0.7, 0.0, 0.0, wet)
+	_branch_interact = add_interactable(bpos, "Take the waterlogged branch", 2.6, _on_branch)
 	_crystal_interact = add_interactable(CRYSTAL_POS, "Examine the main crystal", 2.9, _on_crystal)
 	# gate: can't leave the surge site until Aeryn is free
 	_gate = StaticBody3D.new()
@@ -1057,7 +1115,7 @@ func _build_conduits() -> void:
 	while z >= -160.0:
 		for si in 2:
 			var x := -4.5 if si == 0 else 4.5
-			var base := Vector3(x, 0, z)
+			var base := _grounded(Vector3(x, 0, z), -0.08)
 			add_box(base + Vector3(0, 1.6, 0), Vector3(0.5, 3.2, 0.5), pylon_m, true)
 			add_box(base + Vector3(0, 3.3, 0), Vector3(0.9, 0.3, 0.9), pylon_m, false)
 			add_box(base + Vector3(0, 2.4, 0), Vector3(0.56, 0.1, 0.56), _cable_mat, false)
@@ -1075,7 +1133,7 @@ func _build_critters() -> void:
 	for p in [Vector3(-3, 0, -2), Vector3(3, 0, -4), Vector3(-2, 0, -12), Vector3(5, 0, -24), Vector3(-6, 0, -30), Vector3(4, 0, -35)]:
 		var c := Node3D.new()
 		c.set_script(script)
-		c.position = p
+		c.position = _grounded(p)
 		add_child(c)
 
 

@@ -5,6 +5,7 @@ extends RefCounted
 const BARK_TRI := preload("res://shaders/bark_tri.gdshader")
 const FOLIAGE := preload("res://shaders/foliage.gdshader")
 const ROCK_TRI := preload("res://shaders/rock_tri.gdshader")
+const BUSH_BEND := preload("res://shaders/bush_bend.gdshader")
 const T_BARK := preload("res://assets/terrain/bark_alb.jpg")
 const T_GRASS := preload("res://assets/terrain/grass_alb.jpg")
 const T_FOREST := preload("res://assets/terrain/forest_alb.jpg")
@@ -82,8 +83,8 @@ const DEFAULT_MAP := {
 
 
 ## Mesh parts of a glb with materials remapped. Returns [{mesh, xf, aabb}], cached per path+map.
-static func parts(path: String, remap: Dictionary = {}) -> Array:
-	var key := path + str(remap)
+static func parts(path: String, remap: Dictionary = {}, bend_height: float = 0.0) -> Array:
+	var key := path + str(remap) + "#" + str(bend_height)
 	if _parts.has(key):
 		return _parts[key]
 	var out: Array = []
@@ -107,6 +108,15 @@ static func parts(path: String, remap: Dictionary = {}) -> Array:
 			var k: String = remap.get(nm, DEFAULT_MAP.get(nm, ""))
 			if k != "":
 				mesh.surface_set_material(s, m(k))
+			elif bend_height > 0.0 and src is BaseMaterial3D:
+				var bm := src as BaseMaterial3D
+				if bm.albedo_texture != null:
+					var bsm := ShaderMaterial.new()
+					bsm.shader = BUSH_BEND
+					bsm.set_shader_parameter("albedo_tex", bm.albedo_texture)
+					bsm.set_shader_parameter("tint", bm.albedo_color)
+					bsm.set_shader_parameter("height_ref", bend_height)
+					mesh.surface_set_material(s, bsm)
 		out.append({"mesh": mesh, "xf": t, "aabb": t * mi.get_aabb()})
 	root.free()
 	_parts[key] = out
@@ -124,7 +134,7 @@ static func bounds(path: String) -> AABB:
 
 
 ## Instance one glb many times as chunked MultiMeshInstance3D nodes under parent.
-static func scatter(parent: Node, path: String, xforms: Array, remap: Dictionary = {}, chunk: float = 32.0, vis_end: float = 0.0, shadows: bool = true, group: String = "") -> Array:
+static func scatter(parent: Node, path: String, xforms: Array, remap: Dictionary = {}, chunk: float = 32.0, vis_end: float = 0.0, shadows: bool = true, group: String = "", bend_height: float = 0.0) -> Array:
 	var made: Array = []
 	if xforms.is_empty():
 		return made
@@ -135,7 +145,7 @@ static func scatter(parent: Node, path: String, xforms: Array, remap: Dictionary
 		if not buckets.has(k):
 			buckets[k] = []
 		buckets[k].append(xf)
-	for part in parts(path, remap):
+	for part in parts(path, remap, bend_height):
 		for k in buckets:
 			var list: Array = buckets[k]
 			var center := Vector3((k.x + 0.5) * chunk, 0.0, (k.y + 0.5) * chunk)

@@ -174,6 +174,15 @@ func _run() -> void:
 	var worst := 0.0
 	for rec in records:
 		var kind: String = rec["kind"]
+		if kind == "giant_tree":
+			var gk: float = rec["k"]
+			var gshapes: Array = rec["shapes"]
+			var trunk_r := ((gshapes[0] as CollisionShape3D).shape as CylinderShape3D).radius
+			checked += 1
+			kinds[kind] = int(kinds.get(kind, 0)) + 1
+			if absf(trunk_r - 1.65 * gk) > 0.15:
+				bad += 1
+			continue
 		if kind == "tree":
 			# trunk cylinder radius vs species trunk radius * drawn scale
 			var k: float = rec["k"]
@@ -226,7 +235,7 @@ func _run() -> void:
 	var rworst := 0.0
 	for rec in records:
 		var kind: String = rec["kind"]
-		if kind == "tree" or kind == "statue" or not rec.has("shapes"):
+		if kind == "tree" or kind == "giant_tree" or kind == "statue" or not rec.has("shapes"):
 			continue
 		var shapes3: Array = rec["shapes"]
 		var cab2 := _shape_aabb(shapes3[0] as CollisionShape3D)

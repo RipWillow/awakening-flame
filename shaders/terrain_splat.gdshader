@@ -1,8 +1,6 @@
 shader_type spatial;
 // Ashen Wilds terrain (WORLD_LOOK.md s2, s4, s5): CC0 ambientCG layers blended by a baked splat mask.
-// splat: R = dirt path, G = forest floor (leaf litter), B = rock / gravel banks, A = wetness; the rest is grass.
-// High adds: normal maps, fine detail normals, gravel verges, moss blotches, wet banks and puddles that mirror the sky,
-// glowing root veins. hq=false (Low graphics) keeps only the 4 albedo layers + veins.
+// Milestone E: adds steep-slope triplanar cliff rock & wet riverbed pebbles WITHOUT adding new sampler2D uniforms (stays at 13).
 
 uniform sampler2D splat : filter_linear, repeat_disable;
 uniform vec4 splat_rect = vec4(-30.0, -180.0, 60.0, 200.0);
@@ -29,8 +27,12 @@ uniform bool hq = true;
 uniform vec3 vein_color : source_color = vec3(0.2, 0.85, 0.8);
 uniform float vein_strength = 0.35;
 uniform vec3 iridescence : source_color = vec3(0.25, 0.6, 0.85);
+uniform float water_y = -0.25;
+uniform float cliff_start = 0.86;
+uniform float cliff_full = 0.68;
 
 varying vec3 wpos;
+varying vec3 wnorm;
 
 float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vnoise(vec2 p) {
@@ -40,13 +42,14 @@ float vnoise(vec2 p) {
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wnorm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	TANGENT = normalize(cross(NORMAL, vec3(0.0, 0.0, 1.0)) + vec3(1e-4, 0.0, 0.0));
 	BINORMAL = normalize(cross(TANGENT, NORMAL));
 }
 
 void fragment() {
 	vec2 p = wpos.xz;
-	vec4 m = texture(splat, (p - splat_rect.xy) / splat_rect.zw);
+	vec4 m = texture(splat, clamp((p - splat_rect.xy) / splat_rect.zw, vec2(0.002), vec2(0.998)));
 	float n1 = vnoise(p * 0.08);
 	float n2 = vnoise(p * 0.5 + 11.0);
 	float n3 = vnoise(p * 1.7 + 5.0);
@@ -61,13 +64,11 @@ void fragment() {
 		vec2 q = rot * p;
 		cg = mix(cg, texture(grass_alb, q * tiles.x * 0.37).rgb * grass_tint, n1 * 0.5);
 		cf = mix(cf, texture(forest_alb, q * tiles.y * 0.41).rgb, n1 * 0.5);
-		// gravel: path verges and stream banks, broken up by noise
 		float verge = m.r * (1.0 - m.r) * 4.0;
 		gravel = clamp(max(verge * 0.9, m.b * 0.7) * smoothstep(0.35, 0.65, n2 + n3 * 0.3), 0.0, 1.0);
 		vec3 cgv = texture(gravel_alb, p * tiles2.x).rgb * 0.85;
 		cr = mix(cr, cgv, 0.45);
 		cp = mix(cp, cgv, gravel);
-		// moss blotches in grass and under the trees
 		moss = smoothstep(0.55, 0.8, n1 * 0.6 + n2 * 0.4) * moss_amount * (1.0 - m.r);
 		vec3 cm = texture(moss_alb, p * tiles2.y).rgb * vec3(0.5, 0.7, 0.5);
 		cg = mix(cg, cm, moss);
@@ -90,11 +91,9 @@ void fragment() {
 	if (hq) {
 		nn = texture(grass_nrm, p * tiles.x).rgb * w.x + texture(forest_nrm, p * tiles.y).rgb * w.y
 			+ mix(texture(path_nrm, p * tiles.z).rgb, texture(gravel_nrm, p * tiles2.x).rgb, gravel) * w.z + texture(rock_nrm, p * tiles.w).rgb * w.w;
-		// fine detail normal, fading out with distance
 		float fade = 1.0 - smoothstep(6.0, 22.0, length(VERTEX));
 		vec3 dn = texture(detail_nrm, p * 2.1).rgb;
 		nn = normalize(mix(nn, vec3(nn.xy + (dn.xy - 0.5) * detail_strength, nn.z), fade));
-		// wetness from the splat (stream banks, low spots on the path): darker, glossier; puddles mirror the sky
 		wet = m.a;
 		puddle = smoothstep(0.62, 0.72, wet * (0.55 + 0.6 * n2));
 		c *= mix(1.0, 0.55, wet);
@@ -102,18 +101,40 @@ void fragment() {
 		rough = mix(rough, 0.35, wet);
 		rough = mix(rough, 0.04, puddle);
 		nn = mix(nn, vec3(0.5 + 0.01 * sin(TIME + p.x * 6.0), 0.5, 1.0), puddle);
-		// iridescent sheen of the moss and grass at grazing angles (WORLD_LOOK s2)
 		float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
 		c += iridescence * fres * (w.x + moss) * 0.12 * (0.6 + 0.4 * sin(p.x * 0.9 + p.y * 0.7));
 	}
+	// Steep-slope triplanar cliff rock (reuses rock_alb & rock_nrm)
+	float slope_mask = 1.0 - smoothstep(cliff_full, cliff_start, wnorm.y);
+	if (slope_mask > 0.01) {
+		vec3 tb = pow(abs(wnorm), vec3(4.0));
+		tb /= (tb.x + tb.y + tb.z + 1e-4);
+		vec3 cliff_c = texture(rock_alb, wpos.zy * tiles.w).rgb * tb.x
+			+ texture(rock_alb, wpos.xz * tiles.w).rgb * tb.y
+			+ texture(rock_alb, wpos.xy * tiles.w).rgb * tb.z;
+		c = mix(c, cliff_c * layer_gain.z * 0.88, slope_mask);
+		rough = mix(rough, 0.82, slope_mask);
+	}
+	// Wet riverbed pebbles & bank darkening below waterline (reuses gravel_alb & gravel_nrm)
+	float bank_wet = 1.0 - smoothstep(water_y - 0.10, water_y + 0.35, wpos.y);
+	float submerge = 1.0 - smoothstep(water_y - 0.25, water_y + 0.05, wpos.y);
+	if (bank_wet > 0.01) {
+		vec3 peb_c = texture(gravel_alb, p * tiles2.x).rgb * 0.72;
+		c = mix(c, peb_c, submerge * 0.85);
+		c *= mix(1.0, 0.52, bank_wet);
+		rough = mix(rough, 0.22, bank_wet);
+		if (hq) {
+			vec3 peb_n = texture(gravel_nrm, p * tiles2.x).rgb;
+			nn = normalize(mix(nn, peb_n, submerge * 0.8));
+		}
+	}
 	ALBEDO = c;
 	ROUGHNESS = rough;
-	SPECULAR = mix(0.4, 0.5, puddle);
+	SPECULAR = mix(0.4, 0.5, max(puddle, bank_wet * 0.7));
 	NORMAL_MAP = nn;
 	NORMAL_MAP_DEPTH = 1.2;
-	// glowing root veins under the forest floor and grass (soft, warm ground "veined with faintly glowing roots")
 	float v = abs(vnoise(p * 0.07 + 3.0) - 0.5);
 	float v2 = abs(vnoise(p * 0.23 + 17.0) - 0.5);
 	float vein = (1.0 - smoothstep(0.0, 0.016, v)) + (1.0 - smoothstep(0.0, 0.01, v2)) * 0.5 * (w.y + moss);
-	EMISSION = vein_color * vein * vein_strength * (w.x + w.y) * (1.0 - puddle) * (0.7 + 0.3 * sin(TIME * 1.5 + p.y * 0.2));
+	EMISSION = vein_color * vein * vein_strength * (w.x + w.y) * (1.0 - puddle) * (1.0 - submerge) * (0.7 + 0.3 * sin(TIME * 1.5 + p.y * 0.2));
 }

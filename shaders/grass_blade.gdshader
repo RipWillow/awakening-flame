@@ -1,8 +1,9 @@
 shader_type spatial;
-// Procedural grass blades (WORLD_LOOK s2): per-blade colour variety (green, teal, olive, a few dry straws),
-// layered wind with travelling gusts, back-lit translucency, faint iridescent sheen, distance shrink to hide the range cut.
+// Procedural grass blades (WORLD_LOOK s2): per-blade colour variety, wind gusts, interactive player push-away,
+// back-lit translucency, faint iridescent sheen, distance shrink.
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
+global uniform vec3 player_pos;
 uniform vec3 base_color : source_color = vec3(0.05, 0.075, 0.04);
 uniform vec3 tip_green : source_color = vec3(0.36, 0.5, 0.22);
 uniform vec3 tip_teal : source_color = vec3(0.26, 0.46, 0.4);
@@ -12,6 +13,8 @@ uniform float wind_strength = 0.12;
 uniform vec2 wind_dir = vec2(0.8, 0.6);
 uniform float fade_start = 22.0;
 uniform float fade_end = 32.0;
+uniform float bend_radius = 1.35;
+uniform float bend_strength = 0.62;
 
 varying float hgt;
 varying float rnd;
@@ -31,6 +34,15 @@ void vertex() {
 	vec3 wl = (inverse(MODEL_MATRIX) * vec4(wind_dir.x, 0.0, wind_dir.y, 0.0)).xyz;
 	VERTEX += wl * bend;
 	VERTEX.y -= bend * bend * 0.6;
+	// Interactive radial push-away from Gabriel (roots pinned at hgt == 0)
+	vec2 p_delta = wp.xz - player_pos.xz;
+	float p_dist = length(p_delta);
+	float v_gate = 1.0 - smoothstep(0.6, 1.8, abs(root.y - player_pos.y));
+	float p_push = (1.0 - smoothstep(0.15, bend_radius, p_dist)) * v_gate * hgt * hgt * bend_strength;
+	vec2 p_dir = p_delta / max(p_dist, 0.001);
+	vec3 pl = (inverse(MODEL_MATRIX) * vec4(p_dir.x, 0.0, p_dir.y, 0.0)).xyz;
+	VERTEX += pl * p_push;
+	VERTEX.y -= p_push * 0.55;
 	NORMAL = normalize(mix(NORMAL, vec3(0.0, 1.0, 0.0), 0.6));
 }
 
@@ -40,7 +52,6 @@ void fragment() {
 	tip = mix(tip, tip_dry, step(0.9, rnd) * 0.85);
 	tip *= 0.8 + 0.4 * fract(rnd * 17.3);
 	vec3 c = mix(base_color, tip, smoothstep(0.0, 0.9, hgt));
-	// midrib line along the blade
 	c *= 0.9 + 0.15 * (1.0 - abs(UV.x - 0.5) * 2.0);
 	float fres = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 3.0);
 	ALBEDO = c;

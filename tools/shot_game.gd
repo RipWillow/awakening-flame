@@ -1,10 +1,8 @@
 extends Node
 ## Offscreen game-view screenshots (needs a display, e.g. xvfb):
-##   [--spawn=kind,x,z;...]
-##   xvfb-run -a godot --rendering-driver opengl3 --resolution 1280x720 --path . -- --shot [--views=x,z,yaw;x,z,yaw] [--out=prefix] [--low] [--hud]
-## Loads Chapter 1, skips the opening dialogue, then for each view teleports Gabriel, turns the camera and saves <prefix>_<i>.png.
-var _views: Array = [[0.0, 6.0, 0.0]]
-var _spawns: Array = []  # --spawn=kind,x,z;kind,x,z  (enemies placed after load, for creature shots)
+##   xvfb-run -a godot --rendering-driver opengl3 --resolution 1280x720 --path . -- --shot [--views=x,z,yaw[,pitch[,free_y]];...] [--out=prefix] [--low] [--hud]
+var _views: Array = [[0.0, 6.0, 0.0, -999.0, -999.0]]
+var _spawns: Array = []
 var _prefix := "/workspace/awakening-game/screenshots/game_view"
 
 
@@ -15,7 +13,9 @@ func _ready() -> void:
 			_views.clear()
 			for v in a.substr(8).split(";"):
 				var f := v.split(",")
-				_views.append([float(f[0]), float(f[1]), deg_to_rad(float(f[2]))])
+				var pitch := deg_to_rad(float(f[3])) if f.size() >= 4 else -999.0
+				var fy := float(f[4]) if f.size() >= 5 else -999.0
+				_views.append([float(f[0]), float(f[1]), deg_to_rad(float(f[2])), pitch, fy])
 		elif a.begins_with("--out="):
 			_prefix = a.substr(6)
 		elif a.begins_with("--spawn="):
@@ -47,15 +47,31 @@ func _run() -> void:
 	var ch := GameState.chapter as ChapterBase
 	for sp in _spawns:
 		ch.spawn_enemy(sp[0], Vector3(sp[1], 0.0, sp[2]))
+	var freecam: Camera3D = null
 	for i in _views.size():
 		var v: Array = _views[i]
 		UI.set_hud_visible(hud)
-		ch.dbg_teleport(Vector3(v[0], 0.5, v[1]))
-		ch.player.rotation.y = v[2]
-		ch.camera_rig.yaw = v[2]
-		ch.camera_rig.snap()
-		ch.camera_rig.yaw = v[2]
-		await _frames(45)
+		if float(v[4]) > -900.0:
+			if freecam == null:
+				freecam = Camera3D.new()
+				freecam.fov = 62.0
+				freecam.far = 600.0
+				ch.add_child(freecam)
+			freecam.global_position = Vector3(v[0], v[4], v[1])
+			freecam.rotation = Vector3(v[3] if float(v[3]) > -900.0 else 0.0, v[2], 0.0)
+			freecam.current = true
+		else:
+			if freecam != null:
+				freecam.current = false
+			var gy := ch.ground_height(v[0], v[1])
+			ch.dbg_teleport(Vector3(v[0], gy + 0.5, v[1]))
+			ch.player.rotation.y = v[2]
+			ch.camera_rig.yaw = v[2]
+			if float(v[3]) > -900.0:
+				ch.camera_rig.pitch = v[3]
+			ch.camera_rig.snap()
+			ch.camera_rig.yaw = v[2]
+		await _frames(35)
 		var path := "%s_%d.png" % [_prefix, i]
 		get_viewport().get_texture().get_image().save_png(path)
 		print("saved ", path)

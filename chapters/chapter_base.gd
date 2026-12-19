@@ -25,6 +25,7 @@ var world_env: WorldEnvironment = null
 var moon_light: DirectionalLight3D = null
 var dusk_light: DirectionalLight3D = null
 var sky_mat: ShaderMaterial = null
+var terrain_field: TerrainField = null
 var beacon: Node3D = null
 var _mat_cache: Dictionary = {}
 var _leaving: bool = false
@@ -97,8 +98,8 @@ func setup_environment(p: Dictionary) -> void:
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	sky_mat = ShaderMaterial.new()
-	sky_mat.shader = SKY_SHADER
-	for k in ["top_color", "mid_color", "horizon_color", "glow_color", "ground_color", "sun_dir", "moon1_dir", "moon2_dir", "cloud_dark", "cloud_lit", "glow_strength"]:
+	sky_mat.shader = p.get("sky_shader", SKY_SHADER)
+	for k in ["top_color", "mid_color", "horizon_color", "glow_color", "rose_glow", "ground_color", "sun_dir", "moon1_dir", "moon2_dir", "cloud_dark", "cloud_mid", "cloud_lit", "glow_strength", "cloud_speed"]:
 		if p.has(k):
 			sky_mat.set_shader_parameter(k, p[k])
 	sky.sky_material = sky_mat
@@ -227,6 +228,8 @@ var mounds: Array = []
 
 ## Height of the walkable ground (flat y=0 plus any mound surface) at world (x, z).
 func ground_height(x: float, z: float) -> float:
+	if terrain_field != null:
+		return terrain_field.height_at(x, z)
 	var y := 0.0
 	for m in mounds:
 		var c: Vector3 = m[0]
@@ -241,6 +244,12 @@ func ground_height(x: float, z: float) -> float:
 			y = maxf(y, lerpf(my, -0.05, (d - top_r) / (r - top_r)))
 	y = maxf(y, 0.0)
 	return y
+
+
+func ground_normal(x: float, z: float) -> Vector3:
+	if terrain_field != null:
+		return terrain_field.normal_at(x, z)
+	return Vector3.UP
 
 
 func add_mound(pos: Vector3, r: float, h: float, m: Material, top_r: float = -1.0) -> MeshInstance3D:

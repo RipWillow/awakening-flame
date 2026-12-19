@@ -25,3 +25,59 @@ unless a row says otherwise. Hero and faction character models are original work
 | Wave 2 Book 1 & Concept-Art World Assets (4 log types, boulder-stack outcrop, reeds, brambles, wildflowers, glowing ley flora, ley crystals) | Custom Blender 5.3 + CC0 ambientCG/Poly Haven PBR textures | CC0 1.0 | Chapter 1 testbed foliage, logs, boulder outcrop & clutter | assets/lib/wave2/ |
 
 Originals and downloads are kept outside the game in /workspace/awakening-game/world_src/.
+
+
+All items below are CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+
+| Asset | Source | License |
+|---|---|---|
+| Rock050 (weathered grey rock) | ambientCG, https://ambientcg.com/view?id=Rock050 | CC0 1.0 |
+| Rock064 (mossy stacked stone) | ambientCG, https://ambientcg.com/view?id=Rock064 | CC0 1.0 |
+| Rock030 (dark grey cliff rock) | ambientCG, https://ambientcg.com/view?id=Rock030 | CC0 1.0 |
+| Bricks076C (old dark stone blocks) | ambientCG, https://ambientcg.com/view?id=Bricks076C | CC0 1.0 |
+| Rock035 (wet black rock) | ambientCG, https://ambientcg.com/view?id=Rock035 | CC0 1.0 |
+| Moss002 (green moss) | ambientCG, https://ambientcg.com/view?id=Moss002 | CC0 1.0 |
+| Moss001 (leafy moss) | ambientCG, https://ambientcg.com/view?id=Moss001 | CC0 1.0 |
+| Bark014 (rough fir bark) | ambientCG, https://ambientcg.com/view?id=Bark014 | CC0 1.0 |
+| Planks024A (dark weathered planks) | ambientCG, https://ambientcg.com/view?id=Planks024A | CC0 1.0 |
+| Metal027 (black painted steel) | ambientCG, https://ambientcg.com/view?id=Metal027 | CC0 1.0 |
+| Metal055C (rusted iron) | ambientCG, https://ambientcg.com/view?id=Metal055C | CC0 1.0 |
+| Metal047A (copper) | ambientCG, https://ambientcg.com/view?id=Metal047A | CC0 1.0 |
+| stone_01 | Poly Haven, https://polyhaven.com/a/stone_01 | CC0 1.0 |
+| rock_07 | Poly Haven, https://polyhaven.com/a/rock_07 | CC0 1.0 |
+| rock_09 | Poly Haven, https://polyhaven.com/a/rock_09 | CC0 1.0 |
+| rock_moss_set_01 | Poly Haven, https://polyhaven.com/a/rock_moss_set_01 | CC0 1.0 |
+| moss_01 | Poly Haven, https://polyhaven.com/a/moss_01 | CC0 1.0 |
+| dry_branches_medium_01 | Poly Haven, https://polyhaven.com/a/dry_branches_medium_01 | CC0 1.0 |
+| dead_quiver_branch_01 | Poly Haven, https://polyhaven.com/a/dead_quiver_branch_01 | CC0 1.0 |
+| dead_tree_trunk | Poly Haven, https://polyhaven.com/a/dead_tree_trunk | CC0 1.0 |
+| dead_tree_trunk_02 | Poly Haven, https://polyhaven.com/a/dead_tree_trunk_02 | CC0 1.0 |
+| modular_fort_01 | Poly Haven, https://polyhaven.com/a/modular_fort_01 | CC0 1.0 |
+| modular_industrial_pipes_01 | Poly Haven, https://polyhaven.com/a/modular_industrial_pipes_01 | CC0 1.0 |
+| utility_box_01 | Poly Haven, https://polyhaven.com/a/utility_box_01 | CC0 1.0 |
+| Graveyard Kit 5.0 (bench, bench-damaged, debris-wood, stone-wall, stone-wall-damaged, debris) | Kenney, https://kenney.nl/assets/graveyard-kit | CC0 1.0 |
+
+### Wave 3 CC0 staged sources (assets_lib/wave3_cc0/)
+
+| Asset | Source | License |
+|---|---|---|
+| ScatteredLeaves008 / ScatteredLeaves009 (leaf litter) | ambientCG, https://ambientcg.com | CC0 1.0 |
+| dry_branches_medium_01 (twig scatter) | Poly Haven, https://polyhaven.com/a/dry_branches_medium_01 | CC0 1.0 |
+| Gravel023 (pebble/gravel scatter) | ambientCG, https://ambientcg.com/view?id=Gravel023 | CC0 1.0 |
+| fern_02 (ancient fern clump) | Poly Haven, https://polyhaven.com/a/fern_02 | CC0 1.0 |
+| rock_moss_set_02, namaqualand_stones_01, river_small_rocks (smooth grey river stone) | Poly Haven, https://polyhaven.com | CC0 1.0 |
+| Ground051 (Shadowfen mud) | ambientCG, https://ambientcg.com/view?id=Ground051 | CC0 1.0 |
+| PavingStones131 (monastery wet flagstones) | ambientCG, https://ambientcg.com/view?id=PavingStones131 | CC0 1.0 |
+
+### Wave 3 built assets (assets_lib/wave3/, 31 GLBs)
+
+| Asset | Source | License | Used for |
+|---|---|---|---|
+| 15 custom Wave 3 assets (Sylvanthorn/ley, Outpost Kappa-9, Echo Engine, Shadowfen/monastery) | Custom Blender 5.3 + CC0 ambientCG/Poly Haven PBR textures | CC0 1.0 | Wave 3 world asset library |
+| 16 hybrid Wave 3 assets (kitbashed from the base packs above) | Custom Blender 5.3 + CC0 ambientCG / Poly Haven / Kenney base packs | CC0 1.0 | Wave 3 world asset library |
+
+### Milestone E staged texture (2026-12-18)
+
+| Asset | Source | License | Used for |
+|---|---|---|---|
+| `water_ripple_nrm.png` (downscaled from `water_ripple_fine_nor_gl_1k.png`) | Procedural / CC0 normal map (`assets_lib/milestone_e_tex/water_normals/`) | CC0 1.0 | Chapter 1 animated river & pond water ripples |
