@@ -55,6 +55,7 @@ func shard_pos() -> Vector3:
 var _shard: Node3D = null
 var _shard_light: OmniLight3D = null
 var world_streamer: WorldStreamer = null
+var model_showcase: ModelShowcase = null
 
 
 func _init() -> void:
@@ -1414,6 +1415,10 @@ func begin() -> void:
 		world_streamer.brazier_spawned.connect(AudioManager.attach_brazier_emitter)
 		world_streamer.setup(player, terrain_field, TESTBED_SKIP_QUEST)
 		AudioManager.bind_world(player, terrain_field, world_streamer)
+	if model_showcase == null:
+		model_showcase = ModelShowcase.new()
+		add_child(model_showcase)
+		model_showcase.setup(player, terrain_field, TESTBED_SKIP_QUEST)
 	if _is_testbed_free_roam():
 		GameState.set_flag("ch1_woke")
 		set_objective("")
@@ -1971,3 +1976,23 @@ func jump_to_lookout(to_summit: bool) -> void:
 			camera_rig.pitch = 0.12
 			camera_rig.snap()
 			camera_rig.yaw = yaw_to_peak
+
+
+## Quick-jump helper for the free-roam Model Showcase Gallery (NW meadow).
+func jump_to_gallery() -> int:
+	if player == null or terrain_field == null:
+		return 0
+	if model_showcase != null:
+		model_showcase.ensure_built()
+		var pos := model_showcase.get_entrance_position()
+		dbg_teleport(pos)
+		# Face West (-X) down the main showcase aisles
+		var yaw_west := PI * 0.5
+		player.rotation.y = yaw_west
+		if camera_rig != null:
+			camera_rig.yaw = yaw_west
+			camera_rig.pitch = -0.10
+			camera_rig.snap()
+			camera_rig.yaw = yaw_west
+		return model_showcase.get_model_count()
+	return 0

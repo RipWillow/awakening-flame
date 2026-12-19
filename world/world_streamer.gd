@@ -394,11 +394,15 @@ func _build_chunk(cc: Vector2i, enable_collision: bool) -> int:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(BASE_SEED ^ (cc.x * 73856093) ^ (cc.y * 19349663))
 
+	# Per-chunk Poisson / minimum-separation registry: each item is {x, z, r, tier}
+	# tier in {"hero", "tree", "med", "rock", "foliage"}
+	var placed_circles: Array[Dictionary] = []
+
 	# 1. Hero landmarks assigned to this chunk
 	var hero_list: Array = _chunk_heroes.get(cc, [])
 	for h_v in hero_list:
 		var h: Dictionary = h_v
-		var res := _spawn_hero_landmark(h, root, col_root, hero_nodes)
+		var res := _spawn_hero_landmark(h, root, col_root, hero_nodes, placed_circles)
 		body_count += res
 
 	# 2. Region medium props & scatter pools for the chunk's dominant region
@@ -411,15 +415,19 @@ func _build_chunk(cc: Vector2i, enable_collision: bool) -> int:
 			if not (m_v is Dictionary):
 				continue
 			var m: Dictionary = m_v
-			var placed := _spawn_medium_prop_for_chunk(m, x0, z0, x1, z1, reg_chunks, rng, root, col_root)
+			var placed := _spawn_medium_prop_for_chunk(m, x0, z0, x1, z1, reg_chunks, rng, root, col_root, placed_circles)
 			body_count += placed[1]
 			total_instances += placed[0]
-		# Scatter pools (MultiMesh batched)
+		# Scatter pools: sort trees & rocks before foliage/fungi/debris so trunks claim space first
+		var scatter_sorted: Array[Dictionary] = []
 		for s_v in reg.get("scatter_pools", []):
-			if not (s_v is Dictionary):
-				continue
-			var s: Dictionary = s_v
-			var res_s := _spawn_scatter_pool_for_chunk(s, x0, z0, x1, z1, rng, root, col_root, tree_mmis)
+			if s_v is Dictionary:
+				scatter_sorted.append(s_v)
+		scatter_sorted.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return _scatter_priority(a) < _scatter_priority(b)
+		)
+		for s in scatter_sorted:
+			var res_s := _spawn_scatter_pool_for_chunk(s, x0, z0, x1, z1, rng, root, col_root, tree_mmis, placed_circles)
 			total_instances += res_s[0]
 			body_count += res_s[1]
 
@@ -472,7 +480,7 @@ func _set_chunk_collision_active(cc: Vector2i, want_active: bool) -> void:
 
 
 # ---------- Spawners ----------
-func _spawn_hero_landmark(h: Dictionary, root: Node3D, col_root: Node3D, hero_nodes: Array[GeometryInstance3D]) -> int:
+func _spawn_hero_landmark(h: Dictionary, root: Node3D, col_root: Node3D, hero_nodes: Array[GeometryInstance3D], placed_circles: Array[Dictionary]) -> int:
 	var slug := str(h.get("slug", ""))
 	var wave := str(h.get("wave", ""))
 	var path := _resolve_slug_path(slug, wave)
@@ -500,6 +508,8 @@ func _spawn_hero_landmark(h: Dictionary, root: Node3D, col_root: Node3D, hero_no
 	node.name = "Hero_%s" % slug
 	node.transform = Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), Vector3(wx, wy, wz))
 	root.add_child(node)
+	var hero_r := maxf(float(h.get("footprint_radius_m", 4.5)) * maxf(sc, 1.0), 6.0)
+	placed_circles.append({"x": wx, "z": wz, "r": hero_r, "tier": "hero"})
 
 	var vis_end := float(h.get("visibility_range_end_m", _vis_hero_end))
 	_apply_visibility_recursive(node, vis_end, _vis_hero_fade, true, hero_nodes)
@@ -517,7 +527,8 @@ func _spawn_hero_landmark(h: Dictionary, root: Node3D, col_root: Node3D, hero_no
 
 func _spawn_medium_prop_for_chunk(
 	m: Dictionary, x0: float, z0: float, x1: float, z1: float,
-	reg_chunks: float, rng: RandomNumberGenerator, root: Node3D, col_root: Node3D
+	reg_chunks: float, rng: RandomNumberGenerator, root: Node3D, col_root: Node3D,
+	placed_circles: Array[Dictionary]
 ) -> Array:
 	var slug := str(m.get("slug", ""))
 	var wave := str(m.get("wave", ""))
@@ -542,21 +553,23 @@ func _spawn_medium_prop_for_chunk(
 	var col_on := bool(col_cfg.get("enabled", false))
 	var col_shape := str(col_cfg.get("shape", "static_box"))
 
+	var is_tree_med := _is_large_tree_slug(slug)
 	var xforms: Array[Transform3D] = []
 	var placed_pts: Array[Vector2] = []
-	var attempts := per_chunk * 6
+	var attempts := per_chunk * 10
 	for _i in attempts:
 		if xforms.size() >= per_chunk:
 			break
 		var wx := rng.randf_range(x0 + 4.0, x1 - 4.0)
 		var wz := rng.randf_range(z0 + 4.0, z1 - 4.0)
-		if _is_excluded(wx, wz, 2.0, false):
+		if _is_excluded(wx, wz, 3.0, false):
 			continue
 		var wy := _terrain.height_at(wx, wz)
 		if wy < min_el or wy > max_el or wy < _water_y + 0.35:
 			continue
 		if _slope_deg_at(wx, wz) > max_slope:
 			continue
+		var sc := rng.randf_range(sc_lo, sc_hi)
 		var p2 := Vector2(wx, wz)
 		var too_close := false
 		for prev in placed_pts:
@@ -565,8 +578,12 @@ func _spawn_medium_prop_for_chunk(
 				break
 		if too_close:
 			continue
+		var self_r := clampf(4.5 * sc, 4.5, 10.0) if is_tree_med else clampf(2.8 * sc, 2.5, 5.5)
+		var tier := "tree" if is_tree_med else "med"
+		if _overlaps_placed(wx, wz, self_r, tier, placed_circles):
+			continue
 		placed_pts.append(p2)
-		var sc := rng.randf_range(sc_lo, sc_hi)
+		placed_circles.append({"x": wx, "z": wz, "r": self_r, "tier": tier})
 		var yaw := rng.randf() * TAU
 		xforms.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), Vector3(wx, wy, wz)))
 
@@ -593,7 +610,7 @@ func _spawn_medium_prop_for_chunk(
 func _spawn_scatter_pool_for_chunk(
 	s: Dictionary, x0: float, z0: float, x1: float, z1: float,
 	rng: RandomNumberGenerator, root: Node3D, col_root: Node3D,
-	tree_mmis: Array[MultiMeshInstance3D]
+	tree_mmis: Array[MultiMeshInstance3D], placed_circles: Array[Dictionary]
 ) -> Array:
 	var slug := str(s.get("slug", ""))
 	var wave := str(s.get("wave", ""))
@@ -629,14 +646,18 @@ func _spawn_scatter_pool_for_chunk(
 	var vis_fade := float(s.get("visibility_range_fade_m", default_fade))
 	var cast_shadow := bool(s.get("cast_shadow", is_tree_or_rock))
 
+	var is_tree := (kind == "trees") or _is_large_tree_slug(slug)
+	var is_rock := (kind == "rocks")
+	var tier := "tree" if is_tree else ("rock" if is_rock else "foliage")
 	var xforms: Array[Transform3D] = []
-	var attempts := target * 3
+	var attempts := target * (8 if (is_tree or is_rock) else 4)
 	for _i in attempts:
 		if xforms.size() >= target:
 			break
-		var wx := rng.randf_range(x0, x1)
-		var wz := rng.randf_range(z0, z1)
-		if _is_excluded(wx, wz, 1.0, e_lo < _water_y):
+		var wx := rng.randf_range(x0 + 2.0, x1 - 2.0)
+		var wz := rng.randf_range(z0 + 2.0, z1 - 2.0)
+		var excl_r := 4.0 if is_tree else (2.5 if is_rock else 1.0)
+		if _is_excluded(wx, wz, excl_r, e_lo < _water_y):
 			continue
 		var wy := _terrain.height_at(wx, wz)
 		if wy < e_lo or wy > e_hi:
@@ -645,6 +666,17 @@ func _spawn_scatter_pool_for_chunk(
 		if sl < s_lo or sl > s_hi:
 			continue
 		var sc := rng.randf_range(sc_lo, sc_hi)
+		var self_r := 0.8
+		if is_tree:
+			# Large trees get 8.0-12.0 m clearance (scaled by instance scale) so buttress roots never clip
+			self_r = clampf(4.6 * sc, 4.5, 9.5)
+		elif is_rock:
+			# Boulders get 4.5-6.0 m clearance from trees/landmarks/each other
+			self_r = clampf(2.6 * sc, 2.5, 5.2)
+		if _overlaps_placed(wx, wz, self_r, tier, placed_circles):
+			continue
+		if is_tree or is_rock:
+			placed_circles.append({"x": wx, "z": wz, "r": self_r, "tier": tier})
 		var yaw := rng.randf() * TAU
 		xforms.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), Vector3(wx, wy, wz)))
 
@@ -669,6 +701,9 @@ func _spawn_scatter_pool_for_chunk(
 func _is_excluded(wx: float, wz: float, radius: float, allow_water: bool) -> bool:
 	# Hard exclusion: protected Chapter 1 corridor
 	if wx + radius > _excl_x_min and wx - radius < _excl_x_max 			and wz + radius > _excl_z_min and wz - radius < _excl_z_max:
+		return true
+	# Hard exclusion: Model Showcase Gallery NW meadow (kept clear of wild scatter)
+	if wx + radius > -465.0 and wx - radius < -180.0 			and wz + radius > -335.0 and wz - radius < -65.0:
 		return true
 	# Keep Central Lookout Peak & spiral trail clear
 	if Vector2(wx, wz).distance_to(_lookout_center) < (_lookout_keep_clear_r + radius):
@@ -826,3 +861,40 @@ func _make_proxy_body(shape_kind: String, xf: Transform3D, radius: float, height
 		cs.position = Vector3(0.0, cyl.height * 0.5, 0.0)
 	body.add_child(cs)
 	return body
+
+
+func _scatter_priority(s: Dictionary) -> int:
+	var kind := str(s.get("kind", "foliage"))
+	if kind == "trees":
+		return 0
+	if kind == "rocks":
+		return 1
+	return 2
+
+
+func _is_large_tree_slug(slug: String) -> bool:
+	var sl := slug.to_lower()
+	return sl.contains("tree") or sl.contains("pine") or sl.contains("oak") 		or sl.contains("bark") or sl.contains("weirwood") or sl.contains("jacaranda") 		or sl.contains("sapling") or sl.contains("willow") or sl.contains("yew")
+
+
+func _overlaps_placed(wx: float, wz: float, self_r: float, tier: String, placed_circles: Array[Dictionary]) -> bool:
+	for c in placed_circles:
+		var dx := wx - float(c["x"])
+		var dz := wz - float(c["z"])
+		var other_r := float(c["r"])
+		var other_tier := str(c["tier"])
+		var min_d := self_r + other_r
+		if tier == "tree" and other_tier == "tree":
+			min_d = maxf(min_d, 9.5)
+		elif (tier == "tree" and (other_tier == "hero" or other_tier == "rock" or other_tier == "med")) 				or (other_tier == "tree" and (tier == "rock" or tier == "med")):
+			min_d = maxf(min_d, 8.0)
+		elif (tier == "rock" or tier == "med") and (other_tier == "rock" or other_tier == "med" or other_tier == "hero"):
+			min_d = maxf(min_d, 4.8)
+		elif tier == "foliage":
+			if other_tier == "tree" or other_tier == "hero":
+				min_d = maxf(other_r, 5.0)
+			else:
+				min_d = maxf(other_r, 2.2)
+		if dx * dx + dz * dz < min_d * min_d:
+			return true
+	return false

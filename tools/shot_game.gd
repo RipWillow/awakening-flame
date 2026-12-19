@@ -82,6 +82,8 @@ func _run() -> void:
 				ch.camera_rig.pitch = v[3]
 			ch.camera_rig.snap()
 			ch.camera_rig.yaw = v[2]
+		if ch.get("model_showcase") != null and Vector2(v[0], v[1]).distance_to(ModelShowcase.GALLERY_CENTER) < 320.0:
+			ch.model_showcase.ensure_built()
 		await _frames(35)
 		var path := "%s_%d.png" % [_prefix, i]
 		get_viewport().get_texture().get_image().save_png(path)

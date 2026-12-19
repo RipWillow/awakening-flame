@@ -1266,8 +1266,8 @@
           "slug": "sylvan_silver_bark_tree",
           "wave": "wave4_p0",
           "kind": "trees",
-          "density_per_100m2": 0.45,
-          "max_instances_per_chunk": 80,
+          "density_per_100m2": 0.13,
+          "max_instances_per_chunk": 26,
           "slope_range_deg": [
             0,
             26
@@ -1295,8 +1295,8 @@
           "slug": "island_tree_02",
           "wave": "trees",
           "kind": "trees",
-          "density_per_100m2": 0.3,
-          "max_instances_per_chunk": 55,
+          "density_per_100m2": 0.11,
+          "max_instances_per_chunk": 22,
           "slope_range_deg": [
             0,
             24
@@ -1324,8 +1324,8 @@
           "slug": "tree_small_02",
           "wave": "trees",
           "kind": "trees",
-          "density_per_100m2": 0.5,
-          "max_instances_per_chunk": 80,
+          "density_per_100m2": 0.16,
+          "max_instances_per_chunk": 30,
           "slope_range_deg": [
             0,
             26
@@ -1353,8 +1353,8 @@
           "slug": "boulder_cluster_mossy",
           "wave": "wave2",
           "kind": "rocks",
-          "density_per_100m2": 0.2,
-          "max_instances_per_chunk": 35,
+          "density_per_100m2": 0.08,
+          "max_instances_per_chunk": 16,
           "slope_range_deg": [
             0,
             34

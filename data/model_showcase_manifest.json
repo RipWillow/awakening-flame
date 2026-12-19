@@ -1,0 +1,1479 @@
+{
+  "total": 177,
+  "categories": [
+    [
+      "wave4_p0",
+      "Wave 4 P0 Landmarks"
+    ],
+    [
+      "wave4",
+      "Wave 4 Batch 1"
+    ],
+    [
+      "wave3",
+      "Wave 3 Props & Structures"
+    ],
+    [
+      "wave2",
+      "Wave 2 Ch1 Props"
+    ],
+    [
+      "custom",
+      "Wave 1 / Custom"
+    ],
+    [
+      "ruins",
+      "Ruins & Architecture"
+    ],
+    [
+      "props",
+      "Poly Haven Props"
+    ],
+    [
+      "rocks",
+      "Rocks & Boulders"
+    ],
+    [
+      "foliage",
+      "Foliage & Groundcover"
+    ],
+    [
+      "trees",
+      "Trees & Trunks"
+    ],
+    [
+      "nature_q",
+      "Nature Pack (Quaternius)"
+    ],
+    [
+      "kenney",
+      "Nature Pack (Kenney)"
+    ],
+    [
+      "characters",
+      "Characters"
+    ],
+    [
+      "creatures",
+      "Creatures & Wildlife"
+    ]
+  ],
+  "models": [
+    {
+      "slug": "arcane_warning_sign",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/showcase/wave4_p0/arcane_warning_sign.glb",
+      "source": "assets_lib/wave4_p0",
+      "index": 1,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "cultist_abandoned_campfire",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/showcase/wave4_p0/cultist_abandoned_campfire.glb",
+      "source": "assets_lib/wave4_p0",
+      "index": 2,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "cultist_carved_tree_sigil",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/showcase/wave4_p0/cultist_carved_tree_sigil.glb",
+      "source": "assets_lib/wave4_p0",
+      "index": 3,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "echo_engine_access_panel",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/showcase/wave4_p0/echo_engine_access_panel.glb",
+      "source": "assets_lib/wave4_p0",
+      "index": 4,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "echo_engine_filter_array",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/showcase/wave4_p0/echo_engine_filter_array.glb",
+      "source": "assets_lib/wave4_p0",
+      "index": 5,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "kappa_barricade_temporary",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/wave4_p0/kappa_barricade_temporary.glb",
+      "source": "game",
+      "index": 6,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "kappa_commander_desk",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/showcase/wave4_p0/kappa_commander_desk.glb",
+      "source": "assets_lib/wave4_p0",
+      "index": 7,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "kappa_crystal_light_panel",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/showcase/wave4_p0/kappa_crystal_light_panel.glb",
+      "source": "assets_lib/wave4_p0",
+      "index": 8,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "log_fallen_giant_mossy",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/wave4_p0/log_fallen_giant_mossy.glb",
+      "source": "game",
+      "index": 9,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "monastery_rubble_masonry",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/wave4_p0/monastery_rubble_masonry.glb",
+      "source": "game",
+      "index": 10,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "monastery_side_breach",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/wave4_p0/monastery_side_breach.glb",
+      "source": "game",
+      "index": 11,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "pale_blue_flower_cluster",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/wave4_p0/pale_blue_flower_cluster.glb",
+      "source": "game",
+      "index": 12,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "rock_mire_black",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/wave4_p0/rock_mire_black.glb",
+      "source": "game",
+      "index": 13,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "rubble_masonry_pile",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/wave4_p0/rubble_masonry_pile.glb",
+      "source": "game",
+      "index": 14,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "scorched_debris_scatter",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/wave4_p0/scorched_debris_scatter.glb",
+      "source": "game",
+      "index": 15,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "shadowfen_loop_roots",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/showcase/wave4_p0/shadowfen_loop_roots.glb",
+      "source": "assets_lib/wave4_p0",
+      "index": 16,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "shadowfen_thorn_thicket",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/showcase/wave4_p0/shadowfen_thorn_thicket.glb",
+      "source": "assets_lib/wave4_p0",
+      "index": 17,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "shadowfen_vine_screen",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/showcase/wave4_p0/shadowfen_vine_screen.glb",
+      "source": "assets_lib/wave4_p0",
+      "index": 18,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "stone_circle_broken_slab",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/showcase/wave4_p0/stone_circle_broken_slab.glb",
+      "source": "assets_lib/wave4_p0",
+      "index": 19,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "sylvan_serpent_root_ground",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/wave4_p0/sylvan_serpent_root_ground.glb",
+      "source": "game",
+      "index": 20,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "sylvan_silver_bark_tree",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/wave4_p0/sylvan_silver_bark_tree.glb",
+      "source": "game",
+      "index": 21,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "vanguard_crystal_lantern",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/wave4_p0/vanguard_crystal_lantern.glb",
+      "source": "game",
+      "index": 22,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "wet_bank_rock",
+      "category": "wave4_p0",
+      "res_path": "res://assets/lib/wave4_p0/wet_bank_rock.glb",
+      "source": "game",
+      "index": 23,
+      "category_label": "Wave 4 P0 Landmarks"
+    },
+    {
+      "slug": "border_village_palisade",
+      "category": "wave4",
+      "res_path": "res://assets/lib/showcase/wave4/border_village_palisade.glb",
+      "source": "assets_lib/wave4",
+      "index": 24,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "border_village_timber_house",
+      "category": "wave4",
+      "res_path": "res://assets/lib/showcase/wave4/border_village_timber_house.glb",
+      "source": "assets_lib/wave4",
+      "index": 25,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "dragon_statue_variant",
+      "category": "wave4",
+      "res_path": "res://assets/lib/showcase/wave4/dragon_statue_variant.glb",
+      "source": "assets_lib/wave4",
+      "index": 26,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "echo_engine_grated_floor",
+      "category": "wave4",
+      "res_path": "res://assets/lib/showcase/wave4/echo_engine_grated_floor.glb",
+      "source": "assets_lib/wave4",
+      "index": 27,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "gearhollow_facade_module",
+      "category": "wave4",
+      "res_path": "res://assets/lib/wave4/gearhollow_facade_module.glb",
+      "source": "game",
+      "index": 28,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "gearhollow_pipe_vent_cluster",
+      "category": "wave4",
+      "res_path": "res://assets/lib/wave4/gearhollow_pipe_vent_cluster.glb",
+      "source": "game",
+      "index": 29,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "gearhollow_steam_cog_regulator",
+      "category": "wave4",
+      "res_path": "res://assets/lib/wave4/gearhollow_steam_cog_regulator.glb",
+      "source": "game",
+      "index": 30,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "kappa_blast_door",
+      "category": "wave4",
+      "res_path": "res://assets/lib/showcase/wave4/kappa_blast_door.glb",
+      "source": "assets_lib/wave4",
+      "index": 31,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "ley_pylon_angular_variant",
+      "category": "wave4",
+      "res_path": "res://assets/lib/wave4/ley_pylon_angular_variant.glb",
+      "source": "game",
+      "index": 32,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "ley_surge_crystal_large",
+      "category": "wave4",
+      "res_path": "res://assets/lib/showcase/wave4/ley_surge_crystal_large.glb",
+      "source": "assets_lib/wave4",
+      "index": 33,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "monastery_corridor_kit",
+      "category": "wave4",
+      "res_path": "res://assets/lib/wave4/monastery_corridor_kit.glb",
+      "source": "game",
+      "index": 34,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "monastery_sarcophagus_collapsed",
+      "category": "wave4",
+      "res_path": "res://assets/lib/wave4/monastery_sarcophagus_collapsed.glb",
+      "source": "game",
+      "index": 35,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "old_elven_ruin_archway",
+      "category": "wave4",
+      "res_path": "res://assets/lib/wave4/old_elven_ruin_archway.glb",
+      "source": "game",
+      "index": 36,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "stone_circle_statue_fragment",
+      "category": "wave4",
+      "res_path": "res://assets/lib/wave4/stone_circle_statue_fragment.glb",
+      "source": "game",
+      "index": 37,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "travel_pack_pile",
+      "category": "wave4",
+      "res_path": "res://assets/lib/wave4/travel_pack_pile.glb",
+      "source": "game",
+      "index": 38,
+      "category_label": "Wave 4 Batch 1"
+    },
+    {
+      "slug": "conduit_ground_run",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/conduit_ground_run.glb",
+      "source": "assets_lib/wave3",
+      "index": 39,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "conduit_junction_hub",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/conduit_junction_hub.glb",
+      "source": "assets_lib/wave3",
+      "index": 40,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "crystal_veined_rock",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/crystal_veined_rock.glb",
+      "source": "assets_lib/wave3",
+      "index": 41,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "echo_engine_dome",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/echo_engine_dome.glb",
+      "source": "game",
+      "index": 42,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "echo_engine_entrance_hatch",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/echo_engine_entrance_hatch.glb",
+      "source": "assets_lib/wave3",
+      "index": 43,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "echo_engine_piping_run",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/echo_engine_piping_run.glb",
+      "source": "assets_lib/wave3",
+      "index": 44,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "echo_engine_ruptured_conduit",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/echo_engine_ruptured_conduit.glb",
+      "source": "assets_lib/wave3",
+      "index": 45,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "echo_engine_siphon_core",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/echo_engine_siphon_core.glb",
+      "source": "game",
+      "index": 46,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "glowing_root_veins_ground",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/glowing_root_veins_ground.glb",
+      "source": "assets_lib/wave3",
+      "index": 47,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "iridescent_moss_patch",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/iridescent_moss_patch.glb",
+      "source": "assets_lib/wave3",
+      "index": 48,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "kappa_main_gate",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/kappa_main_gate.glb",
+      "source": "game",
+      "index": 49,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "kappa_scanner_arch",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/kappa_scanner_arch.glb",
+      "source": "assets_lib/wave3",
+      "index": 50,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "kappa_wall_kit",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/kappa_wall_kit.glb",
+      "source": "assets_lib/wave3",
+      "index": 51,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "ley_geometric_rock",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/ley_geometric_rock.glb",
+      "source": "assets_lib/wave3",
+      "index": 52,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "ley_line_ground_etch",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/ley_line_ground_etch.glb",
+      "source": "assets_lib/wave3",
+      "index": 53,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "monastery_black_binding_stone",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/monastery_black_binding_stone.glb",
+      "source": "game",
+      "index": 54,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "monastery_broken_pews",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/monastery_broken_pews.glb",
+      "source": "game",
+      "index": 55,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "monastery_collapsed_gate",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/monastery_collapsed_gate.glb",
+      "source": "game",
+      "index": 56,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "monastery_leaning_tower",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/monastery_leaning_tower.glb",
+      "source": "game",
+      "index": 57,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "monastery_wall_kit",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/monastery_wall_kit.glb",
+      "source": "game",
+      "index": 58,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "namaqualand_stones_01",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/namaqualand_stones_01.glb",
+      "source": "assets_lib/wave3_cc0",
+      "index": 59,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "pre_vanguard_marker_stones",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/pre_vanguard_marker_stones.glb",
+      "source": "game",
+      "index": 60,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "shadowfen_black_bark_tree",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/shadowfen_black_bark_tree.glb",
+      "source": "game",
+      "index": 61,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "shadowfen_black_stone_ridge",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/shadowfen_black_stone_ridge.glb",
+      "source": "game",
+      "index": 62,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "shadowfen_greasy_moss_curtain",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/shadowfen_greasy_moss_curtain.glb",
+      "source": "assets_lib/wave3",
+      "index": 63,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "shadowfen_phosphorescent_fungi",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/shadowfen_phosphorescent_fungi.glb",
+      "source": "game",
+      "index": 64,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "stone_circle_rib_stone",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/stone_circle_rib_stone.glb",
+      "source": "game",
+      "index": 65,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "sylvan_thorny_vine_tangle",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/sylvan_thorny_vine_tangle.glb",
+      "source": "game",
+      "index": 66,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "vanguard_defense_turret",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/vanguard_defense_turret.glb",
+      "source": "assets_lib/wave3",
+      "index": 67,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "vanguard_locker",
+      "category": "wave3",
+      "res_path": "res://assets/lib/showcase/wave3/vanguard_locker.glb",
+      "source": "assets_lib/wave3",
+      "index": 68,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "vanguard_patrol_marker",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/vanguard_patrol_marker.glb",
+      "source": "game",
+      "index": 69,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "wet_branch_waterlogged",
+      "category": "wave3",
+      "res_path": "res://assets/lib/wave3/wet_branch_waterlogged.glb",
+      "source": "game",
+      "index": 70,
+      "category_label": "Wave 3 Props & Structures"
+    },
+    {
+      "slug": "ashen_bramble_patch",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/ashen_bramble_patch.glb",
+      "source": "game",
+      "index": 71,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "boulder_cluster_mossy",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/boulder_cluster_mossy.glb",
+      "source": "game",
+      "index": 72,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "clockmaw_cog_console",
+      "category": "wave2",
+      "res_path": "res://assets/lib/showcase/wave2/clockmaw_cog_console.glb",
+      "source": "assets_lib/wave2",
+      "index": 73,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "ember_shard_pedestal_rock",
+      "category": "wave2",
+      "res_path": "res://assets/lib/showcase/wave2/ember_shard_pedestal_rock.glb",
+      "source": "assets_lib/wave2",
+      "index": 74,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "frontier_campfire_ring",
+      "category": "wave2",
+      "res_path": "res://assets/lib/showcase/wave2/frontier_campfire_ring.glb",
+      "source": "assets_lib/wave2",
+      "index": 75,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "gearhollow_bridge_post",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/gearhollow_bridge_post.glb",
+      "source": "game",
+      "index": 76,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "giant_ancient_tree",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/giant_ancient_tree.glb",
+      "source": "game",
+      "index": 77,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "glowing_ley_flora",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/glowing_ley_flora.glb",
+      "source": "game",
+      "index": 78,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "kappa_field_tent",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/kappa_field_tent.glb",
+      "source": "game",
+      "index": 79,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "ley_crystal_cluster",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/ley_crystal_cluster.glb",
+      "source": "game",
+      "index": 80,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "log_dry_bark",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/log_dry_bark.glb",
+      "source": "game",
+      "index": 81,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "log_ember_charred",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/log_ember_charred.glb",
+      "source": "game",
+      "index": 82,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "log_hollow_split",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/log_hollow_split.glb",
+      "source": "game",
+      "index": 83,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "log_light_moss",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/log_light_moss.glb",
+      "source": "game",
+      "index": 84,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "monastery_broken_altar",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/monastery_broken_altar.glb",
+      "source": "game",
+      "index": 85,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "monastery_stone_brazier",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/monastery_stone_brazier.glb",
+      "source": "game",
+      "index": 86,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "rock_outcrop_stack",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/rock_outcrop_stack.glb",
+      "source": "game",
+      "index": 87,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "sylvan_reed_clump",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/sylvan_reed_clump.glb",
+      "source": "game",
+      "index": 88,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "twilight_wildflower_tuft",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/twilight_wildflower_tuft.glb",
+      "source": "game",
+      "index": 89,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "vanguard_banner_pole",
+      "category": "wave2",
+      "res_path": "res://assets/lib/showcase/wave2/vanguard_banner_pole.glb",
+      "source": "assets_lib/wave2",
+      "index": 90,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "vanguard_supply_barrel",
+      "category": "wave2",
+      "res_path": "res://assets/lib/wave2/vanguard_supply_barrel.glb",
+      "source": "game",
+      "index": 91,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "vanguard_weapon_rack",
+      "category": "wave2",
+      "res_path": "res://assets/lib/showcase/wave2/vanguard_weapon_rack.glb",
+      "source": "assets_lib/wave2",
+      "index": 92,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "vanguard_work_table",
+      "category": "wave2",
+      "res_path": "res://assets/lib/showcase/wave2/vanguard_work_table.glb",
+      "source": "assets_lib/wave2",
+      "index": 93,
+      "category_label": "Wave 2 Ch1 Props"
+    },
+    {
+      "slug": "dragon_statue_plinth",
+      "category": "custom",
+      "res_path": "res://assets/lib/showcase/custom/dragon_statue_plinth.glb",
+      "source": "assets_lib/custom",
+      "index": 94,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "empty_fifth_pedestal",
+      "category": "custom",
+      "res_path": "res://assets/lib/showcase/custom/empty_fifth_pedestal.glb",
+      "source": "assets_lib/custom",
+      "index": 95,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "ley_pylon_conduit",
+      "category": "custom",
+      "res_path": "res://assets/lib/custom/ley_pylon_conduit.glb",
+      "source": "game",
+      "index": 96,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "ritual_stone_ring",
+      "category": "custom",
+      "res_path": "res://assets/lib/custom/ritual_stone_ring.glb",
+      "source": "game",
+      "index": 97,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "shadowfen_crypt_pillar",
+      "category": "custom",
+      "res_path": "res://assets/lib/custom/shadowfen_crypt_pillar.glb",
+      "source": "game",
+      "index": 98,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "shadowfen_ruin_arch",
+      "category": "custom",
+      "res_path": "res://assets/lib/custom/shadowfen_ruin_arch.glb",
+      "source": "game",
+      "index": 99,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "stone_circle_monolith",
+      "category": "custom",
+      "res_path": "res://assets/lib/showcase/custom/stone_circle_monolith.glb",
+      "source": "assets_lib/custom",
+      "index": 100,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "sylvanthorn_weirwood_arch",
+      "category": "custom",
+      "res_path": "res://assets/lib/custom/sylvanthorn_weirwood_arch.glb",
+      "source": "game",
+      "index": 101,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "vanguard_mage_lamp",
+      "category": "custom",
+      "res_path": "res://assets/lib/custom/vanguard_mage_lamp.glb",
+      "source": "game",
+      "index": 102,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "vanguard_outpost_wall",
+      "category": "custom",
+      "res_path": "res://assets/lib/showcase/custom/vanguard_outpost_wall.glb",
+      "source": "assets_lib/custom",
+      "index": 103,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "vanguard_signpost",
+      "category": "custom",
+      "res_path": "res://assets/lib/custom/vanguard_signpost.glb",
+      "source": "game",
+      "index": 104,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "vanguard_supply_crate",
+      "category": "custom",
+      "res_path": "res://assets/lib/custom/vanguard_supply_crate.glb",
+      "source": "game",
+      "index": 105,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "vanguard_watchtower",
+      "category": "custom",
+      "res_path": "res://assets/lib/custom/vanguard_watchtower.glb",
+      "source": "game",
+      "index": 106,
+      "category_label": "Wave 1 / Custom"
+    },
+    {
+      "slug": "gothic_statue",
+      "category": "ruins",
+      "res_path": "res://assets/lib/ruins/gothic_statue.glb",
+      "source": "game",
+      "index": 107,
+      "category_label": "Ruins & Architecture"
+    },
+    {
+      "slug": "modular_fort_01",
+      "category": "ruins",
+      "res_path": "res://assets/lib/showcase/ruins/modular_fort_01.glb",
+      "source": "assets_lib/ruins",
+      "index": 108,
+      "category_label": "Ruins & Architecture"
+    },
+    {
+      "slug": "dry_branches_medium_01",
+      "category": "props",
+      "res_path": "res://assets/lib/props/dry_branches_medium_01.glb",
+      "source": "game",
+      "index": 109,
+      "category_label": "Poly Haven Props"
+    },
+    {
+      "slug": "pine_roots",
+      "category": "props",
+      "res_path": "res://assets/lib/showcase/props/pine_roots.glb",
+      "source": "assets_lib/props",
+      "index": 110,
+      "category_label": "Poly Haven Props"
+    },
+    {
+      "slug": "root_cluster_01",
+      "category": "props",
+      "res_path": "res://assets/lib/showcase/props/root_cluster_01.glb",
+      "source": "assets_lib/props",
+      "index": 111,
+      "category_label": "Poly Haven Props"
+    },
+    {
+      "slug": "stone_fire_pit",
+      "category": "props",
+      "res_path": "res://assets/lib/showcase/props/stone_fire_pit.glb",
+      "source": "assets_lib/props",
+      "index": 112,
+      "category_label": "Poly Haven Props"
+    },
+    {
+      "slug": "tree_stump_01",
+      "category": "props",
+      "res_path": "res://assets/lib/props/tree_stump_01.glb",
+      "source": "game",
+      "index": 113,
+      "category_label": "Poly Haven Props"
+    },
+    {
+      "slug": "tree_stump_02",
+      "category": "props",
+      "res_path": "res://assets/lib/showcase/props/tree_stump_02.glb",
+      "source": "assets_lib/props",
+      "index": 114,
+      "category_label": "Poly Haven Props"
+    },
+    {
+      "slug": "boulder_01",
+      "category": "rocks",
+      "res_path": "res://assets/lib/rocks/boulder_01.glb",
+      "source": "game",
+      "index": 115,
+      "category_label": "Rocks & Boulders"
+    },
+    {
+      "slug": "rock_07",
+      "category": "rocks",
+      "res_path": "res://assets/lib/rocks/rock_07.glb",
+      "source": "game",
+      "index": 116,
+      "category_label": "Rocks & Boulders"
+    },
+    {
+      "slug": "rock_09",
+      "category": "rocks",
+      "res_path": "res://assets/lib/rocks/rock_09.glb",
+      "source": "game",
+      "index": 117,
+      "category_label": "Rocks & Boulders"
+    },
+    {
+      "slug": "rock_moss_set_01",
+      "category": "rocks",
+      "res_path": "res://assets/lib/rocks/rock_moss_set_01.glb",
+      "source": "game",
+      "index": 118,
+      "category_label": "Rocks & Boulders"
+    },
+    {
+      "slug": "rock_moss_set_02",
+      "category": "rocks",
+      "res_path": "res://assets/lib/rocks/rock_moss_set_02.glb",
+      "source": "game",
+      "index": 119,
+      "category_label": "Rocks & Boulders"
+    },
+    {
+      "slug": "stone_01",
+      "category": "rocks",
+      "res_path": "res://assets/lib/rocks/stone_01.glb",
+      "source": "game",
+      "index": 120,
+      "category_label": "Rocks & Boulders"
+    },
+    {
+      "slug": "dandelion_01",
+      "category": "foliage",
+      "res_path": "res://assets/lib/showcase/foliage/dandelion_01.glb",
+      "source": "assets_lib/foliage",
+      "index": 121,
+      "category_label": "Foliage & Groundcover"
+    },
+    {
+      "slug": "fern_02",
+      "category": "foliage",
+      "res_path": "res://assets/lib/foliage/fern_02.glb",
+      "source": "game",
+      "index": 122,
+      "category_label": "Foliage & Groundcover"
+    },
+    {
+      "slug": "grass_bermuda_01",
+      "category": "foliage",
+      "res_path": "res://assets/lib/showcase/foliage/grass_bermuda_01.glb",
+      "source": "assets_lib/foliage",
+      "index": 123,
+      "category_label": "Foliage & Groundcover"
+    },
+    {
+      "slug": "grass_medium_01",
+      "category": "foliage",
+      "res_path": "res://assets/lib/foliage/grass_medium_01.glb",
+      "source": "game",
+      "index": 124,
+      "category_label": "Foliage & Groundcover"
+    },
+    {
+      "slug": "moss_01",
+      "category": "foliage",
+      "res_path": "res://assets/lib/foliage/moss_01.glb",
+      "source": "game",
+      "index": 125,
+      "category_label": "Foliage & Groundcover"
+    },
+    {
+      "slug": "nettle_plant",
+      "category": "foliage",
+      "res_path": "res://assets/lib/foliage/nettle_plant.glb",
+      "source": "game",
+      "index": 126,
+      "category_label": "Foliage & Groundcover"
+    },
+    {
+      "slug": "periwinkle_plant",
+      "category": "foliage",
+      "res_path": "res://assets/lib/foliage/periwinkle_plant.glb",
+      "source": "game",
+      "index": 127,
+      "category_label": "Foliage & Groundcover"
+    },
+    {
+      "slug": "shrub_01",
+      "category": "foliage",
+      "res_path": "res://assets/lib/showcase/foliage/shrub_01.glb",
+      "source": "assets_lib/foliage",
+      "index": 128,
+      "category_label": "Foliage & Groundcover"
+    },
+    {
+      "slug": "shrub_02",
+      "category": "foliage",
+      "res_path": "res://assets/lib/foliage/shrub_02.glb",
+      "source": "game",
+      "index": 129,
+      "category_label": "Foliage & Groundcover"
+    },
+    {
+      "slug": "shrub_04",
+      "category": "foliage",
+      "res_path": "res://assets/lib/foliage/shrub_04.glb",
+      "source": "game",
+      "index": 130,
+      "category_label": "Foliage & Groundcover"
+    },
+    {
+      "slug": "weed_plant_02",
+      "category": "foliage",
+      "res_path": "res://assets/lib/showcase/foliage/weed_plant_02.glb",
+      "source": "assets_lib/foliage",
+      "index": 131,
+      "category_label": "Foliage & Groundcover"
+    },
+    {
+      "slug": "dead_tree_trunk",
+      "category": "trees",
+      "res_path": "res://assets/lib/trees/dead_tree_trunk.glb",
+      "source": "game",
+      "index": 132,
+      "category_label": "Trees & Trunks"
+    },
+    {
+      "slug": "dead_tree_trunk_02",
+      "category": "trees",
+      "res_path": "res://assets/lib/trees/dead_tree_trunk_02.glb",
+      "source": "game",
+      "index": 133,
+      "category_label": "Trees & Trunks"
+    },
+    {
+      "slug": "fir_sapling",
+      "category": "trees",
+      "res_path": "res://assets/trees_r/fir_sapling/fir_sapling.glb",
+      "source": "game",
+      "index": 134,
+      "category_label": "Trees & Trunks"
+    },
+    {
+      "slug": "island_tree_02",
+      "category": "trees",
+      "res_path": "res://assets/trees_r/island_tree_02/island_tree_02.glb",
+      "source": "game",
+      "index": 135,
+      "category_label": "Trees & Trunks"
+    },
+    {
+      "slug": "jacaranda_tree",
+      "category": "trees",
+      "res_path": "res://assets/trees_r/jacaranda_tree/jacaranda_tree.glb",
+      "source": "game",
+      "index": 136,
+      "category_label": "Trees & Trunks"
+    },
+    {
+      "slug": "tree_small_02",
+      "category": "trees",
+      "res_path": "res://assets/trees_r/tree_small_02/tree_small_02.glb",
+      "source": "game",
+      "index": 137,
+      "category_label": "Trees & Trunks"
+    },
+    {
+      "slug": "bush_1",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/Bush_1.glb",
+      "source": "game",
+      "index": 138,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "bush_2",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/Bush_2.glb",
+      "source": "game",
+      "index": 139,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "commontree_1",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/CommonTree_1.glb",
+      "source": "game",
+      "index": 140,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "commontree_2",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/CommonTree_2.glb",
+      "source": "game",
+      "index": 141,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "commontree_3",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/CommonTree_3.glb",
+      "source": "game",
+      "index": 142,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "commontree_4",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/CommonTree_4.glb",
+      "source": "game",
+      "index": 143,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "commontree_5",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/CommonTree_5.glb",
+      "source": "game",
+      "index": 144,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "commontree_dead_1",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/CommonTree_Dead_1.glb",
+      "source": "game",
+      "index": 145,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "commontree_dead_3",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/CommonTree_Dead_3.glb",
+      "source": "game",
+      "index": 146,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "grass",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/Grass.glb",
+      "source": "game",
+      "index": 147,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "pinetree_1",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/PineTree_1.glb",
+      "source": "game",
+      "index": 148,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "pinetree_2",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/PineTree_2.glb",
+      "source": "game",
+      "index": 149,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "pinetree_3",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/PineTree_3.glb",
+      "source": "game",
+      "index": 150,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "rock_moss_1",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/Rock_Moss_1.glb",
+      "source": "game",
+      "index": 151,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "rock_moss_2",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/Rock_Moss_2.glb",
+      "source": "game",
+      "index": 152,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "rock_moss_4",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/Rock_Moss_4.glb",
+      "source": "game",
+      "index": 153,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "rock_moss_6",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/Rock_Moss_6.glb",
+      "source": "game",
+      "index": 154,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "willow_dead_1",
+      "category": "nature_q",
+      "res_path": "res://assets/nature_q/Willow_Dead_1.glb",
+      "source": "game",
+      "index": 155,
+      "category_label": "Nature Pack (Quaternius)"
+    },
+    {
+      "slug": "log",
+      "category": "kenney",
+      "res_path": "res://assets/kenney/nature/log.glb",
+      "source": "game",
+      "index": 156,
+      "category_label": "Nature Pack (Kenney)"
+    },
+    {
+      "slug": "log_large",
+      "category": "kenney",
+      "res_path": "res://assets/kenney/nature/log_large.glb",
+      "source": "game",
+      "index": 157,
+      "category_label": "Nature Pack (Kenney)"
+    },
+    {
+      "slug": "plant_bushdetailed",
+      "category": "kenney",
+      "res_path": "res://assets/kenney/nature/plant_bushDetailed.glb",
+      "source": "game",
+      "index": 158,
+      "category_label": "Nature Pack (Kenney)"
+    },
+    {
+      "slug": "plant_bushlarge",
+      "category": "kenney",
+      "res_path": "res://assets/kenney/nature/plant_bushLarge.glb",
+      "source": "game",
+      "index": 159,
+      "category_label": "Nature Pack (Kenney)"
+    },
+    {
+      "slug": "rock_largea",
+      "category": "kenney",
+      "res_path": "res://assets/kenney/nature/rock_largeA.glb",
+      "source": "game",
+      "index": 160,
+      "category_label": "Nature Pack (Kenney)"
+    },
+    {
+      "slug": "rock_largeb",
+      "category": "kenney",
+      "res_path": "res://assets/kenney/nature/rock_largeB.glb",
+      "source": "game",
+      "index": 161,
+      "category_label": "Nature Pack (Kenney)"
+    },
+    {
+      "slug": "rock_largec",
+      "category": "kenney",
+      "res_path": "res://assets/kenney/nature/rock_largeC.glb",
+      "source": "game",
+      "index": 162,
+      "category_label": "Nature Pack (Kenney)"
+    },
+    {
+      "slug": "rock_larged",
+      "category": "kenney",
+      "res_path": "res://assets/kenney/nature/rock_largeD.glb",
+      "source": "game",
+      "index": 163,
+      "category_label": "Nature Pack (Kenney)"
+    },
+    {
+      "slug": "rock_largee",
+      "category": "kenney",
+      "res_path": "res://assets/kenney/nature/rock_largeE.glb",
+      "source": "game",
+      "index": 164,
+      "category_label": "Nature Pack (Kenney)"
+    },
+    {
+      "slug": "rock_largef",
+      "category": "kenney",
+      "res_path": "res://assets/kenney/nature/rock_largeF.glb",
+      "source": "game",
+      "index": 165,
+      "category_label": "Nature Pack (Kenney)"
+    },
+    {
+      "slug": "stone_largea",
+      "category": "kenney",
+      "res_path": "res://assets/kenney/nature/stone_largeA.glb",
+      "source": "game",
+      "index": 166,
+      "category_label": "Nature Pack (Kenney)"
+    },
+    {
+      "slug": "stone_largeb",
+      "category": "kenney",
+      "res_path": "res://assets/kenney/nature/stone_largeB.glb",
+      "source": "game",
+      "index": 167,
+      "category_label": "Nature Pack (Kenney)"
+    },
+    {
+      "slug": "aeryn",
+      "category": "characters",
+      "res_path": "res://assets/characters/aeryn/aeryn.glb",
+      "source": "game",
+      "index": 168,
+      "category_label": "Characters"
+    },
+    {
+      "slug": "elira",
+      "category": "characters",
+      "res_path": "res://assets/characters/elira/elira.glb",
+      "source": "game",
+      "index": 169,
+      "category_label": "Characters"
+    },
+    {
+      "slug": "gabriel",
+      "category": "characters",
+      "res_path": "res://assets/characters/gabriel/gabriel.glb",
+      "source": "game",
+      "index": 170,
+      "category_label": "Characters"
+    },
+    {
+      "slug": "will",
+      "category": "characters",
+      "res_path": "res://assets/characters/will/will.glb",
+      "source": "game",
+      "index": 171,
+      "category_label": "Characters"
+    },
+    {
+      "slug": "deer",
+      "category": "creatures",
+      "res_path": "res://assets/creatures_q/Deer.glb",
+      "source": "game",
+      "index": 172,
+      "category_label": "Creatures & Wildlife"
+    },
+    {
+      "slug": "fox",
+      "category": "creatures",
+      "res_path": "res://assets/creatures_q/Fox.glb",
+      "source": "game",
+      "index": 173,
+      "category_label": "Creatures & Wildlife"
+    },
+    {
+      "slug": "ley_wyrmling",
+      "category": "creatures",
+      "res_path": "res://assets/creatures_r/ley_wyrmling.glb",
+      "source": "game",
+      "index": 174,
+      "category_label": "Creatures & Wildlife"
+    },
+    {
+      "slug": "stag",
+      "category": "creatures",
+      "res_path": "res://assets/creatures_q/Stag.glb",
+      "source": "game",
+      "index": 175,
+      "category_label": "Creatures & Wildlife"
+    },
+    {
+      "slug": "street_rat",
+      "category": "creatures",
+      "res_path": "res://assets/lib/showcase/creatures/street_rat.glb",
+      "source": "assets_lib/animals",
+      "index": 176,
+      "category_label": "Creatures & Wildlife"
+    },
+    {
+      "slug": "voltstalker_sentinel",
+      "category": "creatures",
+      "res_path": "res://assets/creatures_r/voltstalker_sentinel.glb",
+      "source": "game",
+      "index": 177,
+      "category_label": "Creatures & Wildlife"
+    }
+  ]
+}

@@ -41,6 +41,7 @@ var _scale_readout: Label = null
 var _cam_btn: Button = null
 var _speed_btn: Button = null
 var _lookout_btn: Button = null
+var _gallery_btn: Button = null
 var _lookout_next_summit: bool = true
 var _last_dist_i: int = -999999
 var _last_elev_i: int = -999999
@@ -150,10 +151,10 @@ func _build() -> void:
 	_scale_hud = HBoxContainer.new()
 	_scale_hud.name = "ScaleTestHUD"
 	_scale_hud.alignment = BoxContainer.ALIGNMENT_END
-	_scale_hud.add_theme_constant_override("separation", 8)
+	_scale_hud.add_theme_constant_override("separation", 6)
 	_scale_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.add_child(_scale_hud)
-	_place(_scale_hud, Vector4(1, 0, 1, 0), Vector4(-640, 14, -18, 56))
+	_place(_scale_hud, Vector4(1, 0, 1, 0), Vector4(-760, 14, -14, 56))
 
 	var pill := PanelContainer.new()
 	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -183,6 +184,10 @@ func _build() -> void:
 	_lookout_btn = _pill_button("Lookout", Color(0.26, 0.16, 0.10, 0.86))
 	_lookout_btn.pressed.connect(_on_jump_lookout)
 	_scale_hud.add_child(_lookout_btn)
+
+	_gallery_btn = _pill_button("Gallery", Color(0.16, 0.24, 0.18, 0.88))
+	_gallery_btn.pressed.connect(_on_jump_gallery)
+	_scale_hud.add_child(_gallery_btn)
 	_scale_hud.visible = _is_open_world_hud_allowed()
 
 	dialogue_box = DialogueBoxScript.new()
@@ -406,6 +411,13 @@ func _on_jump_lookout() -> void:
 		_lookout_next_summit = not _lookout_next_summit
 		if _lookout_btn != null:
 			_lookout_btn.text = "Lookout" if _lookout_next_summit else "Trailhead"
+
+
+func _on_jump_gallery() -> void:
+	var ch := GameState.chapter
+	if ch != null and ch.has_method("jump_to_gallery"):
+		var n: int = int(ch.call("jump_to_gallery"))
+		toast("Model Gallery (%d models) — walk or zoom in 1P" % n, 2.8)
 
 
 func _button(text: String) -> Button:
