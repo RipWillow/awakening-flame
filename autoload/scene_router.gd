@@ -23,6 +23,11 @@ func chapter_info(id: String) -> Dictionary:
 	return v if v is Dictionary else {}
 
 
+static func _is_automated_test() -> bool:
+	var args := OS.get_cmdline_user_args()
+	return ("--smoke" in args) or ("--touchtest" in args) or ("--colcheck" in args) or ("--shot" in args)
+
+
 func go_to_chapter(id: String, checkpoint: String = "") -> void:
 	if busy:
 		return
@@ -31,7 +36,13 @@ func go_to_chapter(id: String, checkpoint: String = "") -> void:
 		push_error("SceneRouter: unknown chapter " + id)
 		return
 	busy = true
-	await UI.fade_to(1.0, 0.45)
+	var auto_test := _is_automated_test()
+	if auto_test:
+		await UI.fade_to(1.0, 0.45)
+	else:
+		UI.show_loading("AWAKENING OF THE FLAME", "Preparing " + str(info.get("title", "chapter")) + "...", 0.08)
+		await get_tree().process_frame
+		await get_tree().process_frame
 	Dialogue.abort()
 	get_tree().paused = false
 	UI.set_paused(false)
@@ -42,13 +53,20 @@ func go_to_chapter(id: String, checkpoint: String = "") -> void:
 	var err := get_tree().change_scene_to_file(str(info.get("scene", "")))
 	if err != OK:
 		push_error("SceneRouter: failed to load scene for " + id)
+		UI.hide_loading(0.0)
 		busy = false
 		await UI.fade_to(0.0, 0.3)
 		return
 	await get_tree().process_frame
 	await get_tree().process_frame
+	var ch := GameState.chapter as ChapterBase
+	if ch != null and not ch.level_ready:
+		await ch.level_built
 	UI.show_title_card(str(info.get("title", "")), str(info.get("subtitle", "")))
-	await UI.fade_to(0.0, 0.8)
+	if auto_test:
+		await UI.fade_to(0.0, 0.8)
+	else:
+		await UI.fade_to(0.0, 0.05)
 	busy = false
 
 

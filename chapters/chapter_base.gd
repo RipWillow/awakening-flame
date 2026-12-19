@@ -29,6 +29,8 @@ var terrain_field: TerrainField = null
 var beacon: Node3D = null
 var _mat_cache: Dictionary = {}
 var _leaving: bool = false
+var level_ready: bool = false
+signal level_built
 
 
 func _ready() -> void:
@@ -41,13 +43,30 @@ func _ready() -> void:
 	UI.clear_party()
 	UI.set_objective("")
 	register_checkpoint("start", Vector3.ZERO, 0.0)
-	build_level()
+	if has_method("build_level_async") and not SceneRouter._is_automated_test():
+		_finish_ready_async()
+	else:
+		build_level()
+		_complete_chapter_setup()
+
+
+func _finish_ready_async() -> void:
+	await call("build_level_async")
+	_complete_chapter_setup()
+	UI.update_loading("Ready!", 1.0)
+	await get_tree().process_frame
+	await UI.hide_loading(0.35)
+
+
+func _complete_chapter_setup() -> void:
 	GameState.apply_graphics()
 	_spawn_player()
 	_build_beacon()
 	restore_state()
 	Dialogue.line_shown.connect(_on_dialogue_line)
 	UI.set_hud_visible(true)
+	level_ready = true
+	level_built.emit()
 	call_deferred("begin")
 
 

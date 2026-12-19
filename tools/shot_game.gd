@@ -4,6 +4,7 @@ extends Node
 var _views: Array = [[0.0, 6.0, 0.0, -999.0, -999.0]]
 var _spawns: Array = []
 var _prefix := "/workspace/awakening-game/screenshots/game_view"
+var _loading_shot := ""
 
 
 func _ready() -> void:
@@ -22,6 +23,8 @@ func _ready() -> void:
 			for v in a.substr(8).split(";"):
 				var f := v.split(",")
 				_spawns.append([f[0], float(f[1]), float(f[2])])
+		elif a.begins_with("--loading-shot="):
+			_loading_shot = a.substr(15)
 		elif a == "--low":
 			GameState.settings["graphics"] = "low"
 	_run()
@@ -43,6 +46,14 @@ func _run() -> void:
 		t += 1
 	Dialogue.auto_advance = false
 	GameState.apply_graphics()
+	if _loading_shot != "":
+		UI.set_hud_visible(false)
+		UI.show_loading("AWAKENING OF THE FLAME", "Growing ancient trees & foliage...", 0.62)
+		await _frames(8)
+		get_viewport().get_texture().get_image().save_png(_loading_shot)
+		print("saved ", _loading_shot)
+		UI.hide_loading(0.0)
+		await _frames(3)
 	var hud := "--hud" in OS.get_cmdline_user_args()
 	var ch := GameState.chapter as ChapterBase
 	for sp in _spawns:

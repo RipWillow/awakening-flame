@@ -26,6 +26,15 @@ var fade_rect: ColorRect
 var _caption_t: float = 0.0
 var _toast_t: float = 0.0
 var _was_captured: bool = false
+var _load_layer: CanvasLayer = null
+var _load_root: Control = null
+var _load_emblem: TextureRect = null
+var _load_title: Label = null
+var _load_status: Label = null
+var _load_bar: ProgressBar = null
+var _load_dots: Array[ColorRect] = []
+var _load_t: float = 0.0
+var _load_tween: Tween = null
 var _hud_on: bool = false
 var _title_tween: Tween = null
 
@@ -34,11 +43,13 @@ func _ready() -> void:
 	layer = 10
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build()
+	_build_loading_overlay()
 	set_hud_visible(false)
 	GameState.touch_mode_changed.connect(_on_touch_mode)
 
 
-# ---------- building ----------
+# ---------- building ----------	_build_loading_overlay()
+
 func _place(c: Control, a: Vector4, o: Vector4) -> void:
 	c.anchor_left = a.x
 	c.anchor_top = a.y
@@ -411,6 +422,16 @@ func _on_save_pressed() -> void:
 
 
 func _process(delta: float) -> void:
+	if _load_layer != null and _load_layer.visible:
+		_load_t += delta
+		if _load_emblem != null:
+			var s := 1.0 + 0.04 * sin(_load_t * 3.2)
+			_load_emblem.scale = Vector2(s, s)
+		for i in _load_dots.size():
+			var d := _load_dots[i]
+			var phase := fmod(_load_t * 3.8 - float(i) * 0.45, TAU)
+			var pulse := 0.35 + 0.65 * maxf(0.0, sin(phase))
+			d.color = Color(1.0, 0.72, 0.30, pulse)
 	if _caption_t > 0.0:
 		_caption_t -= delta
 		if _caption_t <= 0.0:
@@ -430,3 +451,133 @@ func _process(delta: float) -> void:
 	if _was_captured and not captured and not get_tree().paused and not GameState.touch_mode:
 		set_paused(true)
 	_was_captured = captured
+
+
+func _build_loading_overlay() -> void:
+	_load_layer = CanvasLayer.new()
+	_load_layer.layer = 110
+	_load_layer.visible = false
+	add_child(_load_layer)
+	_load_root = Control.new()
+	_load_root.mouse_filter = Control.MOUSE_FILTER_STOP
+	_load_layer.add_child(_load_root)
+	_load_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var grad := Gradient.new()
+	grad.set_color(0, Color(0.045, 0.038, 0.095, 1.0))
+	grad.set_color(1, Color(0.145, 0.088, 0.215, 1.0))
+	var gt := GradientTexture2D.new()
+	gt.gradient = grad
+	gt.fill_from = Vector2(0.5, 0.0)
+	gt.fill_to = Vector2(0.5, 1.0)
+	gt.width = 16
+	gt.height = 64
+	var bg := TextureRect.new()
+	bg.texture = gt
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_SCALE
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_load_root.add_child(bg)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_load_root.add_child(center)
+	var vbox := VBoxContainer.new()
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	vbox.add_theme_constant_override("separation", 14)
+	center.add_child(vbox)
+	var emb_wrap := CenterContainer.new()
+	emb_wrap.custom_minimum_size = Vector2(180, 180)
+	vbox.add_child(emb_wrap)
+	_load_emblem = TextureRect.new()
+	if ResourceLoader.exists("res://assets/ui/app_icon_fg.png"):
+		_load_emblem.texture = load("res://assets/ui/app_icon_fg.png")
+	_load_emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_load_emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_load_emblem.custom_minimum_size = Vector2(168, 168)
+	_load_emblem.pivot_offset = Vector2(84, 84)
+	emb_wrap.add_child(_load_emblem)
+	_load_title = Label.new()
+	_load_title.text = "AWAKENING OF THE FLAME"
+	_load_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_load_title.add_theme_font_size_override("font_size", 36)
+	_load_title.add_theme_color_override("font_color", Color(1.0, 0.84, 0.54))
+	vbox.add_child(_load_title)
+	var sub := Label.new()
+	sub.text = "BOOK I  •  ASHES OF THE OUTLANDER"
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_font_size_override("font_size", 15)
+	sub.add_theme_color_override("font_color", Color(0.76, 0.72, 0.88, 0.9))
+	vbox.add_child(sub)
+	var sp := Control.new()
+	sp.custom_minimum_size = Vector2(0, 10)
+	vbox.add_child(sp)
+	_load_bar = ProgressBar.new()
+	_load_bar.custom_minimum_size = Vector2(460, 14)
+	_load_bar.min_value = 0.0
+	_load_bar.max_value = 100.0
+	_load_bar.value = 10.0
+	_load_bar.show_percentage = false
+	var sb_bg := StyleBoxFlat.new()
+	sb_bg.bg_color = Color(0.11, 0.09, 0.19, 0.95)
+	sb_bg.border_color = Color(0.55, 0.38, 0.22, 0.7)
+	sb_bg.set_border_width_all(1)
+	sb_bg.set_corner_radius_all(7)
+	var sb_fill := StyleBoxFlat.new()
+	sb_fill.bg_color = Color(0.98, 0.58, 0.20, 1.0)
+	sb_fill.set_corner_radius_all(6)
+	_load_bar.add_theme_stylebox_override("background", sb_bg)
+	_load_bar.add_theme_stylebox_override("fill", sb_fill)
+	vbox.add_child(_load_bar)
+	var dot_row := HBoxContainer.new()
+	dot_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	dot_row.add_theme_constant_override("separation", 10)
+	vbox.add_child(dot_row)
+	_load_dots.clear()
+	for i in 5:
+		var dot := ColorRect.new()
+		dot.custom_minimum_size = Vector2(8, 8)
+		dot.color = Color(1.0, 0.72, 0.30, 0.5)
+		dot_row.add_child(dot)
+		_load_dots.append(dot)
+	_load_status = Label.new()
+	_load_status.text = "Loading..."
+	_load_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_load_status.add_theme_font_size_override("font_size", 18)
+	_load_status.add_theme_color_override("font_color", Color(0.93, 0.88, 0.80))
+	vbox.add_child(_load_status)
+
+
+func show_loading(title: String = "AWAKENING OF THE FLAME", status: String = "Loading...", progress: float = 0.08) -> void:
+	if _load_layer == null:
+		return
+	if _load_tween:
+		_load_tween.kill()
+		_load_tween = null
+	_load_title.text = title
+	_load_status.text = status
+	_load_bar.value = clampf(progress * 100.0, 0.0, 100.0)
+	_load_root.modulate.a = 1.0
+	_load_layer.visible = true
+
+
+func update_loading(status: String, progress: float) -> void:
+	if _load_layer == null:
+		return
+	_load_status.text = status
+	_load_bar.value = clampf(progress * 100.0, 0.0, 100.0)
+
+
+func hide_loading(fade_dur: float = 0.35) -> void:
+	if _load_layer == null or not _load_layer.visible:
+		return
+	if _load_tween:
+		_load_tween.kill()
+	if fade_dur <= 0.01:
+		_load_layer.visible = false
+		_load_root.modulate.a = 1.0
+		return
+	_load_tween = create_tween()
+	_load_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_load_tween.tween_property(_load_root, "modulate:a", 0.0, fade_dur)
+	await _load_tween.finished
+	_load_layer.visible = false
+	_load_root.modulate.a = 1.0

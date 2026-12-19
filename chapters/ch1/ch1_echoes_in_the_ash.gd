@@ -114,6 +114,7 @@ func build_level() -> void:
 	_build_ruins()
 	_build_wildlife()
 	_build_stone_circle()
+	_build_wave3_wave4_props()
 	_build_ley_veins()
 	_build_surge_site()
 	_build_conduits()
@@ -126,6 +127,77 @@ func build_level() -> void:
 	aeryn.visual.scale = Vector3(1.0, 0.7, 1.0)  # kneeling inside the cage
 	if _cage_body != null:
 		aeryn.add_collision_exception_with(_cage_body)  # don't get pushed out of the cage
+
+
+func build_level_async() -> void:
+	UI.update_loading("Preparing twilight sky & atmosphere...", 0.14)
+	await get_tree().process_frame
+	setup_environment({
+		"sky_shader": PAINTED_SKY,
+		"top_color": Color(0.05, 0.06, 0.19),
+		"mid_color": Color(0.24, 0.21, 0.44),
+		"horizon_color": Color(0.50, 0.36, 0.50),
+		"glow_color": Color(1.0, 0.56, 0.32),
+		"rose_glow": Color(0.95, 0.44, 0.46),
+		"cloud_dark": Color(0.14, 0.13, 0.27),
+		"cloud_mid": Color(0.30, 0.24, 0.42),
+		"cloud_lit": Color(1.0, 0.58, 0.38),
+		"cloud_speed": 1.0,
+		"sun_dir": Vector3(-0.15, -0.05, -1.0),
+		"moon1_dir": Vector3(0.62, 0.55, -0.56),
+		"moon2_dir": Vector3(-0.35, 0.3, -0.89),
+		"ambient": Color(0.36, 0.42, 0.6),
+		"ambient_energy": 1.45,
+		"exposure": 1.22,
+		"contrast": 1.1,
+		"saturation": 1.16,
+		"fog_color": Color(0.22, 0.21, 0.34),
+		"fog_sun_scatter": 0.15,
+		"fog_density": 0.0085,
+		"moon_color": Color(0.72, 0.8, 1.0),
+		"moon_energy": 1.3,
+		"dusk_color": Color(1.0, 0.58, 0.36),
+		"dusk_energy": 0.78,
+	})
+	UI.update_loading("Sculpting terrain & mountains...", 0.26)
+	await get_tree().process_frame
+	_build_terrain()
+	register_checkpoint("start", _grounded(Vector3(0, 0, 6)), 0.0)
+	register_checkpoint("stone_circle", _grounded(CIRCLE_CENTER + Vector3(0, 0, 11)), 0.0)
+	register_checkpoint("ley_lines", _grounded(Vector3(3, 0, -62)), 0.0)
+	register_checkpoint("surge_site", _grounded(Vector3(1.5, 0, -97)), 0.0)
+	register_checkpoint("conduit_path", _grounded(Vector3(0, 0, -133)), 0.0)
+	register_checkpoint("meeting", _grounded(Vector3(0, 0, -148)), 0.0)
+	_build_jump_spots()
+	UI.update_loading("Preparing twilight sky & water...", 0.40)
+	await get_tree().process_frame
+	_build_stream()
+	UI.update_loading("Growing ancient trees & foliage...", 0.56)
+	await get_tree().process_frame
+	_build_forest_and_props()
+	_build_giant_trees()
+	_flush_rock_parts()
+	_build_ground_cover()
+	UI.update_loading("Placing world props & collisions...", 0.78)
+	await get_tree().process_frame
+	_build_ruins()
+	_build_wildlife()
+	_build_stone_circle()
+	_build_wave3_wave4_props()
+	_build_ley_veins()
+	_build_surge_site()
+	_build_conduits()
+	_build_critters()
+	_build_triggers()
+	spawn_companion("aeryn", _grounded(AERYN_POS), -PI * 0.5, false)
+	spawn_companion("will", _grounded(Vector3(-1.2, 0, -153)), PI, false)
+	spawn_companion("elira", _grounded(Vector3(1.5, 0, -153.6)), PI, false)
+	var aeryn: Companion = companions["aeryn"]
+	aeryn.visual.scale = Vector3(1.0, 0.7, 1.0)
+	if _cage_body != null:
+		aeryn.add_collision_exception_with(_cage_body)
+	UI.update_loading("Awakening the Ashen Wilds...", 0.94)
+	await get_tree().process_frame
 
 
 const TERRAIN_SHADER := preload("res://shaders/terrain_splat.gdshader")
@@ -1026,6 +1098,94 @@ func _build_dragon(base: Vector3, yaw: float, m: Material) -> void:
 	_part(root, _cy(0.05, 0.3, 2.2), Vector3(0, 0.45, 2.1), Vector3(1.35, 0, 0), m)
 
 
+## Book 1 Chapter 1 Wave 3 & Wave 4 props (1K HD WebP, grounded on terrain with clean convex collisions).
+func _build_wave3_wave4_props() -> void:
+	var prop_body := new_world_body("Wave34PropCollision")
+	# Helper: place a batch of grounded props with optional convex collision
+	var place_batch := func(rel: String, specs: Array, collide: bool, fade_s: float = 55.0, fade_e: float = 110.0) -> void:
+		var full := LIB + rel + ".glb"
+		if not ResourceLoader.exists(full):
+			return
+		var xfs: Array = []
+		for sp in specs:
+			var pos: Vector2 = sp[0]
+			var sc: float = sp[1]
+			var yaw: float = sp[2]
+			var y_off: float = sp[3] if sp.size() > 3 else -0.04
+			var gy := ground_height(pos.x, pos.y) + y_off
+			var xf := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), Vector3(pos.x, gy, pos.y))
+			xfs.append(xf)
+			if collide:
+				var cs := add_convex_part(prop_body, full, -1, xf)
+				record_collision("prop", prop_body, [placed_tight_aabb(full, -1, xf)], {"shapes": [cs], "path": full})
+		if not xfs.is_empty():
+			_scatter_lib(rel, xfs, fade_s, fade_e, true, false)
+
+	# 1. Dragon Stone Circle: arched rib stones framing the outer perimeter
+	var rib_specs: Array = []
+	for i in 5:
+		var a := -PI * 0.5 + (float(i) + 0.5) * TAU / 5.0
+		var rx := CIRCLE_CENTER.x + cos(a) * 13.0
+		var rz := CIRCLE_CENTER.z + sin(a) * 13.0
+		# Keep the southern & northern trail entries wide open
+		if absf(rx - CIRCLE_CENTER.x) < 3.6 and (rz > CIRCLE_CENTER.z + 8.0 or rz < CIRCLE_CENTER.z - 8.0):
+			continue
+		var yaw := atan2(CIRCLE_CENTER.x - rx, CIRCLE_CENTER.z - rz)
+		rib_specs.append([Vector2(rx, rz), 0.72, yaw, -0.08])
+	place_batch.call("wave3/stone_circle_rib_stone", rib_specs, true, 65.0, 125.0)
+
+	# 2. Dragon Stone Circle: fallen dragon statue fragment beside the scorched 5th pedestal
+	place_batch.call("wave4/stone_circle_statue_fragment", [
+		[Vector2(CIRCLE_CENTER.x + 3.4, CIRCLE_CENTER.z - 9.4), 0.85, 0.55, -0.04],
+	], true, 55.0, 110.0)
+
+	# 3. Pre-Vanguard weathered marker stones flanking the Ashen Wilds trail
+	place_batch.call("wave3/pre_vanguard_marker_stones", [
+		[Vector2(-5.4, -16.0), 0.55, 0.35, -0.05],
+		[Vector2(5.6, -56.0), 0.52, -0.85, -0.05],
+		[Vector2(-5.8, -74.0), 0.55, 1.20, -0.05],
+	], true, 55.0, 110.0)
+
+	# 4. Sylvan thorny vine tangles along the Ashen Wilds flanking ridges (non-blocking foliage)
+	place_batch.call("wave3/sylvan_thorny_vine_tangle", [
+		[Vector2(-15.5, -10.0), 0.85, 0.4, -0.06],
+		[Vector2(16.0, -28.0), 0.90, 2.1, -0.06],
+		[Vector2(-16.5, -58.0), 0.95, 1.1, -0.06],
+		[Vector2(16.5, -72.0), 0.85, 3.6, -0.06],
+		[Vector2(-15.8, -116.0), 0.90, 0.8, -0.06],
+		[Vector2(16.8, -128.0), 0.88, 2.7, -0.06],
+	], false, 48.0, 95.0)
+
+	# 5. Shadowfen phosphorescent fungi along the damp stream & pond banks (non-blocking flora)
+	place_batch.call("wave3/shadowfen_phosphorescent_fungi", [
+		[Vector2(7.6, -4.0), 0.65, 0.3, -0.03],
+		[Vector2(11.4, -18.0), 0.70, 1.7, -0.03],
+		[Vector2(8.6, -34.0), 0.68, 2.9, -0.03],
+		[Vector2(5.4, -46.0), 0.62, 0.9, -0.03],
+		[Vector2(10.6, -68.0), 0.72, 4.1, -0.03],
+		[Vector2(8.2, -80.0), 0.65, 2.2, -0.03],
+		[Vector2(12.2, -96.0), 0.70, 5.0, -0.03],
+	], false, 40.0, 80.0)
+
+	# 6. Vanguard patrol markers & angular ley pylons near the Kappa-9 conduit approach and meeting clearing
+	place_batch.call("wave4/ley_pylon_angular_variant", [
+		[Vector2(-6.6, -104.0), 0.75, 0.2, -0.06],
+		[Vector2(6.6, -104.0), 0.75, -0.2, -0.06],
+	], true, 65.0, 130.0)
+	place_batch.call("wave3/vanguard_patrol_marker", [
+		[Vector2(-6.2, -147.0), 0.80, 0.45, -0.05],
+		[Vector2(6.2, -152.0), 0.80, -0.65, -0.05],
+	], true, 60.0, 120.0)
+
+	# 7. Kappa-9 trailhead camp: travel pack pile & forward field tent at Will & Elira's clearing
+	place_batch.call("wave4/travel_pack_pile", [
+		[Vector2(-4.4, -152.5), 0.85, 0.65, -0.03],
+	], true, 55.0, 110.0)
+	place_batch.call("wave2/kappa_field_tent", [
+		[Vector2(8.2, -155.0), 0.90, -2.25, -0.05],
+	], true, 65.0, 130.0)
+
+
 func _build_ley_veins() -> void:
 	_vein_mat = mat("vein", Color(0.15, 0.6, 0.6), 0.5, Color(0.2, 0.95, 0.9), 1.4)
 	var rng := RandomNumberGenerator.new()
@@ -1092,7 +1252,7 @@ func _build_surge_site() -> void:
 	# the waterlogged branch on the stream bank
 	var wet := mat("wet_wood", Color(0.13, 0.1, 0.08), 0.15, Color.BLACK, 0.0, 0.1)
 	var bpos := _grounded(BRANCH_POS, 0.04)
-	_branch_prop = add_prop(KENNEY + "log.glb", bpos, 1.5, 0.7, 0.0, 0.0, wet)
+	_branch_prop = add_prop(LIB + "wave3/wet_branch_waterlogged.glb", _grounded(BRANCH_POS, -0.02), 0.95, 0.7, 0.0, 0.0)
 	_branch_interact = add_interactable(bpos, "Take the waterlogged branch", 2.6, _on_branch)
 	_crystal_interact = add_interactable(CRYSTAL_POS, "Examine the main crystal", 2.9, _on_crystal)
 	# gate: can't leave the surge site until Aeryn is free
@@ -1352,7 +1512,7 @@ func _collapse_surge(instant: bool) -> void:
 	_crystal_interact.enabled = false
 	_surge_light.light_energy = 0.4
 	# the branch stays jammed against the crystal's base
-	_stuck_branch = add_prop(KENNEY + "log.glb", CRYSTAL_POS + Vector3(1.1, 0.25, 0.2), 1.5, 0.3, 0.0, 0.0, mat("wet_wood", Color.BLACK))
+	_stuck_branch = add_prop(LIB + "wave3/wet_branch_waterlogged.glb", CRYSTAL_POS + Vector3(1.1, 0.25, 0.2), 0.85, 0.3, 0.0, 0.0)
 	if _stuck_branch:
 		_stuck_branch.rotation.z = 0.35
 	if not instant:
