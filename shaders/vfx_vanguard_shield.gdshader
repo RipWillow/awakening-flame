@@ -40,8 +40,8 @@ void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	float rad = length(p);
 	// Softly clip outside circle/shield disc when used on quad, full on sphere/dome
-	float ndv = clamp(abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0, 1.0);
-	float fres = pow(1.0 - ndv, 2.0);
+	float ndv = clamp(abs(dot(normalize(NORMAL + vec3(1e-4)), normalize(VIEW + vec3(1e-4)))), 0.0, 1.0);
+	float fres = pow(max(1.0 - ndv, 0.0001), 2.0);
 	// Hexagonal grid across surface
 	float hg = 1.0 - hex_grid(UV * hex_scale + vec2(0.0, TIME * 0.08));
 	// Etched central Vanguard diamond / spear sigil
@@ -57,6 +57,6 @@ void fragment() {
 	vec3 col = primary_color * (0.28 + hg * 1.35 + sigil * 1.6) * pulse;
 	col += rim_color * (rim_mask * 1.6 + crackle * rim_mask * 2.4);
 	float a = clamp((0.18 + hg * 0.55 + sigil * 0.65 + rim_mask * 0.85) * opacity, 0.0, 1.0);
-	ALBEDO = col;
-	ALPHA = a;
+	ALBEDO = clamp(col, vec3(0.0), vec3(1.0));
+	ALPHA = clamp(a, 0.0, 1.0);
 }

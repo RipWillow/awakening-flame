@@ -35,7 +35,7 @@ void fragment() {
 	if (t.a < alpha_cut) {
 		discard;
 	}
-	ALBEDO = t.rgb * tint;
+	ALBEDO = clamp(t.rgb * tint, vec3(0.0), vec3(1.0));
 	ROUGHNESS = 0.82;
 	SPECULAR = 0.18;
 	BACKLIGHT = ALBEDO * 0.35;

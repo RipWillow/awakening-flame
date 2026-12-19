@@ -49,15 +49,15 @@ void fragment() {
 	}
 	vec3 c = t.rgb * tint;
 	c *= mix(0.65, 1.12, sway_h);
-	float fres = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 2.6);
+	float fres = pow(max(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 0.0001), 2.6);
 	// Subtle bioluminescent canopy blossoms / glowing spore flecks pulsing softly in the twilight leaves
 	float fleck = sin(wp.x * 2.9 + wp.z * 2.3) * sin(wp.y * 3.1 - wp.x * 1.7);
 	float blossom = smoothstep(0.76, 0.96, fleck) * (0.55 + 0.45 * sin(TIME * 1.4 + wp.x + wp.z));
-	ALBEDO = c;
+	ALBEDO = clamp(c, vec3(0.0), vec3(1.0));
 	ROUGHNESS = 0.7;
 	SPECULAR = 0.3;
 	BACKLIGHT = c * translucency;
-	EMISSION = rim_color * fres * 0.14 + blossom_color * blossom * 0.85 * sway_h;
+	EMISSION = clamp(rim_color * fres * 0.14 + blossom_color * blossom * 0.85 * sway_h, vec3(0.0), vec3(1.0));
 	AO = mix(0.55, 1.0, sway_h);
 	AO_LIGHT_AFFECT = 0.4;
 }

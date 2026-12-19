@@ -13,20 +13,20 @@ varying vec3 wn;
 
 void vertex() {
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz + vec3(0.0, 1e-4, 0.0));
 }
 
 void fragment() {
-	vec3 b = pow(abs(wn), vec3(4.0));
+	vec3 b = pow(max(abs(wn), vec3(0.0001)), vec3(4.0));
 	b /= (b.x + b.y + b.z + 1e-4);
 	vec3 c = texture(bark_alb, wp.zy * vec2(tile, tile * 0.5)).rgb * b.x
 		+ texture(bark_alb, wp.xz * tile).rgb * b.y
 		+ texture(bark_alb, wp.xy * vec2(tile, tile * 0.5)).rgb * b.z;
 	float lum = dot(c, vec3(0.333));
-	ALBEDO = c * tint;
+	ALBEDO = clamp(c * tint, vec3(0.0), vec3(1.0));
 	ROUGHNESS = 0.92;
 	float crack = 1.0 - smoothstep(crack_lo, crack_hi, lum);
 	float band = 0.5 + 0.5 * sin(wp.y * 1.4 - TIME * 0.9 + wp.x * 0.6 + wp.z * 0.4);
 	float fade = 1.0 - smoothstep(1.5, 9.0, wp.y) * 0.7;
-	EMISSION = vein_color * crack * vein_strength * (0.3 + 0.7 * band) * fade;
+	EMISSION = clamp(vein_color * crack * vein_strength * (0.3 + 0.7 * band) * fade, vec3(0.0), vec3(1.0));
 }

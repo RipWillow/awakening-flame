@@ -263,7 +263,7 @@ func set_core_glow(k: float) -> void:
 	for fm in _fx_mats:
 		fm.set_shader_parameter("glow", k)
 	for i in _core_mats.size():
-		_core_mats[i].emission_energy_multiplier = _core_base[i] * (1.0 + k * 3.0)
+		_core_mats[i].emission_energy_multiplier = minf(_core_base[i] * (1.0 + k * 3.0), 1.0)
 
 
 func set_downed(on: bool) -> void:

@@ -1,7 +1,7 @@
 shader_type spatial;
 // Shader-animated ambient particles on a MultiMesh of quads (no CPU cost): fireflies, ley motes, spores/dust, embers.
 // Each instance gets a random phase from INSTANCE_CUSTOM (r,g,b,a = phase, speed, size, colour pick).
-render_mode blend_add, unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+render_mode blend_mix, unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 
 uniform int mode = 0; // 0 firefly, 1 ley mote, 2 spore/dust, 3 ember
 uniform vec3 color_a : source_color = vec3(0.65, 1.0, 0.45);
@@ -23,7 +23,7 @@ void vertex() {
 	vec3 off = vec3(0.0);
 	if (mode == 0) {
 		off = vec3(sin(t * 0.7) + sin(t * 1.9) * 0.3, sin(t * 0.5) * 0.5 * range_y, cos(t * 0.6) + cos(t * 1.7) * 0.3) * drift;
-		glow = pow(max(0.0, sin(TIME * (0.8 + c.g) + ph * 3.0)), 6.0) * 0.9 + 0.1;
+		glow = pow(max(0.0001, sin(TIME * (0.8 + c.g) + ph * 3.0)), 6.0) * 0.9 + 0.1;
 	} else if (mode == 1) {
 		float r = fract(TIME * 0.05 * sp + c.r);
 		off = vec3(sin(t) * 0.4, r * range_y, cos(t * 0.8) * 0.4) * drift;
@@ -51,5 +51,7 @@ void vertex() {
 void fragment() {
 	float r = length(UV - 0.5) * 2.0;
 	float a = pow(max(0.0, 1.0 - r), 2.2);
-	ALBEDO = col * a * glow * energy;
+	float g = clamp(glow, 0.0, 1.0);
+	ALBEDO = clamp(col * min(energy, 1.0), vec3(0.0), vec3(1.0));
+	ALPHA = clamp(a * g, 0.0, 1.0);
 }

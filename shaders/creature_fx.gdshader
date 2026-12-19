@@ -42,7 +42,7 @@ void fragment() {
 	vec4 t = texture(albedo_tex, UV) * albedo_color;
 	float lum = dot(t.rgb, vec3(0.3, 0.55, 0.15));
 	vec3 c = mix(t.rgb, tint * (0.35 + lum * 1.3), recolor);
-	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), rim_power);
+	float fres = pow(max(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 0.0001), max(rim_power, 0.01));
 	float band = 0.0;
 	if (bands > 0.0) {
 		band = smoothstep(0.75, 1.0, sin((lp.z * 7.0 + lp.y * 3.0) - TIME * band_speed * 6.0) * 0.5 + 0.5) * bands;
@@ -67,10 +67,10 @@ void fragment() {
 		}
 		e += energy * 3.0 * step(h, dissolve * 1.05 + 0.06);
 	}
-	ALBEDO = c;
+	ALBEDO = clamp(c, vec3(0.0), vec3(1.0));
 	METALLIC = metal;
-	ROUGHNESS = rough * texture(rough_tex, UV).g;
-	EMISSION = e + emis_color;
+	ROUGHNESS = clamp(rough * texture(rough_tex, UV).g, 0.30, 1.0);
+	EMISSION = clamp(e + emis_color, vec3(0.0), vec3(1.0));
 	if (use_normal > 0.5) {
 		NORMAL_MAP = texture(normal_tex, UV).rgb;
 	}

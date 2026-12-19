@@ -43,22 +43,22 @@ void vertex() {
 	vec3 pl = (inverse(MODEL_MATRIX) * vec4(p_dir.x, 0.0, p_dir.y, 0.0)).xyz;
 	VERTEX += pl * p_push;
 	VERTEX.y -= p_push * 0.55;
-	NORMAL = normalize(mix(NORMAL, vec3(0.0, 1.0, 0.0), 0.6));
+	NORMAL = normalize(mix(NORMAL, vec3(0.0, 1.0, 0.0), 0.6) + vec3(0.0, 1e-4, 0.0));
 }
 
 void fragment() {
 	vec3 tip = mix(tip_green, tip_teal, smoothstep(0.6, 0.85, rnd) * 0.8);
-	tip = mix(tip, vec3(0.3, 0.42, 0.16), smoothstep(0.2, 0.0, rnd));
+	tip = mix(tip, vec3(0.3, 0.42, 0.16), (1.0 - smoothstep(0.0, 0.2, rnd)));
 	tip = mix(tip, tip_dry, step(0.9, rnd) * 0.85);
 	tip *= 0.8 + 0.4 * fract(rnd * 17.3);
 	vec3 c = mix(base_color, tip, smoothstep(0.0, 0.9, hgt));
 	c *= 0.9 + 0.15 * (1.0 - abs(UV.x - 0.5) * 2.0);
-	float fres = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 3.0);
-	ALBEDO = c;
+	float fres = pow(max(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 0.0001), 3.0);
+	ALBEDO = clamp(c, vec3(0.0), vec3(1.0));
 	ROUGHNESS = 0.55;
 	SPECULAR = 0.25;
 	BACKLIGHT = c * 0.6 * hgt;
-	EMISSION = sheen * fres * hgt * 0.025;
+	EMISSION = clamp(sheen * fres * hgt * 0.025, vec3(0.0), vec3(1.0));
 	AO = mix(0.35, 1.0, hgt);
 	AO_LIGHT_AFFECT = 0.6;
 }

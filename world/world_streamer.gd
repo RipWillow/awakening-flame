@@ -440,6 +440,7 @@ func _build_chunk(cc: Vector2i, enable_collision: bool) -> int:
 		"tree_mmis": tree_mmis,
 		"instance_count": total_instances,
 	}
+	AdrenoSanitizer.sanitize_tree(root)  # Adreno 640: clamp emissive GLB materials (heroes, props, scatter MultiMeshes)
 	_loaded_chunks[cc] = state
 	_set_chunk_collision_active(cc, enable_collision)
 	chunk_loaded.emit(cc)

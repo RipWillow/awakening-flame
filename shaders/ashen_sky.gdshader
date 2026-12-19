@@ -35,16 +35,16 @@ float vnoise(vec2 p) {
 }
 
 void sky() {
-	vec3 d = normalize(EYEDIR);
+	vec3 d = normalize(EYEDIR + vec3(1e-5));
 	float h = d.y;
-	vec3 sd = normalize(sun_dir);
-	float sa = max(dot(normalize(vec3(d.x, 0.0, d.z)), normalize(vec3(sd.x, 0.0, sd.z))), 0.0);
+	vec3 sd = normalize(sun_dir + vec3(1e-5));
+	float sa = max(dot(normalize(vec3(d.x, 0.0, d.z) + vec3(1e-5, 0.0, 0.0)), normalize(vec3(sd.x, 0.0, sd.z) + vec3(1e-5, 0.0, 0.0))), 0.0);
 	vec3 col = mix(horizon_color, mid_color, smoothstep(0.0, 0.22, h));
 	col = mix(col, top_color, smoothstep(0.18, 0.85, h));
 	// afterglow: warm band hugging the horizon, strongest toward the sun
-	float band = exp(-max(h, 0.0) * 7.0) * (0.25 + 0.75 * pow(sa, 3.0));
+	float band = exp(-max(h, 0.0) * 7.0) * (0.25 + 0.75 * pow(max(sa, 0.0001), 3.0));
 	col += glow_color * band * 0.9 * glow_strength;
-	col += glow_color * pow(max(dot(d, sd), 0.0), 18.0) * 0.6 * glow_strength;
+	col += glow_color * pow(max(dot(d, sd), 0.0001), 18.0) * 0.6 * glow_strength;
 	// stars fade out near the horizon and the glow
 	float s = hash3(floor(d * 260.0));
 	float star_vis = smoothstep(0.12, 0.5, h) * (1.0 - band);
@@ -53,19 +53,19 @@ void sky() {
 		vec2 uv = d.xz / (h + 0.12) * 1.6 + vec2(TIME * 0.004, TIME * 0.0015);
 		float n = vnoise(uv) * 0.55 + vnoise(uv * 2.3 + 3.1) * 0.3 + vnoise(uv * 5.1 + 7.7) * 0.15;
 		float cm = smoothstep(0.5, 0.78, n) * smoothstep(0.0, 0.12, h) * (1.0 - smoothstep(0.55, 0.95, h) * 0.6);
-		float lit = clamp(pow(sa, 2.0) * exp(-h * 3.0) + (n - 0.6) * 0.8, 0.0, 1.0);
+		float lit = clamp(pow(max(sa, 0.0001), 2.0) * exp(-h * 3.0) + (n - 0.6) * 0.8, 0.0, 1.0);
 		vec3 cc = mix(cloud_dark, cloud_lit * glow_strength, lit);
 		col = mix(col, cc, cm * 0.85);
 		star *= 1.0 - cm;
 	}
 	col += star;
-	float m1 = dot(d, normalize(moon1_dir));
-	float m2 = dot(d, normalize(moon2_dir));
+	float m1 = dot(d, normalize(moon1_dir + vec3(1e-5)));
+	float m2 = dot(d, normalize(moon2_dir + vec3(1e-5)));
 	float disc1 = smoothstep(0.99880, 0.99915, m1);
 	col = mix(col, moon1_color * (1.9 + 0.3 * hash3(floor(d * 900.0))), disc1);
-	col += moon1_color * pow(max(m1, 0.0), 160.0) * 0.35;
+	col += moon1_color * pow(max(m1, 0.0001), 160.0) * 0.35;
 	col = mix(col, moon2_color * 1.6, smoothstep(0.99950, 0.99968, m2));
-	col += moon2_color * pow(max(m2, 0.0), 280.0) * 0.25;
+	col += moon2_color * pow(max(m2, 0.0001), 280.0) * 0.25;
 	col = mix(ground_color, col, smoothstep(-0.12, 0.01, h));
-	COLOR = col;
+	COLOR = clamp(col, vec3(0.0), vec3(1.0));
 }

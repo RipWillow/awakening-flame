@@ -40,14 +40,14 @@ void vertex() {
 }
 
 void fragment() {
-	float fres = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 2.0);
+	float fres = pow(max(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 0.0001), 2.0);
 	if (mode == 0) {
 		vec3 s = mix(shell_a, shell_b, fres + 0.3 * sin(rnd * 20.0));
-		ALBEDO = part > 0.5 ? vec3(0.03) : s;
-		ROUGHNESS = 0.25;
+		ALBEDO = clamp(part > 0.5 ? vec3(0.03) : s, vec3(0.0), vec3(1.0));
+		ROUGHNESS = 0.35;
 		METALLIC = 0.4;
 	} else {
-		ALBEDO = wing * (0.8 + 0.4 * rnd);
+		ALBEDO = clamp(wing * (0.8 + 0.4 * rnd), vec3(0.0), vec3(1.0));
 		ROUGHNESS = 0.9;
 		BACKLIGHT = wing * 0.5;
 	}

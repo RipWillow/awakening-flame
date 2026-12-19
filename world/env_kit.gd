@@ -57,7 +57,7 @@ static func m(key: String) -> Material:
 			s.albedo_color = Color(0.3, 0.85, 0.9)
 			s.emission_enabled = true
 			s.emission = Color(0.2, 0.9, 1.0)
-			s.emission_energy_multiplier = 1.6
+			s.emission_energy_multiplier = 1.0
 			_mats[key] = s
 			return s
 		"glow_amber":

@@ -10,5 +10,5 @@ void fragment() {
 	float vein = (1.0 - smoothstep(0.0, 0.045, v));
 	ALBEDO = clamp(bark_color, vec3(0.0), vec3(1.0));
 	ROUGHNESS = 0.9;
-	EMISSION = clamp(vein_color * vein * vein_strength * (0.6 + 0.4 * sin(TIME * 1.3 + UV.y * 6.0)), vec3(0.0), vec3(2.5));
+	EMISSION = clamp(vein_color * vein * vein_strength * (0.6 + 0.4 * sin(TIME * 1.3 + UV.y * 6.0)), vec3(0.0), vec3(1.0));
 }

@@ -47,7 +47,7 @@ void fragment() {
 	col = mix(col, foam_color, shore * 0.52);
 
 	ALBEDO = clamp(col, vec3(0.0), vec3(1.0));
-	ROUGHNESS = clamp(mix(0.25, 0.45, shore), 0.25, 1.0);
+	ROUGHNESS = clamp(mix(0.30, 0.45, shore), 0.30, 1.0);
 	SPECULAR = 0.55;
 	NORMAL_MAP = nrm * 0.5 + 0.5;
 	NORMAL_MAP_DEPTH = 0.35;

@@ -55,8 +55,8 @@ void fragment() {
 	vec3 q = lp * 4.2 + vec3(sin(t * 0.7) * 0.8, -t * 1.1, cos(t * 0.6) * 0.8);
 	float w = fbm(q);
 	float turb = fbm(q + vec3(w * 1.8, -t * 0.5, w * 1.4));
-	float ndv = clamp(abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0, 1.0);
-	float fres = pow(1.0 - ndv, 1.8);
+	float ndv = clamp(abs(dot(normalize(NORMAL + vec3(1e-4)), normalize(VIEW + vec3(1e-4)))), 0.0, 1.0);
+	float fres = pow(max(1.0 - ndv, 0.0001), 1.8);
 	// Hot center + swirling orange filaments + dark smoky rim
 	float heat = clamp(ndv * 0.75 + turb * 0.75 - fres * 0.55, 0.0, 1.0);
 	vec3 col = mix(smoke_color, flame_color * intensity, smoothstep(0.18, 0.62, heat));
@@ -64,6 +64,6 @@ void fragment() {
 	// Bright incandescent filaments licking across the surface
 	float fil = smoothstep(0.62, 0.85, turb) * (0.4 + 0.6 * ndv);
 	col += flame_color * fil * intensity * 0.7;
-	ALBEDO = col;
+	ALBEDO = clamp(col, vec3(0.0), vec3(1.0));
 	ALPHA = clamp((smoothstep(0.08, 0.45, heat) + fres * 0.35) * alpha_boost, 0.0, 1.0);
 }

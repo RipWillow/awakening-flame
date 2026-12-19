@@ -32,5 +32,5 @@ void fragment() {
 	ALBEDO = clamp(c, vec3(0.0), vec3(1.0));
 	ROUGHNESS = 0.95;
 	float v = abs(vnoise(p * 0.07 + 3.0) - 0.5);
-	EMISSION = clamp(vein_color * (1.0 - smoothstep(0.0, 0.018, v)) * vein_strength * (0.7 + 0.3 * sin(TIME * 1.5 + p.y * 0.2)), vec3(0.0), vec3(2.5));
+	EMISSION = clamp(vein_color * (1.0 - smoothstep(0.0, 0.018, v)) * vein_strength * (0.7 + 0.3 * sin(TIME * 1.5 + p.y * 0.2)), vec3(0.0), vec3(1.0));
 }

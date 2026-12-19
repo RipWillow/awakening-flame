@@ -14,5 +14,5 @@ void fragment() {
 	float n = noise(vec2(UV.x * 6.0, UV.y * 2.0 - TIME * 0.05)) * 0.6 + noise(vec2(UV.x * 23.0 + TIME * 0.1, UV.y * 9.0)) * 0.4;
 	float fres = abs(dot(NORMAL, VIEW));
 	float near = smoothstep(1.5, 6.0, length(VERTEX));
-	ALBEDO = color * intensity * edge * len * (0.5 + n) * fres * near;
+	ALBEDO = clamp(color * intensity * edge * len * (0.5 + n) * fres * near, vec3(0.0), vec3(1.0));
 }

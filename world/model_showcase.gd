@@ -122,7 +122,7 @@ func _init_shared_props() -> void:
 	_orb_mat.albedo_color = Color(1.0, 0.82, 0.48)
 	_orb_mat.emission_enabled = true
 	_orb_mat.emission = Color(1.0, 0.72, 0.34)
-	_orb_mat.emission_energy_multiplier = 1.65
+	_orb_mat.emission_energy_multiplier = 1.0
 	_orb_mat.roughness = 0.35
 
 	_post_mesh = CylinderMesh.new()
@@ -164,6 +164,7 @@ func _place_next_model() -> void:
 	if _build_idx >= _models.size():
 		_building = false
 		_built = true
+		AdrenoSanitizer.sanitize_tree(_build_root)
 		return
 	var entry: Dictionary = _models[_build_idx]
 	_build_idx += 1
@@ -217,6 +218,7 @@ func _place_next_model() -> void:
 	var ground_y := _terrain.height_at(wx, wz) if _terrain != null else 0.0
 	node.position = Vector3(wx, ground_y - min_y, wz)
 	_build_root.add_child(node)
+	AdrenoSanitizer.sanitize_tree(node)  # Adreno 640: clamp emissive GLB materials (glowing ground roots, fungi, ley etches...)
 
 	var vis_end := 140.0 if is_large else 90.0
 	_configure_showcase_meshes(node, vis_end)
@@ -244,6 +246,7 @@ func _place_next_model() -> void:
 	if _build_idx >= _models.size():
 		_building = false
 		_built = true
+		AdrenoSanitizer.sanitize_tree(_build_root)
 
 
 func _advance_row() -> void:

@@ -50,7 +50,7 @@ void vertex() {
 
 void fragment() {
 	vec2 p = wpos.xz;
-	vec2 suv = (p - splat_rect.xy) / splat_rect.zw;
+	vec2 suv = (p - splat_rect.xy) / vec2(abs(splat_rect.z) < 1e-4 ? 1.0 : splat_rect.z, abs(splat_rect.w) < 1e-4 ? 1.0 : splat_rect.w);
 	vec4 m_splat = texture(splat, clamp(suv, vec2(0.002), vec2(0.998)));
 	// Smoothly transition from baked corridor splat to procedural open-world biome weights outside splat_rect
 	float in_x = smoothstep(-0.08, 0.04, suv.x) * (1.0 - smoothstep(0.96, 1.08, suv.x));
@@ -162,12 +162,12 @@ void fragment() {
 		}
 	}
 	ALBEDO = clamp(c, vec3(0.0), vec3(1.0));
-	ROUGHNESS = clamp(rough, 0.25, 1.0);
+	ROUGHNESS = clamp(rough, 0.30, 1.0);
 	SPECULAR = mix(0.4, 0.5, max(puddle, bank_wet * 0.7));
 	NORMAL_MAP = nn;
 	NORMAL_MAP_DEPTH = 1.2;
 	float v = abs(vnoise(p * 0.07 + 3.0) - 0.5);
 	float v2 = abs(vnoise(p * 0.23 + 17.0) - 0.5);
 	float vein = (1.0 - smoothstep(0.0, 0.016, v)) + (1.0 - smoothstep(0.0, 0.01, v2)) * 0.5 * (w.y + moss);
-	EMISSION = clamp(vein_color * vein * vein_strength * (w.x + w.y) * (1.0 - puddle) * (1.0 - submerge) * (0.7 + 0.3 * sin(TIME * 1.5 + p.y * 0.2)), vec3(0.0), vec3(2.5));
+	EMISSION = clamp(vein_color * vein * vein_strength * (w.x + w.y) * (1.0 - puddle) * (1.0 - submerge) * (0.7 + 0.3 * sin(TIME * 1.5 + p.y * 0.2)), vec3(0.0), vec3(1.0));
 }

@@ -413,7 +413,7 @@ func _build_jump_spots() -> void:
 	prism.height = 0.45
 	prism.radial_segments = 4
 	sm.mesh = prism
-	sm.material_override = mat("ember_shard", Color(1.0, 0.5, 0.15), 0.3, Color(1.0, 0.45, 0.1), 2.2)
+	sm.material_override = mat("ember_shard", Color(1.0, 0.5, 0.15), 0.35, Color(1.0, 0.45, 0.1), 1.0)
 	_shard.add_child(sm)
 	var sm2 := MeshInstance3D.new()
 	sm2.mesh = prism
@@ -1029,10 +1029,10 @@ func _build_wildlife() -> void:
 	antler.albedo_color = Color(0.55, 0.95, 0.9)
 	antler.emission_enabled = true
 	antler.emission = Color(0.25, 1.0, 0.9)
-	antler.emission_energy_multiplier = 2.2
+	antler.emission_energy_multiplier = 1.0
 	var sheen := ShaderMaterial.new()
 	var sh := Shader.new()
-	sh.code = "shader_type spatial;\nrender_mode blend_add, unshaded, cull_back;\nuniform vec3 col : source_color = vec3(0.2, 0.8, 0.75);\nvoid fragment() { float f = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0); ALBEDO = col * f * (0.7 + 0.3 * sin(TIME * 2.0)); }"
+	sh.code = "shader_type spatial;\nrender_mode blend_mix, unshaded, cull_back;\nuniform vec3 col : source_color = vec3(0.2, 0.8, 0.75);\nvoid fragment() { float f = pow(max(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 0.0001), 3.0); ALBEDO = clamp(col, vec3(0.0), vec3(1.0)); ALPHA = clamp(f * (0.7 + 0.3 * sin(TIME * 2.0)), 0.0, 1.0); }"
 	sheen.shader = sh
 	var herds := [Vector3(14, 0, -30), Vector3(-14, 0, -74), Vector3(13, 0, -128), Vector3(-13, 0, -150)]
 	var n := 0
@@ -1260,7 +1260,7 @@ func _build_wave3_wave4_props() -> void:
 
 
 func _build_ley_veins() -> void:
-	_vein_mat = mat("vein", Color(0.15, 0.6, 0.6), 0.5, Color(0.2, 0.95, 0.9), 1.4)
+	_vein_mat = mat("vein", Color(0.15, 0.6, 0.6), 0.5, Color(0.2, 0.95, 0.9), 1.0)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 99
 	var p := Vector3(-14, 0, -50)
@@ -1480,7 +1480,7 @@ func _on_circle() -> void:
 	if not ok:
 		return
 	if _ember_light:
-		_ember_light.light_energy = 6.0
+		_ember_light.light_energy = 2.0
 	camera_rig.shake(0.35)
 	ok = await Dialogue.play("ch1_whisper")
 	if not ok:
@@ -1687,8 +1687,8 @@ func _process(delta: float) -> void:
 		surge_spiking = cycle < 2.9
 		var flick := 0.75 + 0.25 * sin(_surge_t * 37.0)
 		_cage_mat.albedo_color.a = (0.38 * flick) if surge_spiking else 0.07
-		_surge_light.light_energy = (3.2 * flick) if surge_spiking else 0.5
-		_crystal_mat.emission_energy_multiplier = (2.2 * flick) if surge_spiking else 0.6
+		_surge_light.light_energy = (2.0 * flick) if surge_spiking else 0.5
+		_crystal_mat.emission_energy_multiplier = (1.0 * flick) if surge_spiking else 0.6
 		for a in _arcs:
 			a.visible = surge_spiking and randf() < 0.8
 	else:
@@ -1696,7 +1696,8 @@ func _process(delta: float) -> void:
 	if _ember_light != null:
 		_ember_light.light_energy = lerpf(_ember_light.light_energy, 1.1 + 0.35 * sin(_time * 9.0) * sin(_time * 3.7), 0.08)
 	if _vein_mat != null:
-		_vein_mat.emission_energy_multiplier = 1.2 + 0.6 * sin(_time * 2.0)
+		# Small pulsing ground ley veins: peak emission stays <= 1.0 (Adreno 640 rainbow-corruption guard)
+		_vein_mat.emission_energy_multiplier = 0.7 + 0.3 * sin(_time * 2.0)
 
 
 # =====================================================================
@@ -1748,13 +1749,13 @@ func debug_playthrough() -> void:
 func _crystal_cluster(p: Vector3, rng: RandomNumberGenerator, size: float = 0.7) -> void:
 	var cm := StandardMaterial3D.new()
 	cm.albedo_color = Color(0.55, 0.85, 1.0)
-	cm.roughness = 0.08
+	cm.roughness = 0.35
 	cm.metallic = 0.1
 	cm.rim_enabled = true
 	cm.rim = 0.8
 	cm.emission_enabled = true
 	cm.emission = Color(0.25, 0.8, 1.0)
-	cm.emission_energy_multiplier = 1.6
+	cm.emission_energy_multiplier = 1.0
 	for i in rng.randi_range(4, 7):
 		var cyl := CylinderMesh.new()
 		var h := rng.randf_range(0.25, 0.9) * size

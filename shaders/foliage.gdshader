@@ -43,14 +43,14 @@ void fragment() {
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}
-	NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, normal_up));
+	NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, normal_up) + vec3(0.0, 1e-4, 0.0));
 	vec3 d = texture(detail, wp.xz * detail_tile + wp.y * 0.3).rgb;
 	vec3 c = mix(base_color, tip_color, h);
 	c *= 1.0 + (rnd - 0.5) * variation * 2.0;
 	c *= 0.55 + 0.9 * dot(d, vec3(0.333));
-	float fres = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 3.0);
-	ALBEDO = c;
+	float fres = pow(max(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 0.0001), 3.0);
+	ALBEDO = clamp(c, vec3(0.0), vec3(1.0));
 	ROUGHNESS = 0.85;
 	SPECULAR = 0.12;
-	EMISSION = mix(shimmer_color, shimmer_color.bgr, rnd) * fres * shimmer * (0.4 + h);
+	EMISSION = clamp(mix(shimmer_color, shimmer_color.bgr, rnd) * fres * shimmer * (0.4 + h), vec3(0.0), vec3(1.0));
 }

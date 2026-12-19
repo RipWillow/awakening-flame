@@ -65,6 +65,8 @@ func _complete_chapter_setup() -> void:
 	restore_state()
 	Dialogue.line_shown.connect(_on_dialogue_line)
 	UI.set_hud_visible(true)
+	# Adreno 640: clamp emissive / glossy / additive materials on the built chapter (incl. player & beacon)
+	AdrenoSanitizer.sanitize_tree(self)
 	level_ready = true
 	level_built.emit()
 	call_deferred("begin")
@@ -181,12 +183,12 @@ func mat(key: String, col: Color, rough: float = 0.9, emis: Color = Color.BLACK,
 		return _mat_cache[key]
 	var m := StandardMaterial3D.new()
 	m.albedo_color = col
-	m.roughness = rough
+	m.roughness = maxf(rough, AdrenoSanitizer.MIN_ROUGHNESS)
 	m.metallic = metal
 	if emis_e > 0.0:
 		m.emission_enabled = true
 		m.emission = emis
-		m.emission_energy_multiplier = emis_e
+		m.emission_energy_multiplier = AdrenoSanitizer.clamp_emission(emis_e)
 	if col.a < 0.99:
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_mat_cache[key] = m
@@ -476,6 +478,7 @@ func add_prop(path: String, pos: Vector3, scl: float = 1.0, rot_y: float = 0.0, 
 	if override != null:
 		for mi in n.find_children("*", "MeshInstance3D", true, false):
 			(mi as MeshInstance3D).material_override = override
+	AdrenoSanitizer.sanitize_tree(n)
 	if collide_r > 0.0:
 		var sb := StaticBody3D.new()
 		sb.collision_layer = Actor.LAYER_WORLD

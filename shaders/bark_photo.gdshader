@@ -19,7 +19,7 @@ void vertex() {
 void fragment() {
 	vec3 a = texture(albedo_tex, UV).rgb;
 	float lum = dot(a, vec3(0.3, 0.55, 0.15));
-	ALBEDO = a * tint;
+	ALBEDO = clamp(a * tint, vec3(0.0), vec3(1.0));
 	ROUGHNESS = 0.86;
 	SPECULAR = 0.32;
 	if (use_normal) {
@@ -33,5 +33,5 @@ void fragment() {
 	float lowfade = 1.0 - smoothstep(0.4, 9.5, wp.y);
 	float alt_mix = smoothstep(0.65, 0.95, sin(wp.x * 0.19 + wp.z * 0.23) * 0.5 + 0.5);
 	vec3 vc = mix(vein_color, vein_alt, alt_mix * 0.45);
-	EMISSION = vc * crack * vein_strength * (0.25 + 0.75 * fine_band) * (0.30 + 0.70 * lowfade);
+	EMISSION = clamp(vc * crack * vein_strength * (0.25 + 0.75 * fine_band) * (0.30 + 0.70 * lowfade), vec3(0.0), vec3(1.0));
 }

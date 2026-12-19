@@ -27,8 +27,8 @@ void vertex() {
 
 void fragment() {
 	float facing = clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
-	float rim = pow(1.0 - facing, 2.0);
-	float body = pow(facing, 3.0);
+	float rim = pow(max(1.0 - facing, 0.0001), 2.0);
+	float body = pow(max(facing, 0.0001), 3.0);
 	float along = lp.z; // glTF +Z = head
 	float pulse = smoothstep(0.7, 1.0, sin(along * 9.0 + TIME * 14.0) * 0.5 + 0.5);
 	float n = noise(lp * 14.0 + vec3(0.0, 0.0, TIME * 3.0));
@@ -40,6 +40,6 @@ void fragment() {
 	if (d < dissolve * 1.1) {
 		discard;
 	}
-	c += energy * 4.0 * smoothstep(dissolve * 1.1 + 0.08, dissolve * 1.1, d) * step(0.001, dissolve);
-	ALBEDO = c * alpha;
+	c += energy * 4.0 * (1.0 - smoothstep(dissolve * 1.1, dissolve * 1.1 + 0.08, d)) * step(0.001, dissolve);
+	ALBEDO = clamp(c * alpha, vec3(0.0), vec3(1.0));
 }

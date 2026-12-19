@@ -66,9 +66,9 @@ float fbm4(vec2 p) {
 }
 
 void sky() {
-	vec3 d = normalize(EYEDIR);
+	vec3 d = normalize(EYEDIR + vec3(1e-5));
 	float h = d.y;
-	vec3 sd = normalize(sun_dir);
+	vec3 sd = normalize(sun_dir + vec3(1e-5));
 	vec2 d_xz = normalize(vec2(d.x, d.z) + vec2(1e-5, 0.0));
 	vec2 s_xz = normalize(vec2(sd.x, sd.z) + vec2(1e-5, 0.0));
 	float sa = max(dot(d_xz, s_xz), 0.0);
@@ -87,10 +87,10 @@ void sky() {
 	col = mix(col, rose_glow * 0.55 + mid_color * 0.45, mauve_band * 0.35);
 
 	// Warm burnt-amber / rose-gold horizon afterglow around the set sun
-	float band = exp(-max(h, 0.0) * 6.5) * (0.28 + 0.72 * pow(sa, 2.5));
+	float band = exp(-max(h, 0.0) * 6.5) * (0.28 + 0.72 * pow(max(sa, 0.0001), 2.5));
 	vec3 sunset_hue = mix(rose_glow, glow_color, smoothstep(0.2, 0.9, sa));
 	col += sunset_hue * band * 0.95 * glow_strength;
-	col += glow_color * pow(max(dot(d, sd), 0.0), 14.0) * 0.55 * glow_strength;
+	col += glow_color * pow(max(dot(d, sd), 0.0001), 14.0) * 0.55 * glow_strength;
 
 	// Subtle twilight stars near the zenith
 	float s = hash3(floor(d * 270.0));
@@ -111,7 +111,7 @@ void sky() {
 		float w_cir = vnoise(uv_cir * 1.8 + vec2(2.1, 4.7));
 		float n_cir = fbm3(uv_cir + vec2(w_cir * 0.65, -w_cir * 0.35));
 		float m_cir = smoothstep(0.52, 0.80, n_cir) * hor_fade * (1.0 - smoothstep(0.75, 0.98, h_cl) * 0.25) * 0.45;
-		vec3 c_cir = mix(cloud_mid * 1.15, mix(rose_glow, cloud_lit, 0.6) * glow_strength, clamp(pow(sa, 1.6) * 0.7 + 0.2, 0.0, 1.0));
+		vec3 c_cir = mix(cloud_mid * 1.15, mix(rose_glow, cloud_lit, 0.6) * glow_strength, clamp(pow(max(sa, 0.0001), 1.6) * 0.7 + 0.2, 0.0, 1.0));
 		col = mix(col, c_cir, m_cir);
 		cloud_occ = max(cloud_occ, m_cir * 0.7);
 
@@ -123,7 +123,7 @@ void sky() {
 		float n_sun = fbm3(uv_mid - s_xz * 0.14 + (warp - 0.5) * 0.75);
 		float m_mid = smoothstep(0.46, 0.74, n_mid) * hor_fade * zen_fade;
 		float edge_lit = clamp((n_mid - n_sun) * 2.6 + 0.45, 0.0, 1.0);
-		float sun_wash = clamp(pow(sa, 1.8) * exp(-h_cl * 2.2) * 1.15 + edge_lit * 0.45, 0.0, 1.0);
+		float sun_wash = clamp(pow(max(sa, 0.0001), 1.8) * exp(-h_cl * 2.2) * 1.15 + edge_lit * 0.45, 0.0, 1.0);
 		vec3 c_mid = mix(cloud_dark, cloud_mid, smoothstep(0.46, 0.68, n_mid));
 		c_mid = mix(c_mid, mix(rose_glow, cloud_lit, 0.72) * glow_strength, sun_wash * 0.85);
 		// Soft painterly horizon haze blend on distant clouds
@@ -135,7 +135,7 @@ void sky() {
 		vec2 uv_low = dome * 1.75 + vec2(t * 0.018, t * 0.007);
 		float n_low = fbm3(uv_low + vec2(warp.y * 0.4, -warp.x * 0.4));
 		float m_low = smoothstep(0.56, 0.82, n_low) * smoothstep(0.01, 0.10, h_cl) * (1.0 - smoothstep(0.18, 0.48, h_cl));
-		vec3 c_low = mix(cloud_dark * 1.05, cloud_lit * 1.08 * glow_strength, clamp(pow(sa, 1.5) * 0.85 + 0.25, 0.0, 1.0));
+		vec3 c_low = mix(cloud_dark * 1.05, cloud_lit * 1.08 * glow_strength, clamp(pow(max(sa, 0.0001), 1.5) * 0.85 + 0.25, 0.0, 1.0));
 		col = mix(col, c_low, m_low * 0.62);
 		cloud_occ = max(cloud_occ, m_low * 0.65);
 	}
@@ -143,14 +143,14 @@ void sky() {
 	col += star * (1.0 - clamp(cloud_occ, 0.0, 1.0));
 
 	// Twin moons of Aetherreach
-	float m1 = dot(d, normalize(moon1_dir));
-	float m2 = dot(d, normalize(moon2_dir));
+	float m1 = dot(d, normalize(moon1_dir + vec3(1e-5)));
+	float m2 = dot(d, normalize(moon2_dir + vec3(1e-5)));
 	float disc1 = smoothstep(0.99880, 0.99915, m1);
 	col = mix(col, moon1_color * (1.9 + 0.3 * hash3(floor(d * 900.0))), disc1 * (1.0 - cloud_occ * 0.65));
-	col += moon1_color * pow(max(m1, 0.0), 140.0) * 0.38;
+	col += moon1_color * pow(max(m1, 0.0001), 140.0) * 0.38;
 	col = mix(col, moon2_color * 1.6, smoothstep(0.99950, 0.99968, m2) * (1.0 - cloud_occ * 0.65));
-	col += moon2_color * pow(max(m2, 0.0), 260.0) * 0.26;
+	col += moon2_color * pow(max(m2, 0.0001), 260.0) * 0.26;
 
 	col = mix(ground_color, col, smoothstep(-0.12, 0.01, h));
-	COLOR = col;
+	COLOR = clamp(col, vec3(0.0), vec3(1.0));
 }
