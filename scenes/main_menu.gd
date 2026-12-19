@@ -13,6 +13,9 @@ func _ready() -> void:
 	elif "--touchtest" in OS.get_cmdline_user_args():
 		var tt: Node = (load("res://tools/touch_test.gd") as Script).new()
 		get_tree().root.add_child.call_deferred(tt)
+	elif "--colcheck" in OS.get_cmdline_user_args():
+		var cc: Node = (load("res://tools/check_collisions.gd") as Script).new()
+		get_tree().root.add_child.call_deferred(cc)
 	elif "--shot" in OS.get_cmdline_user_args():
 		var sh: Node = (load("res://tools/shot_game.gd") as Script).new()
 		get_tree().root.add_child.call_deferred(sh)

@@ -221,7 +221,30 @@ func add_cyl(pos: Vector3, r: float, h: float, m: Material, collide: bool = true
 
 
 ## A gentle, walkable rise in the ground (truncated cone with convex collision; side slope stays well under 45 deg).
+## Registered mounds [center, base radius, height, top radius] for ground_height().
+var mounds: Array = []
+
+
+## Height of the walkable ground (flat y=0 plus any mound surface) at world (x, z).
+func ground_height(x: float, z: float) -> float:
+	var y := 0.0
+	for m in mounds:
+		var c: Vector3 = m[0]
+		var r: float = m[1]
+		var h: float = m[2]
+		var top_r: float = m[3]
+		var d := Vector2(x - c.x, z - c.z).length()
+		var my := h - 0.02
+		if d <= top_r:
+			y = maxf(y, my)
+		elif d < r:
+			y = maxf(y, lerpf(my, -0.05, (d - top_r) / (r - top_r)))
+	y = maxf(y, 0.0)
+	return y
+
+
 func add_mound(pos: Vector3, r: float, h: float, m: Material, top_r: float = -1.0) -> MeshInstance3D:
+	mounds.append([pos, r, h, r * 0.55 if top_r < 0.0 else top_r])
 	var mi := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
 	cm.bottom_radius = r
@@ -231,7 +254,7 @@ func add_mound(pos: Vector3, r: float, h: float, m: Material, top_r: float = -1.
 	cm.rings = 1
 	mi.mesh = cm
 	mi.material_override = m
-	mi.position = pos + Vector3(0, h * 0.5 - 0.02, 0)
+	mi.position = pos + Vector3(0, h * 0.5 - 0.05, 0)
 	add_child(mi)
 	_static_for(mi, cm.create_convex_shape())
 	return mi
@@ -275,6 +298,138 @@ func add_beam(a: Vector3, b: Vector3, thickness: float, m: Material) -> MeshInst
 	if absf((b - a).normalized().dot(Vector3.UP)) < 0.99:
 		mi.look_at(b, Vector3.UP)
 	return mi
+
+
+# ------------------------------------------------------------------
+# Milestone D: mesh-fitted collision helpers.
+# Every solid prop gets a collider generated from its own mesh vertices, baked into world units
+# (collider holders stay unscaled), so collision follows the rendered geometry and its transform.
+# ------------------------------------------------------------------
+var _mesh_pts_cache: Dictionary = {}
+var _hull_cache: Dictionary = {}
+## Records for tools/check_collisions.gd: {kind, body, shapes:[{cs, kind}], vis:[AABB], ...}
+var collision_records: Array = []
+
+
+## Mesh parts with baked vertices: [{mesh, xf, pts: PackedVector3Array (model space), aabb}]
+func mesh_parts_pts(path: String) -> Array:
+	if _mesh_pts_cache.has(path):
+		return _mesh_pts_cache[path]
+	var out: Array = []
+	for part in ENV.parts(path):
+		var mesh: Mesh = part["mesh"]
+		var xf: Transform3D = part["xf"]
+		var pts := PackedVector3Array()
+		for si in mesh.get_surface_count():
+			for v in mesh.surface_get_arrays(si)[Mesh.ARRAY_VERTEX]:
+				pts.append(xf * v)
+		out.append({"mesh": mesh, "xf": xf, "pts": pts, "aabb": part["aabb"]})
+	_mesh_pts_cache[path] = out
+	return out
+
+
+func _hull_indices(key: String, pts: PackedVector3Array) -> PackedInt32Array:
+	if _hull_cache.has(key):
+		return _hull_cache[key]
+	# unique-ish subset to keep hulls cheap
+	var idx := PackedInt32Array()
+	var hull := ConvexPolygonShape3D.new()
+	hull.points = pts
+	var hp := hull.points
+	var lookup := {}
+	for i in pts.size():
+		lookup[pts[i].snapped(Vector3.ONE * 0.0005)] = i
+	for p in hp:
+		var k := p.snapped(Vector3.ONE * 0.0005)
+		if lookup.has(k):
+			idx.append(lookup[k])
+	_hull_cache[key] = idx
+	return idx
+
+
+func new_world_body(body_name: String) -> StaticBody3D:
+	var sb := StaticBody3D.new()
+	sb.name = body_name
+	sb.collision_layer = Actor.LAYER_WORLD
+	sb.collision_mask = 0
+	add_child(sb)
+	return sb
+
+
+## Add a convex collider for mesh part `part` (or all parts if part < 0) of `path`, placed by `xf`.
+## Returns the CollisionShape3D. Holder is unscaled; the instance transform is baked into the points.
+func add_convex_part(body: StaticBody3D, path: String, part: int, xf: Transform3D) -> CollisionShape3D:
+	var parts := mesh_parts_pts(path)
+	var src := PackedVector3Array()
+	var key := path + "#" + str(part)
+	if part < 0:
+		for p in parts:
+			src.append_array(p["pts"])
+	else:
+		src = parts[part]["pts"]
+	var pts := PackedVector3Array()
+	for v in src:
+		pts.append(xf * v)
+	var sh := ConvexPolygonShape3D.new()
+	sh.points = pts
+	var cs := CollisionShape3D.new()
+	cs.shape = sh
+	body.add_child(cs)
+	return cs
+
+
+## World AABB of mesh part(s) of `path` placed by xf.
+func placed_aabb(path: String, part: int, xf: Transform3D) -> AABB:
+	var parts := mesh_parts_pts(path)
+	var first := true
+	var out := AABB()
+	for i in parts.size():
+		if part >= 0 and i != part:
+			continue
+		var ab: AABB = xf * (parts[i]["aabb"] as AABB)
+		if first:
+			out = ab
+			first = false
+		else:
+			out = out.merge(ab)
+	return out
+
+
+## Tight world AABB of the actual vertices of mesh part `part` placed by `xf` (the transformed local
+## AABB is looser for rotated meshes, so collider checks use this).
+func placed_tight_aabb(path: String, part: int, xf: Transform3D) -> AABB:
+	var parts := mesh_parts_pts(path)
+	var first := true
+	var out := AABB()
+	for i in parts.size():
+		if part >= 0 and i != part:
+			continue
+		for v in (parts[i]["pts"] as PackedVector3Array):
+			var w: Vector3 = xf * v
+			if first:
+				out = AABB(w, Vector3.ZERO)
+				first = false
+			else:
+				out = out.expand(w)
+	return out
+
+
+## Flat standing pad (box) so rounded rock tops give a stable, predictable standing height.
+func add_pad(body: StaticBody3D, center: Vector3, size: Vector3, yaw: float = 0.0) -> CollisionShape3D:
+	var sh := BoxShape3D.new()
+	sh.size = size
+	var cs := CollisionShape3D.new()
+	cs.shape = sh
+	cs.position = center
+	cs.rotation.y = yaw
+	body.add_child(cs)
+	return cs
+
+
+func record_collision(kind: String, body: StaticBody3D, vis: Array, extra: Dictionary = {}) -> void:
+	var rec := {"kind": kind, "body": body, "vis": vis}
+	rec.merge(extra)
+	collision_records.append(rec)
 
 
 func add_prop(path: String, pos: Vector3, scl: float = 1.0, rot_y: float = 0.0, collide_r: float = 0.0, collide_h: float = 2.0, override: Material = null) -> Node3D:
@@ -345,6 +500,15 @@ func add_embers(pos: Vector3, extents: Vector3, col: Color, amount: int = 24) ->
 ## Trees (Quaternius CC0 models, glowing triplanar bark) drawn as chunked MultiMeshes + one collision body.
 ## points: Array of Vector4(x, z, scale, yaw). canopy_col is kept for API compatibility.
 ## Realistic CC0 trees (Poly Haven via assets_lib + tools/blender/tree_cards.py): [name, weight, min height, max height].
+## Per-species trunk colliders: Array of Vector3(local x, local z, radius) in native model units.
+const TREE_TRUNKS := {
+	"tree_small_02": [Vector3(0.08, 0.02, 0.14)],
+	"jacaranda_tree": [Vector3(0.15, 0.02, 0.66)],
+	"fir_sapling": [Vector3(-1.07, -0.02, 0.09), Vector3(-0.05, -0.02, 0.10), Vector3(0.95, -0.03, 0.09)],
+	"island_tree_02": [Vector3(-0.05, 0.23, 0.36)],
+}
+## Lowest vertex of each species (native units); subtracted so trunks sit on the ground.
+const TREE_BASE_Y := {"jacaranda_tree": 0.266, "fir_sapling": -0.037}
 const R_TREES := [["tree_small_02", 5, 8.0, 11.5], ["jacaranda_tree", 3, 11.0, 14.5], ["fir_sapling", 2, 4.2, 6.2], ["island_tree_02", 1, 5.5, 7.0]]
 
 
@@ -375,16 +539,31 @@ func add_forest(points: Array, _canopy_col: Color = Color.BLACK) -> void:
 		var info := TreeKit.load_tree(v[0])
 		var target := lerpf(v[2], v[3], clampf((pt.z - 0.7) / 0.65, 0.0, 1.0)) * (0.92 + float(hv % 9) * 0.02)
 		var k := target / maxf(float(info["h"]), 0.1)
+		# towering giants (pt.z >= 1.35 requested scale): actually draw them bigger
+		if pt.z > 1.35:
+			k *= 1.0 + (pt.z - 1.35) * 0.75
+		var gy := ground_height(pt.x, pt.y)
+		var base_off: float = float(TREE_BASE_Y.get(v[0], 0.0))
+		var ty := gy - 0.05 - base_off * k
 		if not groups.has(v[0]):
 			groups[v[0]] = []
-		groups[v[0]].append(Transform3D(Basis(Vector3.UP, pt.w).scaled(Vector3(k, k, k)), Vector3(pt.x, -0.05, pt.y)))
-		var cs := CollisionShape3D.new()
-		var sh := CylinderShape3D.new()
-		sh.radius = 0.35 * pt.z
-		sh.height = 6.0 * pt.z
-		cs.shape = sh
-		cs.position = Vector3(pt.x, 3.0 * pt.z, pt.y)
-		body.add_child(cs)
+		groups[v[0]].append(Transform3D(Basis(Vector3.UP, pt.w).scaled(Vector3(k, k, k)), Vector3(pt.x, ty, pt.y)))
+		# trunk collider sized from the drawn scale k and the species trunk radius
+		var trunks: Array = TREE_TRUNKS.get(v[0], [Vector3(0, 0, 0.2)])
+		var trunk_cs: Array = []
+		for tr in trunks:
+			var tv: Vector3 = tr
+			var off := Vector3(tv.x, 0, tv.y).rotated(Vector3.UP, pt.w) * k
+			var cs := CollisionShape3D.new()
+			var sh := CylinderShape3D.new()
+			sh.radius = maxf(0.16, tv.z * k)
+			sh.height = 4.0
+			cs.shape = sh
+			cs.position = Vector3(pt.x + off.x, gy + 2.0 - 0.05, pt.y + off.z)
+			body.add_child(cs)
+			trunk_cs.append(cs)
+		collision_records.append({"kind": "tree", "body": body, "shapes": trunk_cs, "species": v[0], "k": k,
+			"trunks": trunks, "pos": Vector3(pt.x, gy, pt.y), "yaw": pt.w, "base_y": ty})
 	for tname in groups:
 		TreeKit.scatter(self, tname, groups[tname])
 

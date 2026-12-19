@@ -120,6 +120,7 @@ static func scatter(parent: Node3D, tname: String, xforms: Array, chunk: float =
 				mm.set_instance_transform(j, t)
 			var mmi := MultiMeshInstance3D.new()
 			mmi.multimesh = mm
+			mmi.set_meta("xforms", list.duplicate())  # world-space instance transforms
 			mmi.material_override = L[1]
 			mmi.position = center
 			mmi.visibility_range_begin = L[2]

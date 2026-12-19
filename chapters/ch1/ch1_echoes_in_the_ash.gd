@@ -45,6 +45,13 @@ var _zap_count: int = 0
 const LEDGE_ZONE := Vector3(-17, 0, -26)
 const JUMP_ZONES := [[Vector3(-17, 0, -26), 7.0], [Vector3(-6.5, 0, -12), 3.5], [Vector3(-6.5, 0, -112), 3.5], [Vector3(6.5, 0, -138), 3.0]]
 const SHARD_POS := Vector3(-18, 2.4, -28)
+## Standing height of the Ember Shard platform (step3 outcrop top); set by _build_jump_spots.
+var shard_top: float = 2.97
+var ledge_tops: Array = []
+
+
+func shard_pos() -> Vector3:
+	return Vector3(SHARD_POS.x, shard_top, SHARD_POS.z)
 var _shard: Node3D = null
 var _shard_light: OmniLight3D = null
 
@@ -88,6 +95,7 @@ func build_level() -> void:
 	_build_jump_spots()
 	_build_stream()
 	_build_forest_and_props()
+	_flush_rock_parts()
 	_build_ground_cover()
 	_build_ruins()
 	_build_wildlife()
@@ -188,33 +196,61 @@ func _bake_splat() -> ImageTexture:
 
 
 func _build_jump_spots() -> void:
-	var rock := ENV.m("rock")
 	var c := LEDGE_ZONE
-	# Organic raised rocky outcrop + stacked boulders (replaces the old square platform; invisible step colliders keep climbable heights)
-	add_mound(c + Vector3(-0.6, 0.0, -1.5), 7.6, 0.95, terrain_mat)
-	var step1 := add_box(c + Vector3(4.6, 0.4, 0.6), Vector3(2.1, 0.8, 2.1), rock, true, 0.15)
-	step1.visible = false
-	var step2 := add_box(c + Vector3(2.6, 0.8, -0.8), Vector3(2.1, 1.6, 2.1), rock, true, -0.1)
-	step2.visible = false
-	var step3 := add_box(c + Vector3(-1.0, 1.2, -2.0), Vector3(4.3, 2.4, 4.3), rock, true, 0.05)
-	step3.visible = false
-	var step4 := add_box(c + Vector3(-3.4, 2.0, -3.6), Vector3(2.2, 4.0, 2.4), rock, true, 0.3)
-	step4.visible = false
-	var outcrop_xforms: Array = [
-		Transform3D(Basis(Vector3.UP, 0.35).scaled(Vector3(1.38, 1.02, 1.38)), c + Vector3(-1.0, 0.0, -2.0)),
-		Transform3D(Basis(Vector3.UP, 2.10).scaled(Vector3(0.95, 1.38, 0.95)), c + Vector3(-3.4, 0.0, -3.5)),
+	# Organic raised rocky outcrop + stacked boulders. Every rock gets a convex collider baked from its own
+	# mesh vertices plus a flat standing pad at its measured top, so collision matches the rendered rock.
+	# (The old raised mound buried the boulder bases, so the outcrop now sits straight on the ground.)
+	var body := new_world_body("LedgeOutcropCollision")
+	# Climb chain: boulder (step 1) -> boulder (step 2) -> outcrop stack (step 3, Ember Shard) -> outcrop stack (step 4).
+	# Tops: ~0.93, ~1.64, ~2.97, ~3.85 m; every rise is <= 1.33 m, inside Gabriel's 1.38 m jump apex.
+	var steps := [
+		# rel, local pos, yaw, scale, pad size (x,z) in local units, step name
+		["wave2/boulder_cluster_mossy", Vector3(4.6, 0.0, 0.6), 0.25, Vector3(0.95, 0.82, 0.95), Vector2(1.5, 1.1), "step1"],
+		["wave2/boulder_cluster_mossy", Vector3(2.6, 0.0, -0.8), 1.45, Vector3(1.15, 1.45, 1.15), Vector2(1.5, 1.1), "step2"],
+		["wave2/rock_outcrop_stack", Vector3(-1.0, 0.0, -2.0), 0.35, Vector3(1.38, 1.02, 1.38), Vector2(2.4, 2.0), "step3"],
+		["wave2/rock_outcrop_stack", Vector3(-3.4, 0.0, -3.5), 2.10, Vector3(0.95, 1.27, 0.95), Vector2(2.0, 1.7), "step4"],
 	]
-	var boulder_xforms: Array = [
-		Transform3D(Basis(Vector3.UP, 0.25).scaled(Vector3(0.95, 0.82, 0.95)), c + Vector3(4.6, 0.0, 0.6)),
-		Transform3D(Basis(Vector3.UP, 1.45).scaled(Vector3(1.15, 1.45, 1.15)), c + Vector3(2.6, 0.0, -0.8)),
-		Transform3D(Basis(Vector3.UP, 3.80).scaled(Vector3(1.05, 0.95, 1.05)), c + Vector3(1.2, 0.0, 1.6)),
-		Transform3D(Basis(Vector3.UP, 5.10).scaled(Vector3(1.25, 1.05, 1.25)), c + Vector3(-4.2, 0.0, 0.8)),
-		Transform3D(Basis(Vector3.UP, 2.60).scaled(Vector3(0.90, 0.85, 0.90)), c + Vector3(-0.2, 0.0, -5.2)),
+	var decor := [
+		["wave2/boulder_cluster_mossy", Vector3(1.2, 0.0, 1.6), 3.80, Vector3(1.05, 0.95, 1.05)],
+		["wave2/boulder_cluster_mossy", Vector3(-4.2, 0.0, 0.8), 5.10, Vector3(1.25, 1.05, 1.25)],
+		["wave2/boulder_cluster_mossy", Vector3(-0.2, 0.0, -5.2), 2.60, Vector3(0.90, 0.85, 0.90)],
 	]
-	_scatter_lib("wave2/rock_outcrop_stack", outcrop_xforms, 48.0, 110.0, true, false)
-	_scatter_lib("wave2/boulder_cluster_mossy", boulder_xforms, 48.0, 110.0, true, false)
+	var by_model := {}
+	var step3_top := 2.97
+	for st in steps:
+		var rel: String = st[0]
+		var lp: Vector3 = st[1]
+		var xf := Transform3D(Basis(Vector3.UP, float(st[2])).scaled(st[3]), c + lp + Vector3(0, -0.04, 0))
+		if not by_model.has(rel):
+			by_model[rel] = []
+		by_model[rel].append(xf)
+		var cs := add_convex_part(body, LIB + rel + ".glb", -1, xf)
+		var ab := placed_aabb(LIB + rel + ".glb", -1, xf)
+		var top := ab.end.y
+		var pad_sz: Vector2 = st[4]
+		var sc3: Vector3 = st[3]
+		# pad centred on the highest part of the rock: use the instance origin (mesh is centred there)
+		var pad := add_pad(body, Vector3(xf.origin.x, top - 0.12, xf.origin.z), Vector3(pad_sz.x * sc3.x, 0.24, pad_sz.y * sc3.z), float(st[2]))
+		if st[5] == "step3":
+			step3_top = top
+		record_collision("ledge", body, [placed_tight_aabb(LIB + rel + ".glb", -1, xf)], {"name": st[5], "shapes": [cs, pad], "top": top, "xf": xf, "path": LIB + rel + ".glb"})
+	for dc in decor:
+		var rel2: String = dc[0]
+		var xf2 := Transform3D(Basis(Vector3.UP, float(dc[2])).scaled(dc[3]), c + (dc[1] as Vector3) + Vector3(0, -0.04, 0))
+		if not by_model.has(rel2):
+			by_model[rel2] = []
+		by_model[rel2].append(xf2)
+		var cs2 := add_convex_part(body, LIB + rel2 + ".glb", -1, xf2)
+		record_collision("ledge", body, [placed_tight_aabb(LIB + rel2 + ".glb", -1, xf2)], {"name": "decor", "shapes": [cs2], "xf": xf2, "path": LIB + rel2 + ".glb"})
+	for rel3 in by_model:
+		_scatter_lib(rel3, by_model[rel3], 48.0, 110.0, true, false)
+	ledge_tops = []
+	for rec in collision_records:
+		if rec["kind"] == "ledge" and str(rec["name"]).begins_with("step"):
+			ledge_tops.append([rec["name"], rec["top"]])
+	shard_top = step3_top
 	_shard = Node3D.new()
-	_shard.position = SHARD_POS + Vector3(0, 0.6, 0)
+	_shard.position = shard_pos() + Vector3(0, 0.6, 0)
 	add_child(_shard)
 	var sm := MeshInstance3D.new()
 	var prism := CylinderMesh.new()
@@ -245,8 +281,8 @@ func _build_jump_spots() -> void:
 	flame_aura.material_override = fa_mat
 	flame_aura.position.y = -0.18
 	_shard.add_child(flame_aura)
-	add_embers(SHARD_POS + Vector3(0, 0.6, 0), Vector3(0.5, 0.6, 0.5), Color(1.0, 0.55, 0.15), 18)
-	_shard_light = add_omni(SHARD_POS + Vector3(0, 0.9, 0), Color(1.0, 0.52, 0.15), 2.2, 8.0)
+	add_embers(shard_pos() + Vector3(0, 0.6, 0), Vector3(0.5, 0.6, 0.5), Color(1.0, 0.55, 0.15), 18)
+	_shard_light = add_omni(shard_pos() + Vector3(0, 0.9, 0), Color(1.0, 0.52, 0.15), 2.2, 8.0)
 	var a := Area3D.new()
 	a.collision_layer = 0
 	a.collision_mask = Actor.LAYER_PARTY
@@ -256,20 +292,27 @@ func _build_jump_spots() -> void:
 	bs.size = Vector3(1.6, 1.8, 1.6)
 	cs.shape = bs
 	a.add_child(cs)
-	a.position = SHARD_POS + Vector3(0, 0.9, 0)
+	a.position = shard_pos() + Vector3(0, 0.9, 0)
 	add_child(a)
 	a.body_entered.connect(func(b: Node3D) -> void:
 		if b is Player and not GameState.has_flag("ember_shard_1"):
 			_collect_shard(b as Player))
-	# Real Wave 2 logs and mossy boulder clusters beside the path to hop over / onto
+	# Real Wave 2 logs and mossy boulder clusters beside the path to hop over / onto.
+	# Colliders are convex hulls baked from each mesh at its placed transform (axis, yaw and scale match).
+	var jbody := new_world_body("JumpSpotCollision")
 	for lp in [[Vector3(-6.5, 0, -12), 0.35, "wave2/log_dry_bark"], [Vector3(-6.2, 0, -10.4), -0.2, "wave2/log_ember_charred"], [Vector3(6.5, 0, -138), -0.4, "wave2/log_hollow_split"]]:
-		_scatter_lib(str(lp[2]), [Transform3D(Basis(Vector3.UP, float(lp[1])), lp[0])], 48.0, 100.0, true, false)
-		var lc := add_box(lp[0] + Vector3(0, 0.28, 0), Vector3(3.1, 0.56, 0.62), rock, true, float(lp[1]))
-		lc.visible = false
-	for bp in [[Vector3(-6.5, 0, -112), 0.5, 0.85], [Vector3(-7.9, 0, -113.6), 0.2, 1.25]]:
-		_scatter_lib("wave2/boulder_cluster_mossy", [Transform3D(Basis(Vector3.UP, float(bp[1])).scaled(Vector3.ONE * float(bp[2])), bp[0])], 48.0, 100.0, true, false)
-		var bc := add_box(bp[0] + Vector3(0, 0.55 * float(bp[2]), 0), Vector3(1.5, 1.1 * float(bp[2]), 1.4), rock, true, float(bp[1]))
-		bc.visible = false
+		var lpos: Vector3 = lp[0]
+		var lxf := Transform3D(Basis(Vector3.UP, float(lp[1])), Vector3(lpos.x, ground_height(lpos.x, lpos.z) - 0.03, lpos.z))
+		_scatter_lib(str(lp[2]), [lxf], 48.0, 100.0, true, false)
+		var lcs := add_convex_part(jbody, LIB + str(lp[2]) + ".glb", -1, lxf)
+		record_collision("log", jbody, [placed_tight_aabb(LIB + str(lp[2]) + ".glb", -1, lxf)], {"shapes": [lcs], "path": LIB + str(lp[2]) + ".glb"})
+	for bp in [[Vector3(-6.5, 0, -112), 0.5, 0.85], [Vector3(-7.9, 0, -113.6), 0.2, 1.15]]:
+		var bpos: Vector3 = bp[0]
+		var bsc := float(bp[2])
+		var bxf := Transform3D(Basis(Vector3.UP, float(bp[1])).scaled(Vector3.ONE * bsc), Vector3(bpos.x, ground_height(bpos.x, bpos.z) - 0.05 * bsc, bpos.z))
+		_scatter_lib("wave2/boulder_cluster_mossy", [bxf], 48.0, 100.0, true, false)
+		var bcs := add_convex_part(jbody, LIB + "wave2/boulder_cluster_mossy.glb", -1, bxf)
+		record_collision("rock", jbody, [placed_tight_aabb(LIB + "wave2/boulder_cluster_mossy.glb", -1, bxf)], {"shapes": [bcs], "path": LIB + "wave2/boulder_cluster_mossy.glb"})
 	# gentle terrain variation: low walkable rises away from the path and landmarks
 	var ground: Material = terrain_mat
 	for m in [[Vector3(-13, 0, 4), 5.5, 0.7], [Vector3(4.8, 0, -22), 2.6, 0.4], [Vector3(-12, 0, -60), 6.0, 0.9], [Vector3(-16, 0, -80), 4.5, 0.6], [Vector3(-12, 0, -104), 4.5, 0.7], [Vector3(-12, 0, -128), 5.0, 0.7], [Vector3(-11, 0, -164), 5.0, 0.6], [Vector3(11, 0, -160), 4.5, 0.5]]:
@@ -282,14 +325,14 @@ func _collect_shard(p: Player) -> void:
 	_shard_light.visible = false
 	p.heal(p.max_hp)
 	p.heat = 0.0
-	Combat.spawn_burst(self, SHARD_POS + Vector3(0, 0.8, 0), Color(1.0, 0.55, 0.2), 24, 3.0)
+	Combat.spawn_burst(self, shard_pos() + Vector3(0, 0.8, 0), Color(1.0, 0.55, 0.2), 24, 3.0)
 	UI.toast("Found an Ember Shard - fully healed. (1 of ? hidden shards)")
 
 
 func _process_shard(delta: float) -> void:
 	if _shard != null and _shard.visible:
 		_shard.rotation.y += delta * 1.6
-		_shard.position.y = SHARD_POS.y + 0.6 + sin(_time * 2.0) * 0.1
+		_shard.position.y = shard_pos().y + 0.6 + sin(_time * 2.0) * 0.1
 
 
 func _build_stream() -> void:
@@ -362,8 +405,14 @@ func _build_forest_and_props() -> void:
 		pts.append(Vector4(gp.x, gp.z, rng.randf_range(1.75, 2.25), rng.randf() * TAU))
 	add_forest(pts, Color(0.06, 0.13, 0.13))
 	# Kenney CC0 rocks with the triplanar CC0 rock + moss material; phosphorescent fungi stay emissive.
-	# Poly Haven CC0 photo-scanned rocks (mossy sets, a boulder, field stones); some half-sunk into the ground.
-	var rocks := [["rocks/rock_moss_set_01", 1.0, 1.6], ["rocks/rock_moss_set_02", 1.0, 1.6], ["rocks/boulder_01", 0.8, 1.5], ["rocks/rock_07", 1.2, 2.4], ["rocks/rock_09", 1.2, 2.4], ["rocks/stone_01", 1.5, 3.0]]
+	# Solid rocks: real boulder meshes (boulder_01 + the individual mossy rocks split out of the
+	# rock_moss_set preview layouts). Each solid rock gets a convex collider baked from its own mesh.
+	var rock_body := new_world_body("RockCollision")
+	var solid := [["rocks/boulder_01", -1, 0.8, 1.5]]
+	for pi in ENV.parts(LIB + "rocks/rock_moss_set_01.glb").size():
+		solid.append(["rocks/rock_moss_set_01", pi, 0.55, 0.95])
+	for pi in ENV.parts(LIB + "rocks/rock_moss_set_02.glb").size():
+		solid.append(["rocks/rock_moss_set_02", pi, 0.8, 1.3])
 	var placed := 0
 	tries = 0
 	while placed < 30 and tries < 400:
@@ -371,12 +420,27 @@ func _build_forest_and_props() -> void:
 		var p := Vector3(rng.randf_range(-20.0, 20.0), 0, rng.randf_range(10.0, -170.0))
 		if not _clear_of_landmarks(p):
 			continue
-		var r: Array = rocks[rng.randi() % rocks.size()]
-		var s := rng.randf_range(r[1], r[2])
-		var node := add_prop(LIB + str(r[0]) + ".glb", p + Vector3(0, -0.12 * s, 0), s, rng.randf() * TAU, 0.45 * s, 1.2 * s, null)
-		if node == null:
-			add_prop(KENNEY + "rock_largeA.glb", p, 2.5, rng.randf() * TAU, 1.1, 5.0, ENV.m("rock"))
+		var r: Array = solid[rng.randi() % solid.size()]
+		var s := rng.randf_range(r[2], r[3])
+		_place_rock_part(str(r[0]), int(r[1]), p, s, rng.randf() * TAU, rock_body, true)
 		placed += 1
+	# Small scan pebbles (rock_07, rock_09, stone_01) are ground clutter: kept near native size, never buried,
+	# and with no collider, so they can't leave invisible posts.
+	var peb_models := ["rocks/rock_07", "rocks/rock_09", "rocks/stone_01"]
+	var peb_x: Dictionary = {}
+	for i in 48:
+		var p := Vector3(rng.randf_range(-20.0, 20.0), 0, rng.randf_range(10.0, -170.0))
+		if not _clear_of_jump_zones(p):
+			continue
+		var pm: String = peb_models[i % 3]
+		var ps := rng.randf_range(1.6, 3.2)
+		var pab := placed_aabb(LIB + pm + ".glb", -1, Transform3D.IDENTITY)
+		var py := ground_height(p.x, p.z) - 0.15 * pab.size.y * ps
+		if not peb_x.has(pm):
+			peb_x[pm] = []
+		peb_x[pm].append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * ps), Vector3(p.x, py, p.z)))
+	for pm in peb_x:
+		_scatter_lib(pm, peb_x[pm], 40.0, 45.0, false, false)
 	var fungus_spots := [Vector3(-4, 0, 1), Vector3(4.5, 0, -6), Vector3(-6, 0, -20), Vector3(5, 0, -33), Vector3(-9, 0, -52), Vector3(7, 0, -62), Vector3(-7, 0, -80), Vector3(5, 0, -108), Vector3(-6, 0, -138), Vector3(6, 0, -158)]
 	for p in fungus_spots:
 		_crystal_cluster(p, rng, rng.randf_range(0.5, 0.9))
@@ -404,11 +468,14 @@ func _build_forest_and_props() -> void:
 			lst.append((xf as Transform3D).scaled_local(Vector3.ONE * 0.75))
 		_scatter_lib(shrub_lib[bi % 2], lst, 40.0, 80.0, true, false)
 		bi += 1
-	var mr: Array = []
+	var mri := 0
+	var set2_parts: int = ENV.parts(LIB + "rocks/rock_moss_set_02.glb").size()
 	for k in moss_rocks:
 		for xf in moss_rocks[k]:
-			mr.append((xf as Transform3D).scaled_local(Vector3.ONE * 0.6))
-	_scatter_lib("rocks/rock_moss_set_02", mr, 40.0, 90.0, true, false)
+			var mt: Transform3D = (xf as Transform3D).scaled_local(Vector3.ONE * 0.6)
+			var msc := mt.basis.get_scale().x
+			_place_rock_part("rocks/rock_moss_set_02", mri % set2_parts, mt.origin, msc, mt.basis.get_euler().y, rock_body, true)
+			mri += 1
 	var wood := {"Wood": "bark_dim", "Green": "moss", "DarkGreen": "leaf_low"}
 	var stumps: Array = [Transform3D(Basis(Vector3.UP, 0.4).scaled(Vector3.ONE * 1.8), Vector3(-5, 0, 4))]
 	var logs: Array = [Transform3D(Basis(Vector3.UP, 1.2).scaled(Vector3.ONE * 1.6), Vector3(5.5, 0, 9))]
@@ -421,28 +488,124 @@ func _build_forest_and_props() -> void:
 			stumps.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * rng.randf_range(1.4, 2.2)), p))
 		else:
 			logs.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * rng.randf_range(1.3, 1.8)), p))
-	var rock_m := ENV.m("rock")
+	var stump_body := new_world_body("StumpLogCollision")
 	var st2: Array = []
 	for xf in stumps:
-		st2.append((xf as Transform3D).scaled_local(Vector3.ONE * 0.6))
+		var stx: Transform3D = (xf as Transform3D).scaled_local(Vector3.ONE * 0.6)
+		var so := stx.origin
+		stx.origin = Vector3(so.x, ground_height(so.x, so.z) - 0.03, so.z)
+		st2.append(stx)
+		var scs := add_convex_part(stump_body, LIB + "props/tree_stump_01.glb", -1, stx)
+		record_collision("stump", stump_body, [placed_tight_aabb(LIB + "props/tree_stump_01.glb", -1, stx)], {"shapes": [scs], "path": LIB + "props/tree_stump_01.glb"})
 	_scatter_lib("props/tree_stump_01", st2, 48.0, 90.0, true, false)
 	var log_buckets := [[], [], [], []]
 	var log_models := ["wave2/log_dry_bark", "wave2/log_hollow_split", "wave2/log_ember_charred", "wave2/log_light_moss"]
 	for li in logs.size():
 		var lt: Transform3D = logs[li]
-		log_buckets[li % 4].append(Transform3D(lt.basis.scaled(Vector3.ONE * 0.65), lt.origin))
+		var lo := lt.origin
+		var lxf := Transform3D(lt.basis.scaled(Vector3.ONE * 0.65), Vector3(lo.x, ground_height(lo.x, lo.z) - 0.03, lo.z))
+		log_buckets[li % 4].append(lxf)
+		var lpath: String = LIB + log_models[li % 4] + ".glb"
+		var lcs := add_convex_part(stump_body, lpath, -1, lxf)
+		record_collision("log", stump_body, [placed_tight_aabb(lpath, -1, lxf)], {"shapes": [lcs], "path": lpath})
 	for bi2 in 4:
 		_scatter_lib(log_models[bi2], log_buckets[bi2], 48.0, 100.0, true, false)
-	for xf in logs:
-		var t: Transform3D = xf
-		var sc := t.basis.get_scale().x
-		var col := add_box(t.origin + Vector3(0, 0.3 * sc, 0), Vector3(0.75 * sc, 0.6 * sc, 2.5 * sc), rock_m, true, t.basis.get_euler().y)
-		col.visible = false
-	for xf in stumps:
-		var t2: Transform3D = xf
-		var sc2 := t2.basis.get_scale().x
-		var col2 := add_cyl(t2.origin + Vector3(0, 0.3 * sc2, 0), 0.45 * sc2, 0.6 * sc2, rock_m, true, 8)
-		col2.visible = false
+
+
+## Place one rock (a whole model, or part `part` of a multi-rock set) centred on p, grounded on the
+## terrain/mound surface, optionally with a convex collider baked from that rock's own vertices.
+func _place_rock_part(rel: String, part: int, p: Vector3, s: float, yaw: float, body: StaticBody3D, collide: bool) -> void:
+	var path := LIB + rel + ".glb"
+	var parts := mesh_parts_pts(path)
+	if parts.is_empty():
+		return
+	var ab: AABB = parts[part]["aabb"] if part >= 0 else placed_aabb(path, -1, Transform3D.IDENTITY)
+	var ctr := ab.get_center()
+	var basis := Basis(Vector3.UP, yaw).scaled(Vector3.ONE * s)
+	# centre the rock's footprint on p and sit its base slightly into the ground
+	var gy := ground_height(p.x, p.z)
+	var origin := Vector3(p.x, gy - 0.06 * ab.size.y * s, p.z) - basis * Vector3(ctr.x, ab.position.y, ctr.z)
+	var xf := Transform3D(basis, origin)
+	var bucket: Array = _part_bucket(rel, part)
+	bucket.append(xf)
+	if collide and body != null:
+		var cs := add_convex_part(body, path, part, xf)
+		record_collision("rock", body, [placed_tight_aabb(path, part, xf)], {"shapes": [cs], "path": path})
+
+
+var _part_buckets: Dictionary = {}
+
+
+func _part_bucket(rel: String, part: int) -> Array:
+	var key := rel + "#" + str(part)
+	if not _part_buckets.has(key):
+		_part_buckets[key] = []
+	return _part_buckets[key]
+
+
+## Flush the per-part rock buckets into MultiMeshes (one per model part).
+func _flush_rock_parts() -> void:
+	for key in _part_buckets:
+		var bits: PackedStringArray = str(key).split("#")
+		var rel := bits[0]
+		var part := int(bits[1])
+		var list: Array = _part_buckets[key]
+		if list.is_empty():
+			continue
+		var path := LIB + rel + ".glb"
+		var parts := ENV.parts(path)
+		if part < 0 or parts.size() == 1:
+			ENV.scatter(self, path, list, {}, 40.0, 90.0, true, "")
+			continue
+		var pd: Dictionary = parts[part]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = pd["mesh"]
+		mm.instance_count = list.size()
+		for i in list.size():
+			mm.set_instance_transform(i, (list[i] as Transform3D) * (pd["xf"] as Transform3D))
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		var wl: Array = []
+		for i in list.size():
+			wl.append((list[i] as Transform3D) * (pd["xf"] as Transform3D))
+		mmi.set_meta("xforms", wl)
+		mmi.name = "RockPart_" + rel.get_file() + "_" + str(part)
+		add_child(mmi)
+
+
+## Lift scattered clutter so it sits on the mound surface instead of sinking into it.
+func _ground_list(list: Array, sink: float) -> void:
+	for i in list.size():
+		var t: Transform3D = list[i]
+		var g := ground_height(t.origin.x, t.origin.z)
+		if g > 0.0:
+			t.origin.y += g - sink
+			list[i] = t
+
+
+## Solid colliders for a dragon statue above its plinth: body + legs, chest/neck, head, tail.
+func _dragon_collision(base: Vector3, yaw: float) -> void:
+	var sb := new_world_body("DragonStatueCollision")
+	sb.position = base
+	sb.rotation.y = yaw
+	var shapes := []
+	var boxes := [
+		[Vector3(1.7, 1.45, 2.7), Vector3(0, 0.72, 0.3)],     # body, front legs, haunches
+		[Vector3(1.1, 1.1, 1.0), Vector3(0, 1.3, -0.65)],     # chest
+		[Vector3(0.7, 1.9, 0.75), Vector3(0, 2.1, -1.0)],     # neck
+		[Vector3(0.66, 0.7, 1.75), Vector3(0, 2.82, -1.75)],  # head + snout
+		[Vector3(0.6, 0.7, 2.3), Vector3(0, 0.45, 2.1)],      # tail
+	]
+	for b in boxes:
+		var sh := BoxShape3D.new()
+		sh.size = b[0]
+		var cs := CollisionShape3D.new()
+		cs.shape = sh
+		cs.position = b[1]
+		sb.add_child(cs)
+		shapes.append(cs)
+	record_collision("statue", sb, [], {"shapes": shapes})
 
 
 func _splat_at(p: Vector3) -> Color:
@@ -499,6 +662,8 @@ func _build_ground_cover() -> void:
 		elif r2 < 0.85:
 			var gs := rng.randf_range(0.75, 1.35)
 			grass.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(gs, gs * rng.randf_range(0.8, 1.25), gs)), p))
+	_ground_list(grass, 0.0)
+	_ground_list(pebbles, 0.0)
 	GrassKit.place(self, grass)
 	_scatter_lib("foliage/fern_02", ferns, 30.0, 45.0, false, false)
 	_scatter_lib("foliage/periwinkle_plant", flowers, 24.0, 35.0, false, true)
@@ -531,11 +696,25 @@ func _build_ground_cover() -> void:
 			glow_flora.append(Transform3D(Basis(Vector3.UP, y3).scaled(Vector3.ONE * rng.randf_range(0.65, 1.2)), p3))
 		else:
 			crystals.append(Transform3D(Basis(Vector3.UP, y3).scaled(Vector3.ONE * rng.randf_range(0.45, 0.85)), p3))
+	for lst in [reeds, brambles, wildf, glow_flora, ferns, twigs, flowers, nettles]:
+		_ground_list(lst, 0.02)
 	_scatter_lib("wave2/sylvan_reed_clump", reeds, 32.0, 55.0, false, false)
 	_scatter_lib("wave2/ashen_bramble_patch", brambles, 36.0, 60.0, false, false)
 	_scatter_lib("wave2/twilight_wildflower_tuft", wildf, 28.0, 42.0, false, true)
 	_scatter_lib("wave2/glowing_ley_flora", glow_flora, 32.0, 55.0, false, false)
+	for ci in crystals.size():
+		var ct: Transform3D = crystals[ci]
+		ct.origin.y = ground_height(ct.origin.x, ct.origin.z) - 0.03
+		crystals[ci] = ct
 	_scatter_lib("wave2/ley_crystal_cluster", crystals, 40.0, 70.0, true, false)
+	var cbody := new_world_body("LeyCrystalCollision")
+	var cpath := LIB + "wave2/ley_crystal_cluster.glb"
+	for cx in crystals:
+		var cxf: Transform3D = cx
+		var co := cxf.origin
+		cxf.origin = Vector3(co.x, ground_height(co.x, co.z) - 0.03, co.z)
+		var ccs := add_convex_part(cbody, cpath, -1, cxf)
+		record_collision("crystal", cbody, [placed_tight_aabb(cpath, -1, cxf)], {"shapes": [ccs], "path": cpath})
 	_build_micro_life(rng)
 
 
@@ -592,6 +771,7 @@ func _scatter_pebbles(xforms: Array) -> void:
 			mm.set_instance_transform(j, (list[j] as Transform3D).translated(-center))
 		var mmi := MultiMeshInstance3D.new()
 		mmi.multimesh = mm
+		mmi.set_meta("xforms", list.duplicate())
 		mmi.position = center
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mmi.visibility_range_end = 28.0
@@ -697,8 +877,10 @@ func _build_ruins() -> void:
 	for c in spots:
 		if not _clear_of_landmarks(c):
 			continue
+		var gc := ground_height(c.x, c.z) - 0.08  # ruins on a mound sit on its surface (RU2)
 		if not arch_done:
 			arch_done = true
+			c.y = gc
 			add_cyl(c + Vector3(-1.6, 2.2, 0), 0.42, 4.4, rock_m, true, 10)
 			add_cyl(c + Vector3(1.6, 2.2, 0), 0.42, 4.4, rock_m, true, 10)
 			add_box(c + Vector3(0, 4.65, 0), Vector3(4.2, 0.55, 0.9), rock_m, true)
@@ -707,10 +889,12 @@ func _build_ruins() -> void:
 			var a := rng.randf() * TAU
 			var p: Vector3 = c + Vector3(cos(a), 0, sin(a)) * rng.randf_range(0.5, 3.2)
 			var h := rng.randf_range(0.8, 3.6)
+			p.y = ground_height(p.x, p.z) - 0.08
 			add_cyl(p + Vector3(0, h * 0.5, 0), rng.randf_range(0.32, 0.48), h, rock_m, true, 10)
 		for i in 3:
 			var a2 := rng.randf() * TAU
 			var p2: Vector3 = c + Vector3(cos(a2), 0, sin(a2)) * rng.randf_range(1.0, 3.5)
+			p2.y = ground_height(p2.x, p2.z) - 0.06
 			var b := add_box(p2 + Vector3(0, 0.3, 0), Vector3(rng.randf_range(0.7, 1.5), rng.randf_range(0.4, 0.7), rng.randf_range(0.6, 1.2)), rock_m, true, rng.randf() * TAU)
 			b.rotation.z = rng.randf_range(-0.2, 0.2)
 
@@ -719,7 +903,7 @@ func _build_stone_circle() -> void:
 	var stone := ENV.m("rock")
 	var floor_m := mat("circle_floor", Color(0.14, 0.14, 0.15), 1.0)
 	var scorched := mat("scorched", Color(0.05, 0.04, 0.035), 1.0, Color(1.0, 0.35, 0.08), 0.12)
-	add_cyl(CIRCLE_CENTER + Vector3(0, 0.03, 0), 10.5, 0.06, floor_m, false, 32)
+	add_cyl(CIRCLE_CENTER + Vector3(0, -0.02, 0), 10.5, 0.06, floor_m, false, 32)  # top at y=0.01, flush with the ground
 	for i in 5:
 		var a := -PI * 0.5 + i * TAU / 5.0
 		var p := CIRCLE_CENTER + Vector3(cos(a), 0, sin(a)) * 8.0
@@ -735,6 +919,7 @@ func _build_stone_circle() -> void:
 		else:
 			add_cyl(p + Vector3(0, 0.6, 0), 1.5, 1.2, stone, true, 10)
 			_build_dragon(p + Vector3(0, 1.2, 0), face, stone)
+			_dragon_collision(p + Vector3(0, 1.2, 0), face)
 	# half-buried feel: rubble and tilted slabs around the ring
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
@@ -808,8 +993,8 @@ func _build_surge_site() -> void:
 	_crystal_mat = mat("crystal", Color(0.35, 0.6, 0.95), 0.15, Color(0.3, 0.6, 1.0), 1.8)
 	var main := add_cyl(CRYSTAL_POS + Vector3(0, 1.3, 0), 0.45, 2.6, _crystal_mat, true, 6, 0.08)
 	main.rotation.z = 0.12
-	add_cyl(CRYSTAL_POS + Vector3(0.5, 0.8, 0.3), 0.28, 1.6, _crystal_mat, false, 6, 0.05)
-	add_cyl(CRYSTAL_POS + Vector3(-0.3, 0.7, 0.45), 0.22, 1.4, _crystal_mat, false, 6, 0.04)
+	add_cyl(CRYSTAL_POS + Vector3(0.5, 0.8, 0.3), 0.28, 1.6, _crystal_mat, true, 6, 0.05)
+	add_cyl(CRYSTAL_POS + Vector3(-0.3, 0.7, 0.45), 0.22, 1.4, _crystal_mat, true, 6, 0.04)
 	var tips: Array[Vector3] = []
 	for i in 5:
 		var a := PI * 0.35 + i * (PI * 1.3 / 4.0)  # ring on the far side from the main crystal
@@ -833,11 +1018,11 @@ func _build_surge_site() -> void:
 	add_child(_cage)
 	_cage_body = StaticBody3D.new()
 	_cage_body.collision_layer = Actor.LAYER_WORLD
-	_cage_body.position = AERYN_POS + Vector3(0, 1.5, 0)
+	_cage_body.position = AERYN_POS + Vector3(0, 1.3, 0)
 	var cs := CollisionShape3D.new()
 	var sh := CylinderShape3D.new()
-	sh.radius = 1.8
-	sh.height = 3.0
+	sh.radius = 1.7
+	sh.height = 2.6
 	cs.shape = sh
 	_cage_body.add_child(cs)
 	add_child(_cage_body)

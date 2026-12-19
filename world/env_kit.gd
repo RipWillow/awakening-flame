@@ -147,6 +147,10 @@ static func scatter(parent: Node, path: String, xforms: Array, remap: Dictionary
 				mm.set_instance_transform(i, (list[i] as Transform3D).translated(-center) * (part["xf"] as Transform3D))
 			var mmi := MultiMeshInstance3D.new()
 			mmi.multimesh = mm
+			var wl: Array = []
+			for i in list.size():
+				wl.append((list[i] as Transform3D) * (part["xf"] as Transform3D))
+			mmi.set_meta("xforms", wl)  # world-space instance transforms (headless can't read MultiMesh back)
 			mmi.position = center
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if vis_end > 0.0:
