@@ -1,11 +1,50 @@
 class_name WaterKit
 extends RefCounted
-## Animated river ribbon + twilight pond surface at WATER_Y (-0.25 m).
-## Bakes analytical depth (WATER_Y - terrain_height) into COLOR.r and flow weight into COLOR.g
-## so no hint_depth_texture is needed on mobile WebGL 2.
+## Animated river ribbon + Chapter 1 twilight pond + outer open-world twilight lake basins at WATER_Y (-0.25 m).
+## Single ArrayMesh (1 draw call) with analytical depth in COLOR.r and flow weight in COLOR.g.
 
 const SHADER := preload("res://shaders/water_stream.gdshader")
 const RIPPLE_NRM := preload("res://assets/terrain/water_ripple_nrm.png")
+
+
+static func _append_disc(verts: PackedVector3Array, norms: PackedVector3Array, uvs: PackedVector2Array, cols: PackedColorArray, indices: PackedInt32Array, field: TerrainField, pc: Vector2, pr: float, wy: float, y_bias: float, rings: int, segs: int, flow: float, uv_scale: float) -> void:
+	var base := verts.size()
+	var py := wy + y_bias
+	var ch := field.height_at(pc.x, pc.y)
+	verts.append(Vector3(pc.x, py, pc.y))
+	norms.append(Vector3.UP)
+	uvs.append(Vector2(0.5, 0.5))
+	cols.append(Color(clampf((wy - ch) / 1.4, 0.0, 1.0), flow, 0.0, 1.0))
+
+	for ri in range(1, rings + 1):
+		var rad := pr * float(ri) / float(rings)
+		for si in segs:
+			var a := float(si) / float(segs) * TAU
+			var wx := pc.x + cos(a) * rad
+			var wz := pc.y + sin(a) * rad
+			var h := field.height_at(wx, wz)
+			var d := clampf((wy - h) / 1.4, 0.0, 1.0)
+			verts.append(Vector3(wx, py, wz))
+			norms.append(Vector3.UP)
+			uvs.append(Vector2(0.5 + cos(a) * rad * uv_scale, 0.5 + sin(a) * rad * uv_scale))
+			cols.append(Color(d, flow, 0.0, 1.0))
+
+	for si in segs:
+		var a := base + 1 + si
+		var b := base + 1 + ((si + 1) % segs)
+		indices.append(base); indices.append(b); indices.append(a)
+	for ri in range(1, rings):
+		var r0 := base + 1 + (ri - 1) * segs
+		var r1 := base + 1 + ri * segs
+		for si in segs:
+			var sn := (si + 1) % segs
+			var v00 := r0 + si
+			var v10 := r0 + sn
+			var v01 := r1 + si
+			var v11 := r1 + sn
+			indices.append(v00); indices.append(v10); indices.append(v11)
+			indices.append(v00); indices.append(v11); indices.append(v01)
+
 
 static func build(parent: Node3D, stream_pts: Array, field: TerrainField) -> MeshInstance3D:
 	var wy := TerrainField.WATER_Y
@@ -15,7 +54,7 @@ static func build(parent: Node3D, stream_pts: Array, field: TerrainField) -> Mes
 	var cols := PackedColorArray()
 	var indices := PackedInt32Array()
 
-	# 1. Subdivided river ribbon along STREAM (half-width 4.4 m so shoreline clips cleanly into sloped banks)
+	# 1. Subdivided river ribbon along STREAM
 	var samples: Array[Vector2] = []
 	for i in stream_pts.size() - 1:
 		var a3: Vector3 = stream_pts[i]
@@ -32,7 +71,7 @@ static func build(parent: Node3D, stream_pts: Array, field: TerrainField) -> Mes
 	samples.append(Vector2(last3.x, last3.z))
 
 	var hw := 4.4
-	var across := 5  # 5 verts across the ribbon for smooth shoreline depth gradient
+	var across := 5
 	var dist_v := 0.0
 	for si in samples.size():
 		var p := samples[si]
@@ -41,7 +80,7 @@ static func build(parent: Node3D, stream_pts: Array, field: TerrainField) -> Mes
 		var prev := samples[maxi(si - 1, 0)]
 		var next := samples[mini(si + 1, samples.size() - 1)]
 		var tang := (next - prev).normalized()
-		var right := Vector2(tang.y, -tang.x)  # perpendicular in XZ
+		var right := Vector2(tang.y, -tang.x)
 		for ai in across:
 			var u := float(ai) / float(across - 1)
 			var off := (u * 2.0 - 1.0) * hw
@@ -61,55 +100,15 @@ static func build(parent: Node3D, stream_pts: Array, field: TerrainField) -> Mes
 			var v10 := r0 + ai + 1
 			var v01 := r1 + ai
 			var v11 := r1 + ai + 1
-			# CCW from +Y
 			indices.append(v00); indices.append(v10); indices.append(v11)
 			indices.append(v00); indices.append(v11); indices.append(v01)
 
-	# 2. Twilight pond disc at POND_CENTER (slight y+0.004 to prevent z-fight with overlapping river margin)
-	var pond_base := verts.size()
-	var pc := TerrainField.POND_CENTER
-	var pr := TerrainField.POND_R + 2.6
-	var p_rings := 4
-	var p_segs := 28
-	var py := wy + 0.004
+	# 2. Chapter 1 twilight pond disc
+	_append_disc(verts, norms, uvs, cols, indices, field, TerrainField.POND_CENTER, TerrainField.POND_R + 2.6, wy, 0.004, 4, 28, 0.25, 0.16)
 
-	# Center vertex
-	var ch := field.height_at(pc.x, pc.y)
-	verts.append(Vector3(pc.x, py, pc.y))
-	norms.append(Vector3.UP)
-	uvs.append(Vector2(0.5, 0.5))
-	cols.append(Color(clampf((wy - ch) / 1.15, 0.0, 1.0), 0.25, 0.0, 1.0))
-
-	for ri in range(1, p_rings + 1):
-		var rad := pr * float(ri) / float(p_rings)
-		for si in p_segs:
-			var a := float(si) / float(p_segs) * TAU
-			var wx := pc.x + cos(a) * rad
-			var wz := pc.y + sin(a) * rad
-			var h := field.height_at(wx, wz)
-			var d := clampf((wy - h) / 1.15, 0.0, 1.0)
-			verts.append(Vector3(wx, py, wz))
-			norms.append(Vector3.UP)
-			uvs.append(Vector2(0.5 + cos(a) * rad * 0.16, 0.5 + sin(a) * rad * 0.16))
-			cols.append(Color(d, 0.25, 0.0, 1.0))
-
-	# Center fan
-	for si in p_segs:
-		var a := pond_base + 1 + si
-		var b := pond_base + 1 + ((si + 1) % p_segs)
-		indices.append(pond_base); indices.append(b); indices.append(a)
-	# Outer rings
-	for ri in range(1, p_rings):
-		var r0 := pond_base + 1 + (ri - 1) * p_segs
-		var r1 := pond_base + 1 + ri * p_segs
-		for si in p_segs:
-			var sn := (si + 1) % p_segs
-			var v00 := r0 + si
-			var v10 := r0 + sn
-			var v01 := r1 + si
-			var v11 := r1 + sn
-			indices.append(v00); indices.append(v10); indices.append(v11)
-			indices.append(v00); indices.append(v11); indices.append(v01)
+	# 3. Outer North-East & South-West twilight lakes
+	_append_disc(verts, norms, uvs, cols, indices, field, TerrainField.EAST_LAKE_CENTER, TerrainField.EAST_LAKE_R + 22.0, wy, 0.0, 8, 40, 0.18, 0.08)
+	_append_disc(verts, norms, uvs, cols, indices, field, TerrainField.WEST_LAKE_CENTER, TerrainField.WEST_LAKE_R + 18.0, wy, 0.0, 7, 36, 0.18, 0.08)
 
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)

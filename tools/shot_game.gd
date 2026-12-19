@@ -66,7 +66,7 @@ func _run() -> void:
 			if freecam == null:
 				freecam = Camera3D.new()
 				freecam.fov = 62.0
-				freecam.far = 600.0
+				freecam.far = 2400.0
 				ch.add_child(freecam)
 			freecam.global_position = Vector3(v[0], v[4], v[1])
 			freecam.rotation = Vector3(v[3] if float(v[3]) > -900.0 else 0.0, v[2], 0.0)

@@ -36,6 +36,14 @@ var _load_dots: Array[ColorRect] = []
 var _load_t: float = 0.0
 var _load_tween: Tween = null
 var _hud_on: bool = false
+var _scale_hud: HBoxContainer = null
+var _scale_readout: Label = null
+var _cam_btn: Button = null
+var _speed_btn: Button = null
+var _lookout_btn: Button = null
+var _lookout_next_summit: bool = true
+var _last_dist_i: int = -999999
+var _last_elev_i: int = -999999
 var _title_tween: Tween = null
 
 
@@ -137,6 +145,45 @@ func _build() -> void:
 	toast_label = _label("", 20, Color(1.0, 0.82, 0.5), HORIZONTAL_ALIGNMENT_CENTER)
 	hud.add_child(toast_label)
 	_place(toast_label, Vector4(0.5, 0, 0.5, 0), Vector4(-320, 74, 320, 110))
+
+	# Compact Open-World Scale & Traversal HUD (top-right, free-roam testbed only)
+	_scale_hud = HBoxContainer.new()
+	_scale_hud.name = "ScaleTestHUD"
+	_scale_hud.alignment = BoxContainer.ALIGNMENT_END
+	_scale_hud.add_theme_constant_override("separation", 8)
+	_scale_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.add_child(_scale_hud)
+	_place(_scale_hud, Vector4(1, 0, 1, 0), Vector4(-640, 14, -18, 56))
+
+	var pill := PanelContainer.new()
+	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pbg := StyleBoxFlat.new()
+	pbg.bg_color = Color(0.06, 0.06, 0.12, 0.72)
+	pbg.border_color = Color(0.85, 0.65, 0.42, 0.55)
+	pbg.set_border_width_all(1)
+	pbg.set_corner_radius_all(14)
+	pbg.content_margin_left = 12
+	pbg.content_margin_right = 12
+	pbg.content_margin_top = 4
+	pbg.content_margin_bottom = 4
+	pill.add_theme_stylebox_override("panel", pbg)
+	_scale_readout = _label("Dist: 0 m  ·  Elev: 0 m", 15, Color(0.96, 0.90, 0.78))
+	pill.add_child(_scale_readout)
+	_scale_hud.add_child(pill)
+
+	_cam_btn = _pill_button("1P", Color(0.14, 0.18, 0.28, 0.84))
+	_cam_btn.custom_minimum_size = Vector2(64, 36)
+	_cam_btn.pressed.connect(_on_toggle_camera_mode)
+	_scale_hud.add_child(_cam_btn)
+
+	_speed_btn = _pill_button("3× Speed", Color(0.14, 0.14, 0.24, 0.82))
+	_speed_btn.pressed.connect(_on_toggle_scout_speed)
+	_scale_hud.add_child(_speed_btn)
+
+	_lookout_btn = _pill_button("Lookout", Color(0.26, 0.16, 0.10, 0.86))
+	_lookout_btn.pressed.connect(_on_jump_lookout)
+	_scale_hud.add_child(_lookout_btn)
+	_scale_hud.visible = _is_open_world_hud_allowed()
 
 	dialogue_box = DialogueBoxScript.new()
 	add_child(dialogue_box)
@@ -292,6 +339,74 @@ func _on_sens_changed(v: float) -> void:
 	GameState.save_settings()
 
 
+func _is_open_world_hud_allowed() -> bool:
+	var args := OS.get_cmdline_user_args()
+	return not ("--smoke" in args or "--touchtest" in args or "--colcheck" in args)
+
+
+func _pill_button(text: String, bg_col: Color) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(96, 36)
+	b.add_theme_font_size_override("font_size", 15)
+	b.add_theme_color_override("font_color", Color(1.0, 0.93, 0.82))
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg_col
+	sb.border_color = Color(0.95, 0.68, 0.38, 0.7)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(14)
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
+	b.add_theme_stylebox_override("normal", sb)
+	var hb := sb.duplicate() as StyleBoxFlat
+	hb.bg_color = bg_col.lightened(0.15)
+	b.add_theme_stylebox_override("hover", hb)
+	b.add_theme_stylebox_override("pressed", hb)
+	return b
+
+
+func _on_toggle_camera_mode() -> void:
+	var ch := GameState.chapter as ChapterBase
+	if ch == null or ch.camera_rig == null:
+		return
+	var is_1p: bool = ch.camera_rig.toggle_first_person()
+	toast("First-Person View (1P)" if is_1p else "Third-Person View (3P)", 1.6)
+
+
+func sync_camera_mode(is_1p: bool) -> void:
+	if _cam_btn == null:
+		return
+	_cam_btn.text = "3P" if is_1p else "1P"
+	var sb := _cam_btn.get_theme_stylebox("normal") as StyleBoxFlat
+	if sb != null:
+		sb.bg_color = Color(0.24, 0.48, 0.62, 0.92) if is_1p else Color(0.14, 0.18, 0.28, 0.84)
+
+
+func _on_toggle_scout_speed() -> void:
+	var p := GameState.player as Player
+	if p == null:
+		return
+	var fast := p.speed_mult < 2.0
+	p.speed_mult = 3.0 if fast else 1.0
+	if _speed_btn != null:
+		_speed_btn.text = "3× ON" if fast else "3× Speed"
+		var sb := _speed_btn.get_theme_stylebox("normal") as StyleBoxFlat
+		if sb != null:
+			sb.bg_color = Color(0.75, 0.38, 0.12, 0.92) if fast else Color(0.14, 0.14, 0.24, 0.82)
+	toast("Scout Speed: 3×" if fast else "Normal Speed: 1×", 1.8)
+
+
+func _on_jump_lookout() -> void:
+	var ch := GameState.chapter
+	if ch != null and ch.has_method("jump_to_lookout"):
+		ch.call("jump_to_lookout", _lookout_next_summit)
+		toast("Central Lookout Summit (52 m)" if _lookout_next_summit else "Lookout Trailhead Base", 2.2)
+		_lookout_next_summit = not _lookout_next_summit
+		if _lookout_btn != null:
+			_lookout_btn.text = "Lookout" if _lookout_next_summit else "Trailhead"
+
+
 func _button(text: String) -> Button:
 	var b := Button.new()
 	b.text = text
@@ -327,6 +442,13 @@ func update_player(p: Actor) -> void:
 	stamina_bar.value = stamina
 	heat_bar.value = heat
 	heat_fill.bg_color = Color(1.0, 0.15, 0.05) if over else Color(1.0, 0.45, 0.1)
+	if _scale_hud != null and _scale_hud.visible and _scale_readout != null:
+		var di := int(round(Vector2(p.global_position.x, p.global_position.z - 6.0).length()))
+		var ei := int(round(p.global_position.y))
+		if di != _last_dist_i or ei != _last_elev_i:
+			_last_dist_i = di
+			_last_elev_i = ei
+			_scale_readout.text = "Dist: %d m  ·  Elev: %d m" % [di, ei]
 
 
 func clear_party() -> void:

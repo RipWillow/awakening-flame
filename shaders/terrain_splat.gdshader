@@ -1,6 +1,7 @@
 shader_type spatial;
-// Ashen Wilds terrain (WORLD_LOOK.md s2, s4, s5): CC0 ambientCG layers blended by a baked splat mask.
-// Milestone E: adds steep-slope triplanar cliff rock & wet riverbed pebbles WITHOUT adding new sampler2D uniforms (stays at 13).
+// Ashen Wilds terrain (WORLD_LOOK.md s2, s4, s5): CC0 ambientCG layers blended by a baked splat mask
+// inside the Chapter 1 corridor, transitioning smoothly to procedural open-world grass/forest/rock
+// across the full 1,500 m x 1,500 m valley (stays at 13 sampler2D uniforms).
 
 uniform sampler2D splat : filter_linear, repeat_disable;
 uniform vec4 splat_rect = vec4(-30.0, -180.0, 60.0, 200.0);
@@ -49,10 +50,42 @@ void vertex() {
 
 void fragment() {
 	vec2 p = wpos.xz;
-	vec4 m = texture(splat, clamp((p - splat_rect.xy) / splat_rect.zw, vec2(0.002), vec2(0.998)));
+	vec2 suv = (p - splat_rect.xy) / splat_rect.zw;
+	vec4 m_splat = texture(splat, clamp(suv, vec2(0.002), vec2(0.998)));
+	// Smoothly transition from baked corridor splat to procedural open-world biome weights outside splat_rect
+	float in_x = smoothstep(-0.08, 0.04, suv.x) * (1.0 - smoothstep(0.96, 1.08, suv.x));
+	float in_y = smoothstep(-0.06, 0.03, suv.y) * (1.0 - smoothstep(0.97, 1.06, suv.y));
+	float splat_w = in_x * in_y;
+
+	float n0 = vnoise(p * 0.012 + 4.3);
 	float n1 = vnoise(p * 0.08);
 	float n2 = vnoise(p * 0.5 + 11.0);
 	float n3 = vnoise(p * 1.7 + 5.0);
+
+	// Procedural open-world weights: rolling meadows, forest patches, high rocky ridges, and sandy lookout spiral trail
+	float ow_forest = smoothstep(0.42, 0.72, n0 * 0.75 + n1 * 0.25);
+	float ow_rock = smoothstep(22.0, 44.0, wpos.y) * 0.65;
+	// Subtle packed dirt highlight on the Central Lookout spiral climb
+	vec2 lk_rel = p - vec2(110.0, -75.0);
+	float lk_d = length(lk_rel);
+	float ow_path = 0.0;
+	if (lk_d > 10.0 && lk_d < 60.0) {
+		float ang = atan(lk_rel.y, lk_rel.x);
+		float da = mod(ang - 2.65, 6.2831853);
+		float best_dr = 99.0;
+		for (int tk = 0; tk < 2; tk++) {
+			float th = da + float(tk) * 6.2831853;
+			if (th >= -0.15 && th <= 9.58) {
+				float u = clamp(th / 9.424778, 0.0, 1.0);
+				float rc = mix(56.0, 12.0, u);
+				best_dr = min(best_dr, abs(lk_d - rc));
+			}
+		}
+		ow_path = 1.0 - smoothstep(2.2, 4.4, best_dr);
+	}
+	vec4 m_outer = vec4(ow_path * 0.85, ow_forest * (1.0 - ow_path) * 0.78, ow_rock * (1.0 - ow_path), 0.0);
+	vec4 m = mix(m_outer, m_splat, splat_w);
+
 	vec3 cg = texture(grass_alb, p * tiles.x).rgb * grass_tint;
 	vec3 cf = texture(forest_alb, p * tiles.y).rgb;
 	vec3 cp = texture(path_alb, p * tiles.z).rgb;

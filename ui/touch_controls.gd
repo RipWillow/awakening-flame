@@ -15,6 +15,10 @@ var _stick_origin: Vector2 = Vector2.ZERO
 var _stick_pos: Vector2 = Vector2.ZERO
 var _look_index: int = -1
 var _look_last: Vector2 = Vector2.ZERO
+var _zoom_index: int = -1
+var _zoom_last: Vector2 = Vector2.ZERO
+var _pinch_dist: float = 0.0
+var _zoom_accum: float = 0.0
 var _button_touch: Dictionary = {}
 var _buttons: Array = []
 var _flick_acc: float = 0.0
@@ -71,9 +75,12 @@ func release_all() -> void:
 	_button_touch.clear()
 	_stick_index = -1
 	_look_index = -1
+	_zoom_index = -1
+	_pinch_dist = 0.0
 	_flick = 0
 	move_vector = Vector2.ZERO
 	_look_accum = Vector2.ZERO
+	_zoom_accum = 0.0
 	queue_redraw()
 
 
@@ -102,6 +109,12 @@ func consume_look() -> Vector2:
 	return v
 
 
+func consume_zoom() -> float:
+	var z := _zoom_accum
+	_zoom_accum = 0.0
+	return z
+
+
 func _button_at(p: Vector2) -> Dictionary:
 	for b in _buttons:
 		var c: Vector2 = b["center"]
@@ -117,16 +130,19 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var t := event as InputEventScreenTouch
 		if t.pressed:
+			# Let top-right HUD pill buttons handle their own taps without grabbing camera look
+			if t.position.y < 68.0 and t.position.x > _screen().x - 650.0:
+				return
 			var b := _button_at(t.position)
 			if not b.is_empty():
 				_button_touch[t.index] = str(b["action"])
 				Input.action_press(str(b["action"]))
-			elif _stick_index == -1 and t.position.distance_to(_stick_home()) <= STICK_RADIUS * 1.6:
+			elif _stick_index == -1 and _look_index == -1 and t.position.distance_to(_stick_home()) <= STICK_RADIUS * 1.6:
 				# Fixed stick: touching the visible MOVE ring grabs it at its centre.
 				_stick_index = t.index
 				_stick_origin = _stick_home()
 				_update_stick(t.position)
-			elif _stick_index == -1 and t.position.x < _screen().x * 0.45:
+			elif _stick_index == -1 and _look_index == -1 and t.position.x < _screen().x * 0.45:
 				# Floating stick: anywhere else on the left side.
 				_stick_index = t.index
 				_stick_origin = t.position
@@ -136,6 +152,11 @@ func _input(event: InputEvent) -> void:
 				_look_last = t.position
 				_flick_acc = 0.0
 				_flick_done = false
+			elif _zoom_index == -1 and t.index != _stick_index:
+				# Second free finger initiates two-finger pinch-to-zoom
+				_zoom_index = t.index
+				_zoom_last = t.position
+				_pinch_dist = _look_last.distance_to(_zoom_last)
 		else:
 			if _button_touch.has(t.index):
 				Input.action_release(str(_button_touch[t.index]))
@@ -143,17 +164,35 @@ func _input(event: InputEvent) -> void:
 			if t.index == _stick_index:
 				_stick_index = -1
 				move_vector = Vector2.ZERO
+			if t.index == _zoom_index:
+				_zoom_index = -1
+				_pinch_dist = 0.0
 			if t.index == _look_index:
-				_look_index = -1
+				if _zoom_index != -1:
+					_look_index = _zoom_index
+					_look_last = _zoom_last
+					_zoom_index = -1
+					_pinch_dist = 0.0
+				else:
+					_look_index = -1
 		queue_redraw()
 	elif event is InputEventScreenDrag:
 		var d := event as InputEventScreenDrag
-		if _stick_index == -1 and d.index != _look_index and not _button_touch.has(d.index) and d.position.x < _screen().x * 0.45:
+		if _stick_index == -1 and _look_index == -1 and d.index != _zoom_index and not _button_touch.has(d.index) and d.position.x < _screen().x * 0.45:
 			# A finger already down on the left (e.g. its press arrived before the controls were shown): adopt it.
 			_stick_index = d.index
 			_stick_origin = d.position - d.relative
 		if d.index == _stick_index:
 			_update_stick(d.position)
+		elif _look_index != -1 and _zoom_index != -1 and (d.index == _look_index or d.index == _zoom_index):
+			if d.index == _look_index:
+				_look_last = d.position
+			else:
+				_zoom_last = d.position
+			var new_dist := _look_last.distance_to(_zoom_last)
+			if _pinch_dist > 1.0:
+				_zoom_accum -= (new_dist - _pinch_dist) * 0.020
+			_pinch_dist = new_dist
 		elif d.index == _look_index:
 			var dl := d.position - _look_last
 			_look_accum += dl * float(GameState.settings.get("touch_look_sensitivity", 1.0))

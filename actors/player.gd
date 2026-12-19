@@ -43,6 +43,7 @@ var lock_target: Actor = null
 var _lock_marker: Node3D = null
 var _marker_t: float = 0.0
 var _lunge: float = 2.6
+var speed_mult: float = 1.0
 signal lock_changed(target: Actor)
 
 
@@ -135,7 +136,7 @@ func _physics_process(delta: float) -> void:
 	match state:
 		"move":
 			var wade := 0.85 if (GameState.chapter != null and GameState.chapter.terrain_field != null and global_position.y < TerrainField.WATER_Y + 0.05) else 1.0
-			apply_move(move_dir * move_speed * wade, delta)
+			apply_move(move_dir * move_speed * speed_mult * wade, delta)
 			if lock_target != null and lock_target.global_position.distance_to(global_position) < 12.0:
 				face_dir(lock_target.global_position - global_position, delta, 14.0)  # strafe while locked
 				visual.play("run" if move_dir.length() > 0.1 else "idle")

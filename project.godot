@@ -35,6 +35,11 @@ window/handheld/orientation=4
 pointing/emulate_mouse_from_touch=true
 pointing/emulate_touch_from_mouse=false
 
+[physics]
+
+common/physics_jitter_fix=0.5
+common/physics_interpolation=true
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

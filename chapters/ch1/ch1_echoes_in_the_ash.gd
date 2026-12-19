@@ -92,7 +92,7 @@ func build_level() -> void:
 		"saturation": 1.16,
 		"fog_color": Color(0.22, 0.21, 0.34),
 		"fog_sun_scatter": 0.15,
-		"fog_density": 0.0085,
+		"fog_density": 0.0014,
 		"moon_color": Color(0.72, 0.8, 1.0),
 		"moon_energy": 1.3,
 		"dusk_color": Color(1.0, 0.58, 0.36),
@@ -109,6 +109,8 @@ func build_level() -> void:
 	_build_stream()
 	_build_forest_and_props()
 	_build_giant_trees()
+	_build_central_lookout()
+	_build_open_world_landmarks()
 	_flush_rock_parts()
 	_build_ground_cover()
 	_build_ruins()
@@ -153,15 +155,15 @@ func build_level_async() -> void:
 		"saturation": 1.16,
 		"fog_color": Color(0.22, 0.21, 0.34),
 		"fog_sun_scatter": 0.15,
-		"fog_density": 0.0085,
+		"fog_density": 0.0014,
 		"moon_color": Color(0.72, 0.8, 1.0),
 		"moon_energy": 1.3,
 		"dusk_color": Color(1.0, 0.58, 0.36),
 		"dusk_energy": 0.78,
 	})
-	UI.update_loading("Sculpting terrain & mountains...", 0.26)
+	UI.update_loading("Sculpting 1.5 km terrain & mountains...", 0.22)
 	await get_tree().process_frame
-	_build_terrain()
+	await _build_terrain_async()
 	register_checkpoint("start", _grounded(Vector3(0, 0, 6)), 0.0)
 	register_checkpoint("stone_circle", _grounded(CIRCLE_CENTER + Vector3(0, 0, 11)), 0.0)
 	register_checkpoint("ley_lines", _grounded(Vector3(3, 0, -62)), 0.0)
@@ -176,6 +178,10 @@ func build_level_async() -> void:
 	await get_tree().process_frame
 	_build_forest_and_props()
 	_build_giant_trees()
+	UI.update_loading("Raising Central Lookout & distant groves...", 0.66)
+	await get_tree().process_frame
+	_build_central_lookout()
+	_build_open_world_landmarks()
 	_flush_rock_parts()
 	_build_ground_cover()
 	UI.update_loading("Placing world props & collisions...", 0.78)
@@ -196,7 +202,19 @@ func build_level_async() -> void:
 	aeryn.visual.scale = Vector3(1.0, 0.7, 1.0)
 	if _cage_body != null:
 		aeryn.add_collision_exception_with(_cage_body)
-	UI.update_loading("Awakening the Ashen Wilds...", 0.94)
+	UI.update_loading("Warming up twilight shaders...", 0.94)
+	# Render 3 full-angle frames behind the loading overlay so Adreno 640 compiles all world shaders up front
+	if camera_rig != null:
+		var orig_yaw := camera_rig.yaw
+		for wi in 3:
+			camera_rig.yaw = orig_yaw + float(wi) * (TAU / 3.0)
+			camera_rig.rotation = Vector3(0.0, camera_rig.yaw, 0.0)
+			await get_tree().process_frame
+		camera_rig.yaw = orig_yaw
+		camera_rig.rotation = Vector3(0.0, orig_yaw, 0.0)
+	else:
+		await get_tree().process_frame
+	UI.update_loading("Awakening the Ashen Wilds...", 0.99)
 	await get_tree().process_frame
 
 
@@ -219,14 +237,67 @@ func _build_terrain() -> void:
 	terrain_mat.set_shader_parameter("splat_rect", SPLAT_RECT)
 	terrain_mat.set_shader_parameter("splat", _bake_splat())
 	terrain_mat.set_shader_parameter("water_y", TerrainField.WATER_Y)
-	# Sculpted raised & lowered terrain (ArrayMesh + matching HeightMapShape3D) + distant mountain ring
+	# Sculpted 1,500 m x 1,500 m terrain: 1.0 m inner corridor + 2.0 m Central Lookout Peak + 10x10 outer chunks
 	terrain_field = TerrainField.new(STREAM, PATH)
 	add_child(terrain_field.build_node(terrain_mat))
+	add_child(terrain_field.build_lookout_node(terrain_mat))
+	var outer_root := Node3D.new()
+	outer_root.name = "OuterTerrainChunks"
+	add_child(outer_root)
+	for cz in TerrainField.CHUNK_GRID:
+		for cx in TerrainField.CHUNK_GRID:
+			var ch_node := terrain_field.build_outer_chunk(cx, cz, terrain_mat)
+			if ch_node != null:
+				outer_root.add_child(ch_node)
 	MountainRing.build(self)
-	add_wall(Vector3(-23.5, 4, -80), Vector3(1, 10, 200))
-	add_wall(Vector3(23.5, 4, -80), Vector3(1, 10, 200))
-	add_wall(Vector3(0, 4, 15), Vector3(60, 10, 1))
-	add_wall(Vector3(0, 4, -176), Vector3(60, 10, 1))
+	_build_world_boundaries()
+
+
+func _build_terrain_async() -> void:
+	terrain_mat = ShaderMaterial.new()
+	terrain_mat.shader = TERRAIN_SHADER
+	var files := {"grass": "grass", "forest": "leaves", "path": "path", "rock": "rock", "gravel": "gravel"}
+	for layer in files:
+		terrain_mat.set_shader_parameter(layer + "_alb", load("res://assets/terrain/%s_alb.jpg" % files[layer]))
+		terrain_mat.set_shader_parameter(layer + "_nrm", load("res://assets/terrain/%s_nrm.jpg" % files[layer]))
+	terrain_mat.set_shader_parameter("moss_alb", load("res://assets/terrain/moss_alb.jpg"))
+	terrain_mat.set_shader_parameter("detail_nrm", load("res://assets/terrain/detail_nrm.jpg"))
+	terrain_mat.set_shader_parameter("splat_rect", SPLAT_RECT)
+	terrain_mat.set_shader_parameter("splat", _bake_splat())
+	terrain_mat.set_shader_parameter("water_y", TerrainField.WATER_Y)
+	terrain_field = TerrainField.new(STREAM, PATH)
+	add_child(terrain_field.build_node(terrain_mat))
+	add_child(terrain_field.build_lookout_node(terrain_mat))
+	var outer_root := Node3D.new()
+	outer_root.name = "OuterTerrainChunks"
+	add_child(outer_root)
+	var built := 0
+	for cz in TerrainField.CHUNK_GRID:
+		for cx in TerrainField.CHUNK_GRID:
+			var ch_node := terrain_field.build_outer_chunk(cx, cz, terrain_mat)
+			if ch_node != null:
+				outer_root.add_child(ch_node)
+			built += 1
+			if built % 25 == 0:
+				UI.update_loading("Building open-world chunks (%d/100)..." % built, 0.24 + 0.14 * (float(built) / 100.0))
+				await get_tree().process_frame
+	MountainRing.build(self)
+	_build_world_boundaries()
+
+
+func _build_world_boundaries() -> void:
+	if not (TESTBED_SKIP_QUEST and not OS.get_cmdline_user_args().has("--smoke")):
+		# Keep original Chapter 1 corridor walls during --smoke quest run
+		add_wall(Vector3(-23.5, 4, -80), Vector3(1, 10, 200))
+		add_wall(Vector3(23.5, 4, -80), Vector3(1, 10, 200))
+		add_wall(Vector3(0, 4, 15), Vector3(60, 10, 1))
+		add_wall(Vector3(0, 4, -176), Vector3(60, 10, 1))
+	else:
+		# Open-world 1,500 m x 1,500 m perimeter walls at +-740 m
+		add_wall(Vector3(-740.0, 40.0, -75.0), Vector3(4.0, 120.0, 1500.0))
+		add_wall(Vector3(740.0, 40.0, -75.0), Vector3(4.0, 120.0, 1500.0))
+		add_wall(Vector3(0.0, 40.0, -815.0), Vector3(1500.0, 120.0, 4.0))
+		add_wall(Vector3(0.0, 40.0, 665.0), Vector3(1500.0, 120.0, 4.0))
 
 
 ## Splat mask at 0.5 m per pixel: R = dirt path, G = forest floor, B = rock / gravel, remainder = grass.
@@ -1687,3 +1758,210 @@ func _crystal_cluster(p: Vector3, rng: RandomNumberGenerator, size: float = 0.7)
 		mi.rotation = Vector3(rng.randf_range(-0.5, 0.5), rng.randf() * TAU, rng.randf_range(-0.5, 0.5))
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
+
+
+# =====================================================================
+# Milestone G: Central Lookout Peak (52 m) + 1.5 km Open-World Landmarks
+# =====================================================================
+func _build_central_lookout() -> void:
+	var lc := TerrainField.LOOKOUT_CENTER
+	var sy := TerrainField.LOOKOUT_PEAK_Y
+	var stone := mat("lk_stone", Color(0.36, 0.35, 0.39), 0.88)
+	var trim := mat("lk_trim", Color(0.46, 0.43, 0.46), 0.82)
+	var dark_stone := mat("lk_dark", Color(0.24, 0.24, 0.28), 0.90)
+	var amber_glow := mat("lk_amber", Color(1.0, 0.62, 0.22), 0.18, Color(1.0, 0.55, 0.16), 3.2)
+	var beacon_beam := mat("lk_beam", Color(1.0, 0.64, 0.24, 0.22), 0.1, Color(1.0, 0.58, 0.18), 2.4)
+
+	# 1. Broad dressed-stone summit vista terrace (flush with y = 52.0 m peak)
+	add_cyl(Vector3(lc.x, sy - 0.38, lc.y), 10.6, 0.84, dark_stone, true, 16)
+	add_cyl(Vector3(lc.x, sy + 0.03, lc.y), 10.0, 0.08, stone, true, 16)
+
+	# 2. Low stone parapet segments & 8 vista pillars around the rim (leaving spiral trail arrival open!)
+	var entry_ang := fposmod(TerrainField.LOOKOUT_TRAIL_START_ANG + TerrainField.LOOKOUT_TRAIL_TURNS * TAU, TAU)
+	for i in 12:
+		var a := float(i) / 12.0 * TAU
+		var diff := absf(angle_difference(a, entry_ang))
+		if diff < 0.46:
+			continue  # wide clear entrance for the spiral trail
+		var px := lc.x + cos(a) * 9.5
+		var pz := lc.y + sin(a) * 9.5
+		# Low parapet wall block
+		add_box(Vector3(px, sy + 0.48, pz), Vector3(0.75, 0.92, 3.1), stone, true, -a)
+		if i % 2 == 0:
+			# Tall carved vista pillar with warm lantern cap
+			add_cyl(Vector3(px, sy + 1.85, pz), 0.46, 3.7, trim, true, 8, 0.38)
+			add_box(Vector3(px, sy + 3.85, pz), Vector3(1.05, 0.28, 1.05), dark_stone, false, -a)
+
+	# 3. Grand Northern Stone Vista Archway framing the distant twilight lake & mountain peaks
+	var arch_z := lc.y - 8.6
+	add_box(Vector3(lc.x - 3.2, sy + 3.4, arch_z), Vector3(1.15, 6.8, 1.15), trim, true)
+	add_box(Vector3(lc.x + 3.2, sy + 3.4, arch_z), Vector3(1.15, 6.8, 1.15), trim, true)
+	add_box(Vector3(lc.x, sy + 7.1, arch_z), Vector3(8.4, 1.05, 1.45), dark_stone, true)
+	add_box(Vector3(lc.x, sy + 7.85, arch_z), Vector3(6.2, 0.55, 1.05), trim, false)
+
+	# 4. Central Amber Flame Brazier & Tall Valley Beacon (visible from 600+ m across the 1.5 km map!)
+	add_cyl(Vector3(lc.x, sy + 0.35, lc.y), 2.5, 0.65, dark_stone, true, 8)
+	add_cyl(Vector3(lc.x, sy + 1.05, lc.y), 1.6, 0.85, stone, true, 8)
+	add_cyl(Vector3(lc.x, sy + 1.65, lc.y), 1.15, 0.45, trim, true, 8, 1.35)
+	# Glowing amber flame core
+	var flame := add_cyl(Vector3(lc.x, sy + 2.95, lc.y), 0.72, 2.4, amber_glow, false, 6, 0.08)
+	flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Tall vertical amber beacon shaft for long-distance landmark visibility
+	var beam := add_cyl(Vector3(lc.x, sy + 19.0, lc.y), 0.42, 34.0, beacon_beam, false, 8, 0.12)
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var beacon_light := OmniLight3D.new()
+	beacon_light.light_color = Color(1.0, 0.62, 0.25)
+	beacon_light.light_energy = 5.5
+	beacon_light.omni_range = 38.0
+	beacon_light.position = Vector3(lc.x, sy + 3.8, lc.y)
+	add_child(beacon_light)
+
+	# 5. Glowing stone waypoint lanterns along the 1.5-turn spiral climb
+	for li in 12:
+		var u := float(li) / 11.0 * 0.94
+		var tp := terrain_field.lookout_trail_point(u)
+		var out_dir := Vector2(tp.x - lc.x, tp.z - lc.y).normalized()
+		var lp := Vector3(tp.x + out_dir.x * 2.9, 0.0, tp.z + out_dir.y * 2.9)
+		lp.y = ground_height(lp.x, lp.z)
+		add_cyl(Vector3(lp.x, lp.y + 0.85, lp.z), 0.24, 1.7, dark_stone, true, 6)
+		var cap := add_cyl(Vector3(lp.x, lp.y + 1.92, lp.z), 0.28, 0.48, amber_glow, false, 6, 0.14)
+		cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if li == 0 or li == 5 or li == 10:
+			var wl := OmniLight3D.new()
+			wl.light_color = Color(1.0, 0.65, 0.28)
+			wl.light_energy = 2.2
+			wl.omni_range = 14.0
+			wl.position = Vector3(lp.x, lp.y + 2.2, lp.z)
+			add_child(wl)
+
+
+func _build_open_world_landmarks() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 70701
+
+	# 1. Chunked distant-culled tree groves & boulder clusters across the 1,500 m x 1,500 m world
+	var pine_models := [
+		"res://assets/nature_q/PineTree_1.glb",
+		"res://assets/nature_q/PineTree_2.glb",
+		"res://assets/nature_q/PineTree_3.glb",
+	]
+	var tree_models := [
+		"res://assets/nature_q/CommonTree_1.glb",
+		"res://assets/nature_q/CommonTree_2.glb",
+		"res://assets/nature_q/CommonTree_3.glb",
+		"res://assets/nature_q/CommonTree_5.glb",
+	]
+	var pine_buckets: Array = [[], [], []]
+	var tree_buckets: Array = [[], [], [], []]
+	var rock_xforms: Array = []
+
+	var lc := TerrainField.LOOKOUT_CENTER
+	for _i in 620:
+		var wx := rng.randf_range(TerrainField.WORLD_X_MIN + 35.0, TerrainField.WORLD_X_MAX - 35.0)
+		var wz := rng.randf_range(TerrainField.WORLD_Z_MIN + 35.0, TerrainField.WORLD_Z_MAX - 35.0)
+		# Keep Chapter 1 inner corridor and Central Lookout Peak clear
+		if wx > -46.0 and wx < 46.0 and wz > -198.0 and wz < 34.0:
+			continue
+		if Vector2(wx, wz).distance_to(lc) < 68.0:
+			continue
+		var gy := ground_height(wx, wz)
+		if gy < TerrainField.WATER_Y + 0.85:
+			continue
+		var roll := rng.randf()
+		var yaw := rng.randf() * TAU
+		if roll < 0.46:
+			var sc := rng.randf_range(2.4, 4.2)
+			pine_buckets[rng.randi() % 3].append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), Vector3(wx, gy - 0.35, wz)))
+		elif roll < 0.86:
+			var sc := rng.randf_range(2.2, 3.8)
+			tree_buckets[rng.randi() % 4].append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), Vector3(wx, gy - 0.35, wz)))
+		else:
+			var sc := rng.randf_range(1.6, 3.2)
+			rock_xforms.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), Vector3(wx, gy - 0.25, wz)))
+
+	for pi in pine_models.size():
+		if ResourceLoader.exists(pine_models[pi]) and not (pine_buckets[pi] as Array).is_empty():
+			ENV.scatter(self, pine_models[pi], pine_buckets[pi], {}, 150.0, 520.0, false, "")
+	for ti in tree_models.size():
+		if ResourceLoader.exists(tree_models[ti]) and not (tree_buckets[ti] as Array).is_empty():
+			ENV.scatter(self, tree_models[ti], tree_buckets[ti], {}, 150.0, 480.0, false, "")
+	var rock_glb := LIB + "wave2/boulder_cluster_mossy.glb"
+	if ResourceLoader.exists(rock_glb) and not rock_xforms.is_empty():
+		ENV.scatter(self, rock_glb, rock_xforms, {}, 150.0, 420.0, false, "")
+
+	# 2. 16 Giant Ancient Trees crowning distant valley ridges (dramatic silhouettes from the 52 m Lookout!)
+	var giant_glb := LIB + "wave2/giant_ancient_tree.glb"
+	if ResourceLoader.exists(giant_glb):
+		var gspecs := [
+			Vector2(180.0, -185.0), Vector2(360.0, -210.0), Vector2(210.0, -420.0), Vector2(-145.0, -260.0),
+			Vector2(-290.0, -175.0), Vector2(-380.0, -390.0), Vector2(-460.0, -40.0), Vector2(-190.0, 210.0),
+			Vector2(-410.0, 290.0), Vector2(140.0, 220.0), Vector2(340.0, 150.0), Vector2(490.0, -40.0),
+			Vector2(450.0, -410.0), Vector2(-40.0, -490.0), Vector2(40.0, 390.0), Vector2(-520.0, -260.0),
+		]
+		var gxforms: Array = []
+		for gp in gspecs:
+			var gy := ground_height(gp.x, gp.y)
+			if gy < TerrainField.WATER_Y + 0.5:
+				continue
+			var gs := rng.randf_range(1.4, 2.2)
+			gxforms.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * gs), Vector3(gp.x, gy - 0.6 * gs, gp.y)))
+		ENV.scatter(self, giant_glb, gxforms, {}, 250.0, 780.0, false, "")
+
+	# 3. Six Distant Book 1 Landmarks across the outer quadrants (ruined archways, ley spires & beacons)
+	var ruin_stone := mat("ow_ruin", Color(0.32, 0.31, 0.36), 0.9)
+	var ley_glow := mat("ow_ley", Color(0.32, 0.85, 1.0), 0.12, Color(0.25, 0.78, 1.0), 2.8)
+	var fire_glow := mat("ow_fire", Color(1.0, 0.56, 0.22), 0.18, Color(1.0, 0.48, 0.15), 2.8)
+	var landmarks := [
+		[Vector2(175.0, -235.0), "arch", ley_glow],     # North-East Lakeshore Ruined Arch
+		[Vector2(-265.0, -330.0), "spire", ley_glow],   # North-West Ridge Ley Spire
+		[Vector2(15.0, -510.0), "arch", fire_glow],     # Far North Mountain Pass Gate
+		[Vector2(-220.0, 255.0), "beacon", fire_glow],  # South-West Ancient Watch Beacon
+		[Vector2(305.0, 230.0), "beacon", fire_glow],   # South-East Frontier Outpost
+		[Vector2(455.0, -85.0), "spire", ley_glow],     # Far East Ridge Monolith
+	]
+	for lm in landmarks:
+		var p2: Vector2 = lm[0]
+		var kind: String = lm[1]
+		var gm: Material = lm[2]
+		var gy := ground_height(p2.x, p2.y)
+		if kind == "arch":
+			add_box(Vector3(p2.x - 4.5, gy + 5.5, p2.y), Vector3(1.8, 11.5, 1.8), ruin_stone, true)
+			add_box(Vector3(p2.x + 4.5, gy + 5.5, p2.y), Vector3(1.8, 11.5, 1.8), ruin_stone, true)
+			add_box(Vector3(p2.x, gy + 11.6, p2.y), Vector3(11.8, 1.8, 2.2), ruin_stone, true)
+			var orb := add_cyl(Vector3(p2.x, gy + 13.8, p2.y), 0.85, 2.6, gm, false, 6, 0.15)
+			orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		elif kind == "spire":
+			add_cyl(Vector3(p2.x, gy + 1.2, p2.y), 4.2, 2.6, ruin_stone, true, 8)
+			var sp := add_cyl(Vector3(p2.x, gy + 11.0, p2.y), 1.6, 18.0, gm, false, 6, 0.15)
+			sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		else:
+			add_cyl(Vector3(p2.x, gy + 4.5, p2.y), 2.4, 9.5, ruin_stone, true, 8, 1.8)
+			var bf := add_cyl(Vector3(p2.x, gy + 11.5, p2.y), 1.1, 4.5, gm, false, 6, 0.15)
+			bf.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Quick-jump helper for the free-roam Scale & Traversal HUD (alternates Summit <-> Trailhead).
+func jump_to_lookout(to_summit: bool) -> void:
+	if player == null or terrain_field == null:
+		return
+	var lc := TerrainField.LOOKOUT_CENTER
+	if to_summit:
+		var pos := Vector3(lc.x - 4.5, TerrainField.LOOKOUT_PEAK_Y + 0.75, lc.y + 3.5)
+		dbg_teleport(pos)
+		player.rotation.y = 0.65
+		if camera_rig != null:
+			camera_rig.yaw = 0.65
+			camera_rig.pitch = -0.18
+			camera_rig.snap()
+			camera_rig.yaw = 0.65
+	else:
+		var tp := terrain_field.lookout_trail_point(0.0)
+		var pos := Vector3(tp.x - 4.0, ground_height(tp.x - 4.0, tp.z + 2.0) + 0.75, tp.z + 2.0)
+		dbg_teleport(pos)
+		var yaw_to_peak := atan2(-(lc.x - pos.x), -(lc.y - pos.z))
+		player.rotation.y = yaw_to_peak
+		if camera_rig != null:
+			camera_rig.yaw = yaw_to_peak
+			camera_rig.pitch = 0.12
+			camera_rig.snap()
+			camera_rig.yaw = yaw_to_peak

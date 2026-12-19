@@ -1,19 +1,19 @@
 class_name MountainRing
 extends RefCounted
-## Distant jagged mountain ridge ring wrapping the Ashen Wilds valley.
-## Single ArrayMesh (1 draw call, 0 collision, no shadows) with 120 angular segments x 4 concentric rings.
+## Distant jagged mountain ridge ring wrapping the full 1,500 m x 1,500 m Ashen Wilds valley.
+## Single ArrayMesh (1 draw call, 0 collision, no shadows) with 144 angular segments x 4 concentric rings.
 
 const SHADER := preload("res://shaders/mountain_ridge.gdshader")
 const ROCK_ALB := preload("res://assets/terrain/rock_alb.jpg")
 
 static func build(parent: Node3D) -> MeshInstance3D:
-	var segs := 120
-	# Concentric elliptical rings around (0, 0, -80): [rx, rz, height_scale, base_y]
+	var segs := 144
+	# Concentric elliptical rings around (0, 0, -75) framing the 1,500 m x 1,500 m world: [rx, rz, height_scale, base_y]
 	var rings := [
-		[62.0, 134.0, 0.0, -4.0],    # inner skirt tucked below terrain edges
-		[96.0, 168.0, 0.55, 5.0],    # mid foothills
-		[144.0, 218.0, 1.0, 10.0],   # distant jagged peak crest
-		[196.0, 270.0, 0.25, -10.0], # outer back-slope
+		[810.0, 810.0, 0.0, -25.0],    # inner skirt tucked below outer terrain rim
+		[1010.0, 1010.0, 0.48, 22.0],  # mid foothills
+		[1260.0, 1260.0, 1.0, 48.0],   # distant jagged peak crest (160-280 m tall)
+		[1560.0, 1560.0, 0.22, -35.0], # outer back-slope
 	]
 	var ring_n := rings.size()
 	var verts := PackedVector3Array()
@@ -35,16 +35,16 @@ static func build(parent: Node3D) -> MeshInstance3D:
 			var a := float(si % segs) / float(segs) * TAU
 			var ca := cos(a)
 			var sa := sin(a)
-			# Natural layered alpine silhouette — taller grand peaks to the north (-Z, sa < 0)
+			# Grand layered alpine silhouette — tallest peaks to the north (-Z, sa < 0)
 			var north_boost := 1.0 + 0.35 * maxf(-sa, 0.0)
-			var ridge := absf(sin(a * 4.0 + 0.5)) * 16.0
-			ridge += absf(sin(a * 9.0 - 1.2)) * 9.0
-			ridge += absf(cos(a * 17.0 + 2.3)) * 4.5
-			ridge += sin(a * 2.0 - 0.6) * 5.0 + 9.0
+			var ridge := absf(sin(a * 4.0 + 0.5)) * 78.0
+			ridge += absf(sin(a * 9.0 - 1.2)) * 46.0
+			ridge += absf(cos(a * 17.0 + 2.3)) * 22.0
+			ridge += sin(a * 2.0 - 0.6) * 24.0 + 46.0
 			var y := by + ridge * hs * north_boost
 			var idx := ri * cols + si
 			verts[idx] = Vector3(ca * rx, y, sa * rz)
-			uvs[idx] = Vector2(float(si) / float(segs) * 6.0, float(ri) / float(ring_n - 1))
+			uvs[idx] = Vector2(float(si) / float(segs) * 10.0, float(ri) / float(ring_n - 1))
 			norms[idx] = Vector3.UP
 
 	for ri in ring_n - 1:
@@ -92,7 +92,7 @@ static func build(parent: Node3D) -> MeshInstance3D:
 	mi.name = "DistantMountainRing"
 	mi.mesh = mesh
 	mi.material_override = mat
-	mi.position = Vector3(0.0, 0.0, -80.0)
+	mi.position = Vector3(0.0, 0.0, -75.0)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(mi)
 	return mi
