@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bs75t1gybttic"
-path="res://.godot/imported/log_ember_charred_bark_alb.jpg-cd68bdf8431c7e38b3fcf7fcd270ae96.ctex"
+uid="uid://b5hf2s33i7l7n"
+path="res://.godot/imported/log_ember_charred_Bark014_1K-JPG_NormalGL.jpg-f93c4f40f356217eb526bb15915c6bcf.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "8a0e623140b9f9044146edad084e797f"
+"md5": "a118e49cb1cfeda33e2e1f7deb2084ee"
 }
 
 [deps]
 
-source_file="res://assets/lib/wave2/log_ember_charred_bark_alb.jpg"
-dest_files=["res://.godot/imported/log_ember_charred_bark_alb.jpg-cd68bdf8431c7e38b3fcf7fcd270ae96.ctex"]
+source_file="res://assets/lib/wave2/log_ember_charred_Bark014_1K-JPG_NormalGL.jpg"
+dest_files=["res://.godot/imported/log_ember_charred_Bark014_1K-JPG_NormalGL.jpg-f93c4f40f356217eb526bb15915c6bcf.ctex"]
 
 [params]
 

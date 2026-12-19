@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dshde5foskwyb"
-path="res://.godot/imported/log_hollow_split_bark_alb.jpg-54be653ba77d243c21a2b84e6054555f.ctex"
+uid="uid://dp3k3f1oosj64"
+path="res://.godot/imported/log_ember_charred_timber_nrm.jpg-e55ade0a54ad5fdc6187eb9969ed791d.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "8a0e623140b9f9044146edad084e797f"
+"md5": "06160abe48c5d05d3d9897f0154f7e70"
 }
 
 [deps]
 
-source_file="res://assets/lib/wave2/log_hollow_split_bark_alb.jpg"
-dest_files=["res://.godot/imported/log_hollow_split_bark_alb.jpg-54be653ba77d243c21a2b84e6054555f.ctex"]
+source_file="res://assets/lib/wave2/log_ember_charred_timber_nrm.jpg"
+dest_files=["res://.godot/imported/log_ember_charred_timber_nrm.jpg-e55ade0a54ad5fdc6187eb9969ed791d.ctex"]
 
 [params]
 

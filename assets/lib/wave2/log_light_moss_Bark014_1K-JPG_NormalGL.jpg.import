@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2atfbv34k3ua"
-path="res://.godot/imported/log_light_moss_bark_alb.jpg-b422a0c73ff0f6aa7f61d6252ea1a8c6.ctex"
+uid="uid://uxnvato1m82"
+path="res://.godot/imported/log_light_moss_Bark014_1K-JPG_NormalGL.jpg-29861090609326c3b18b70eb5cd10c95.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "8a0e623140b9f9044146edad084e797f"
+"md5": "a118e49cb1cfeda33e2e1f7deb2084ee"
 }
 
 [deps]
 
-source_file="res://assets/lib/wave2/log_light_moss_bark_alb.jpg"
-dest_files=["res://.godot/imported/log_light_moss_bark_alb.jpg-b422a0c73ff0f6aa7f61d6252ea1a8c6.ctex"]
+source_file="res://assets/lib/wave2/log_light_moss_Bark014_1K-JPG_NormalGL.jpg"
+dest_files=["res://.godot/imported/log_light_moss_Bark014_1K-JPG_NormalGL.jpg-29861090609326c3b18b70eb5cd10c95.ctex"]
 
 [params]
 

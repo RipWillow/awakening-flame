@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0knsiet0ja3d"
-path="res://.godot/imported/log_dry_bark_bark_nrm.jpg-1dc3c07e6d27961b7f1e3d4895208a50.ctex"
+uid="uid://bughp08i16do"
+path="res://.godot/imported/log_dry_bark_Bark014_1K-JPG_Color.jpg-e13b00e865c1bf72a69aef81a23c4164.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "84caecba6094158ca5a2aef1b8c70342"
+"md5": "ab5cf35b95d56f8f4b0b33c21028542f"
 }
 
 [deps]
 
-source_file="res://assets/lib/wave2/log_dry_bark_bark_nrm.jpg"
-dest_files=["res://.godot/imported/log_dry_bark_bark_nrm.jpg-1dc3c07e6d27961b7f1e3d4895208a50.ctex"]
+source_file="res://assets/lib/wave2/log_dry_bark_Bark014_1K-JPG_Color.jpg"
+dest_files=["res://.godot/imported/log_dry_bark_Bark014_1K-JPG_Color.jpg-e13b00e865c1bf72a69aef81a23c4164.ctex"]
 
 [params]
 
