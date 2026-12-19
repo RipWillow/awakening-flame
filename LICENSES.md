@@ -17,4 +17,9 @@ unless a row says otherwise. Hero and faction character models are original work
 | Mech "Stan" (Mech pack) | Quaternius, https://quaternius.com (glbs via github.com/trebeljahr/quaternius-showcase) | CC0 1.0 | Voltstalker Sentinel enemy (slate recolour, energy rim, dithered phasing) | assets/creatures_q/ |
 | Bark012 (1K-JPG) | ambientCG, https://ambientcg.com/view?id=Bark012 | CC0 1.0 | Triplanar glowing tree bark (color+AO at 512, normal at 256) | assets/terrain/bark_* |
 
+| Realistic trees (tree_small_02, jacaranda_tree, fir_sapling, island_tree_02) | Poly Haven, https://polyhaven.com | CC0 1.0 | Realistic photo-textured canopy trees + cross-card impostors (decimated & shrunk for web) | assets/trees_r/ |
+| Nature & ruin props (shrub_01-04, fern_02, dandelion_01, nettle_plant, dry_branches_medium_01, forest_ground_04_rock, moss_01, namaqualand_boulder_03/04, rock_moss_set_01, rock_01, tree_stump_01/02, gothic_statue_01, modular_fort_01) | Poly Haven, https://polyhaven.com | CC0 1.0 | Ground cover, rocks, stumps, ruins, and environmental library assets | assets/lib/ |
+| Terrain detail & litter textures (detail_nrm, gravel, leaves, moss) | ambientCG / Poly Haven | CC0 1.0 | High-frequency terrain detail normals, pebble/gravel, leaf litter, and moss PBR maps | assets/terrain/ |
+| Realistic Chapter 1 creatures (ley_wyrmling, voltstalker_sentinel) | Custom Blender + CC0 PBR textures | CC0 1.0 | Upgraded rigged/textured Chapter 1 creatures | assets/creatures_r/ |
+
 Originals and downloads are kept outside the game in /workspace/awakening-game/world_src/.

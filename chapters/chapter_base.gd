@@ -108,11 +108,11 @@ func setup_environment(p: Dictionary) -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = p.get("ambient", Color(0.34, 0.38, 0.55))
 	env.ambient_light_energy = float(p.get("ambient_energy", 0.85))
-	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY  # wet ground and puddles mirror the twilight sky
 	# cinematic grade: filmic ACES curve, gentle contrast and saturation lift
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_exposure = float(p.get("exposure", 1.05))
-	env.tonemap_white = 6.0
+	env.tonemap_white = float(p.get("white", 4.5))
 	env.adjustment_enabled = true
 	env.adjustment_contrast = float(p.get("contrast", 1.06))
 	env.adjustment_saturation = float(p.get("saturation", 1.12))
@@ -344,34 +344,40 @@ func add_embers(pos: Vector3, extents: Vector3, col: Color, amount: int = 24) ->
 
 ## Trees (Quaternius CC0 models, glowing triplanar bark) drawn as chunked MultiMeshes + one collision body.
 ## points: Array of Vector4(x, z, scale, yaw). canopy_col is kept for API compatibility.
+## Realistic CC0 trees (Poly Haven via assets_lib + tools/blender/tree_cards.py): [name, weight, min height, max height].
+const R_TREES := [["tree_small_02", 5, 8.0, 11.5], ["jacaranda_tree", 3, 11.0, 14.5], ["fir_sapling", 2, 4.2, 6.2], ["island_tree_02", 1, 5.5, 7.0]]
+
+
 func add_forest(points: Array, _canopy_col: Color = Color.BLACK) -> void:
 	if points.is_empty():
 		return
+	var variants: Array = []
 	var total := 0
-	for v in TREE_VARIANTS:
-		total += int(v[1])
-	var groups: Dictionary = {}
+	for v in R_TREES:
+		if ResourceLoader.exists(TreeKit.ROOT + v[0] + "/" + v[0] + ".glb"):
+			variants.append(v)
+			total += int(v[1])
 	var body := StaticBody3D.new()
 	body.collision_layer = Actor.LAYER_WORLD
 	body.collision_mask = 0
 	add_child(body)
+	var groups: Dictionary = {}
 	for i in points.size():
 		var pt: Vector4 = points[i]  # x, z, scale, yaw
 		var hv := absi(hash(Vector2i(int(pt.x * 10.0), int(pt.y * 10.0))))
-		var pick := hv % total
-		var name := ""
-		for v in TREE_VARIANTS:
-			pick -= int(v[1])
+		var pick := hv % maxi(total, 1)
+		var v: Array = variants[0]
+		for vv in variants:
+			pick -= int(vv[1])
 			if pick < 0:
-				name = v[0]
+				v = vv
 				break
-		var path := NATURE + name + ".glb"
-		var bb := ENV.bounds(path)
-		var target := 9.5 * pt.z * (0.85 + float(hv % 7) * 0.05)
-		var k := target / maxf(bb.size.y, 0.1)
-		if not groups.has(path):
-			groups[path] = []
-		groups[path].append(Transform3D(Basis(Vector3.UP, pt.w).scaled(Vector3(k, k, k)), Vector3(pt.x, -0.08, pt.y)))
+		var info := TreeKit.load_tree(v[0])
+		var target := lerpf(v[2], v[3], clampf((pt.z - 0.7) / 0.65, 0.0, 1.0)) * (0.92 + float(hv % 9) * 0.02)
+		var k := target / maxf(float(info["h"]), 0.1)
+		if not groups.has(v[0]):
+			groups[v[0]] = []
+		groups[v[0]].append(Transform3D(Basis(Vector3.UP, pt.w).scaled(Vector3(k, k, k)), Vector3(pt.x, -0.05, pt.y)))
 		var cs := CollisionShape3D.new()
 		var sh := CylinderShape3D.new()
 		sh.radius = 0.35 * pt.z
@@ -379,8 +385,8 @@ func add_forest(points: Array, _canopy_col: Color = Color.BLACK) -> void:
 		cs.shape = sh
 		cs.position = Vector3(pt.x, 3.0 * pt.z, pt.y)
 		body.add_child(cs)
-	for path in groups:
-		ENV.scatter(self, path, groups[path], {}, 48.0, 120.0, true)
+	for tname in groups:
+		TreeKit.scatter(self, tname, groups[tname])
 
 
 ## Scatter a nature-pack prop as chunked MultiMeshes. hq=true hides it on the Low graphics setting.

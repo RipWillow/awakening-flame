@@ -62,15 +62,18 @@ func build_level() -> void:
 		"sun_dir": Vector3(-0.15, -0.05, -1.0),
 		"moon1_dir": Vector3(0.62, 0.55, -0.56),
 		"moon2_dir": Vector3(-0.35, 0.3, -0.89),
-		"ambient": Color(0.33, 0.38, 0.55),
-		"ambient_energy": 0.85,
+		"ambient": Color(0.36, 0.42, 0.6),
+		"ambient_energy": 1.5,
+		"exposure": 1.25,
+		"contrast": 1.1,
+		"saturation": 1.15,
 		"fog_color": Color(0.2, 0.2, 0.32),
 		"fog_sun_scatter": 0.12,
-		"fog_density": 0.018,
+		"fog_density": 0.011,
 		"moon_color": Color(0.72, 0.8, 1.0),
-		"moon_energy": 0.95,
+		"moon_energy": 1.3,
 		"dusk_color": Color(1.0, 0.58, 0.36),
-		"dusk_energy": 0.5,
+		"dusk_energy": 0.72,
 	})
 	register_checkpoint("start", Vector3(0, 0, 6), 0.0)
 	register_checkpoint("stone_circle", CIRCLE_CENTER + Vector3(0, 0, 11), 0.0)
@@ -109,9 +112,13 @@ var splat_img: Image = null
 func _build_terrain() -> void:
 	terrain_mat = ShaderMaterial.new()
 	terrain_mat.shader = TERRAIN_SHADER
-	for layer in ["grass", "forest", "path", "rock"]:
-		terrain_mat.set_shader_parameter(layer + "_alb", load("res://assets/terrain/%s_alb.jpg" % layer))
-		terrain_mat.set_shader_parameter(layer + "_nrm", load("res://assets/terrain/%s_nrm.jpg" % layer))
+	# forest floor = leaf litter (ScatteredLeaves008); gravel + moss + detail normals are High-only extras
+	var files := {"grass": "grass", "forest": "leaves", "path": "path", "rock": "rock", "gravel": "gravel"}
+	for layer in files:
+		terrain_mat.set_shader_parameter(layer + "_alb", load("res://assets/terrain/%s_alb.jpg" % files[layer]))
+		terrain_mat.set_shader_parameter(layer + "_nrm", load("res://assets/terrain/%s_nrm.jpg" % files[layer]))
+	terrain_mat.set_shader_parameter("moss_alb", load("res://assets/terrain/moss_alb.jpg"))
+	terrain_mat.set_shader_parameter("detail_nrm", load("res://assets/terrain/detail_nrm.jpg"))
 	terrain_mat.set_shader_parameter("splat_rect", SPLAT_RECT)
 	terrain_mat.set_shader_parameter("splat", _bake_splat())
 	# visual ground: a flat plane with tangents; collision stays the simple box
@@ -168,7 +175,11 @@ func _bake_splat() -> ImageTexture:
 				r /= tot
 				g /= tot
 				b /= tot
-			img.set_pixel(x, y, Color(r, g, b, 1.0))
+			# wetness: stream banks, plus a few low puddles on the path and the forest floor
+			var wet := 1.0 - smoothstep(1.2, 3.4, ds + n2 * 0.6)
+			wet = maxf(wet, r * clampf((n * 0.5 + n2 * 0.5) * 3.0 - 1.1, 0.0, 1.0))
+			wet = maxf(wet, g * clampf(n2 * 2.5 - 1.6, 0.0, 0.8))
+			img.set_pixel(x, y, Color(r, g, b, wet))
 	splat_img = img
 	return ImageTexture.create_from_image(img)
 
@@ -201,7 +212,22 @@ func _build_jump_spots() -> void:
 	sm2.rotation.x = PI
 	sm2.position.y = -0.45
 	_shard.add_child(sm2)
-	_shard_light = add_omni(SHARD_POS + Vector3(0, 0.9, 0), Color(1.0, 0.5, 0.15), 1.1, 6.0)
+	var flame_aura := MeshInstance3D.new()
+	var fa_mesh := SphereMesh.new()
+	fa_mesh.radius = 0.36
+	fa_mesh.height = 0.72
+	fa_mesh.radial_segments = 16
+	fa_mesh.rings = 10
+	flame_aura.mesh = fa_mesh
+	var fa_mat := ShaderMaterial.new()
+	fa_mat.shader = preload("res://shaders/vfx_fire_plasma.gdshader")
+	fa_mat.set_shader_parameter("alpha_boost", 0.85)
+	fa_mat.set_shader_parameter("displace", 0.09)
+	flame_aura.material_override = fa_mat
+	flame_aura.position.y = -0.18
+	_shard.add_child(flame_aura)
+	add_embers(SHARD_POS + Vector3(0, 0.6, 0), Vector3(0.5, 0.6, 0.5), Color(1.0, 0.55, 0.15), 18)
+	_shard_light = add_omni(SHARD_POS + Vector3(0, 0.9, 0), Color(1.0, 0.52, 0.15), 2.2, 8.0)
 	var a := Area3D.new()
 	a.collision_layer = 0
 	a.collision_mask = Actor.LAYER_PARTY
@@ -301,24 +327,34 @@ func _build_forest_and_props() -> void:
 		if _clear_of_landmarks(p):
 			pts.append(Vector4(p.x, p.z, rng.randf_range(0.7, 1.2), rng.randf() * TAU))
 			interior += 1
+	# outer treeline belt (frames both banks past the stream so the horizon reads as deep twilight woods)
+	var oz := 18.0
+	while oz > -182.0:
+		for side in [-1.0, 1.0]:
+			var op := Vector3(side * rng.randf_range(23.5, 37.0), 0, oz + rng.randf_range(-2.0, 2.0))
+			if _dist_to_polyline(op, STREAM) > 2.6:
+				pts.append(Vector4(op.x, op.z, rng.randf_range(0.95, 1.45), rng.randf() * TAU))
+		oz -= 4.8
 	add_forest(pts, Color(0.06, 0.13, 0.13))
 	# Kenney CC0 rocks with the triplanar CC0 rock + moss material; phosphorescent fungi stay emissive.
-	var rock_m := ENV.m("rock")
-	var rocks := ["rock_largeA", "rock_largeB", "rock_largeC", "rock_largeD", "rock_largeE", "rock_largeF", "rock_tallA", "rock_tallB", "stone_largeA", "stone_largeB"]
+	# Poly Haven CC0 photo-scanned rocks (mossy sets, a boulder, field stones); some half-sunk into the ground.
+	var rocks := [["rocks/rock_moss_set_01", 1.0, 1.6], ["rocks/rock_moss_set_02", 1.0, 1.6], ["rocks/boulder_01", 0.8, 1.5], ["rocks/rock_07", 1.2, 2.4], ["rocks/rock_09", 1.2, 2.4], ["rocks/stone_01", 1.5, 3.0]]
 	var placed := 0
 	tries = 0
-	while placed < 28 and tries < 400:
+	while placed < 30 and tries < 400:
 		tries += 1
 		var p := Vector3(rng.randf_range(-20.0, 20.0), 0, rng.randf_range(10.0, -170.0))
 		if not _clear_of_landmarks(p):
 			continue
-		var s := rng.randf_range(2.0, 4.0)
-		add_prop(KENNEY + str(rocks[rng.randi() % rocks.size()]) + ".glb", p, s, rng.randf() * TAU, 0.45 * s, 2.0 * s, rock_m)
+		var r: Array = rocks[rng.randi() % rocks.size()]
+		var s := rng.randf_range(r[1], r[2])
+		var node := add_prop(LIB + str(r[0]) + ".glb", p + Vector3(0, -0.12 * s, 0), s, rng.randf() * TAU, 0.45 * s, 1.2 * s, null)
+		if node == null:
+			add_prop(KENNEY + "rock_largeA.glb", p, 2.5, rng.randf() * TAU, 1.1, 5.0, ENV.m("rock"))
 		placed += 1
-	var fungus := mat("fungus", Color(0.3, 0.8, 0.75), 0.6, Color(0.25, 1.0, 0.85), 2.2)
 	var fungus_spots := [Vector3(-4, 0, 1), Vector3(4.5, 0, -6), Vector3(-6, 0, -20), Vector3(5, 0, -33), Vector3(-9, 0, -52), Vector3(7, 0, -62), Vector3(-7, 0, -80), Vector3(5, 0, -108), Vector3(-6, 0, -138), Vector3(6, 0, -158)]
 	for p in fungus_spots:
-		add_prop(KENNEY + ("mushroom_tanGroup.glb" if rng.randf() < 0.5 else "mushroom_redGroup.glb"), p, 2.2, rng.randf() * TAU, 0.0, 0.0, fungus)
+		_crystal_cluster(p, rng, rng.randf_range(0.5, 0.9))
 	for i in 3:
 		add_omni(fungus_spots[i * 3] + Vector3(0, 0.6, 0), Color(0.3, 1.0, 0.85), 0.8, 5.0)
 	# Quaternius CC0 bushes, mossy rocks, stumps and logs.
@@ -334,10 +370,20 @@ func _build_forest_and_props() -> void:
 			moss_rocks[moss_rocks.keys()[i % 4]].append(xf.scaled_local(Vector3.ONE * 1.4))
 		else:
 			bushes["Bush_1" if i % 2 == 0 else "Bush_2"].append(xf)
+	# Poly Haven shrubs and mossy rock sets in place of the low-poly kit pieces
+	var shrub_lib := ["foliage/shrub_02", "foliage/shrub_04"]
+	var bi := 0
 	for k in bushes:
-		scatter_props(k, bushes[k], {"Green": "leaf_low"}, 40.0, 90.0, true)
+		var lst: Array = []
+		for xf in bushes[k]:
+			lst.append((xf as Transform3D).scaled_local(Vector3.ONE * 0.75))
+		_scatter_lib(shrub_lib[bi % 2], lst, 40.0, 80.0, true, false)
+		bi += 1
+	var mr: Array = []
 	for k in moss_rocks:
-		scatter_props(k, moss_rocks[k], {"Green": "moss"}, 40.0, 90.0, true)
+		for xf in moss_rocks[k]:
+			mr.append((xf as Transform3D).scaled_local(Vector3.ONE * 0.6))
+	_scatter_lib("rocks/rock_moss_set_02", mr, 40.0, 90.0, true, false)
 	var wood := {"Wood": "bark_dim", "Green": "moss", "DarkGreen": "leaf_low"}
 	var stumps: Array = [Transform3D(Basis(Vector3.UP, 0.4).scaled(Vector3.ONE * 1.8), Vector3(-5, 0, 4))]
 	var logs: Array = [Transform3D(Basis(Vector3.UP, 1.2).scaled(Vector3.ONE * 1.6), Vector3(5.5, 0, 9))]
@@ -350,7 +396,11 @@ func _build_forest_and_props() -> void:
 			stumps.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * rng.randf_range(1.4, 2.2)), p))
 		else:
 			logs.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * rng.randf_range(1.3, 1.8)), p))
-	scatter_props("TreeStump_Moss", stumps, wood, 48.0, 100.0, true)
+	var rock_m := ENV.m("rock")
+	var st2: Array = []
+	for xf in stumps:
+		st2.append((xf as Transform3D).scaled_local(Vector3.ONE * 0.6))
+	_scatter_lib("props/tree_stump_01", st2, 48.0, 90.0, true, false)
 	scatter_props("WoodLog_Moss", logs, wood, 48.0, 100.0, true)
 	for xf in logs:
 		var t: Transform3D = xf
@@ -372,42 +422,160 @@ func _splat_at(p: Vector3) -> Color:
 	return splat_img.get_pixel(x, y)
 
 
-## Grass clumps (High setting only), ferns on the forest floor and a few glowing flowers.
+const LIB := "res://assets/lib/"
+
+
+## Ground cover and micro-life (WORLD_LOOK s2, s9): procedural grass blades, Poly Haven ferns, periwinkle flowers
+## (the "sweet" scent), nettles, pebbles + twigs, then fireflies, ley motes, spores, beetles, moths and moon shafts.
+## Grass, pebbles, twigs and all the micro-life are High-only (group "hq_detail").
 func _build_ground_cover() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2026
 	var grass: Array = []
-	var grass2: Array = []
 	var ferns: Array = []
-	var ferns2: Array = []
 	var flowers: Array = []
-	for i in 9000:
+	var nettles: Array = []
+	var pebbles: Array = []
+	var twigs: Array = []
+	for i in 30000:
 		var p := Vector3(rng.randf_range(-22.0, 22.0), 0, rng.randf_range(12.0, -176.0))
 		var c := _splat_at(p)
-		if c.r > 0.22 or c.b > 0.4 or not _clear_of_jump_zones(p):
+		if not _clear_of_jump_zones(p):
 			continue
-		if Vector2(p.x - CIRCLE_CENTER.x, p.z - CIRCLE_CENTER.z).length() < 10.8:
-			continue
+		var in_circle := Vector2(p.x - CIRCLE_CENTER.x, p.z - CIRCLE_CENTER.z).length() < 10.8
 		var yaw := rng.randf() * TAU
-		if c.g > 0.5:
-			if rng.randf() < 0.3:
-				var fs := rng.randf_range(1.1, 1.9)
-				var fx := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(fs, fs, fs)), p)
-				(ferns if rng.randf() < 0.6 else ferns2).append(fx)
+		# pebbles on path verges, banks and the surge-site gravel
+		if (c.r > 0.15 and c.r < 0.8) or c.b > 0.3:
+			if rng.randf() < 0.22:
+				var ps := rng.randf_range(0.04, 0.16)
+				pebbles.append(Transform3D(Basis(Vector3(rng.randf(), rng.randf(), rng.randf()).normalized(), rng.randf() * TAU).scaled(Vector3(ps, ps * rng.randf_range(0.5, 0.9), ps)), p + Vector3(0, -ps * 0.25, 0)))
+		if c.r > 0.3 or c.b > 0.45 or c.a > 0.75 or in_circle:
 			continue
-		var s := rng.randf_range(0.9, 1.5)
-		var xf := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(s, s * rng.randf_range(0.3, 0.5), s)), p)
-		if rng.randf() < 0.03:
-			flowers.append(xf)
-		elif i % 2 == 0:
-			grass.append(xf)
+		if c.g > 0.5:
+			var r := rng.randf()
+			if r < 0.05:
+				ferns.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * rng.randf_range(0.8, 1.4)), p))
+			elif r < 0.09:
+				twigs.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * rng.randf_range(0.6, 1.1)), p))
+			elif r < 0.3:
+				grass.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * rng.randf_range(0.6, 1.0)), p))
+			continue
+		var r2 := rng.randf()
+		if r2 < 0.012:
+			flowers.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * rng.randf_range(0.7, 1.2)), p))
+		elif r2 < 0.02:
+			nettles.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * rng.randf_range(0.7, 1.2)), p))
+		elif r2 < 0.85:
+			var gs := rng.randf_range(0.75, 1.35)
+			grass.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(gs, gs * rng.randf_range(0.8, 1.25), gs)), p))
+	GrassKit.place(self, grass)
+	_scatter_lib("foliage/fern_02", ferns, 30.0, 45.0, false, false)
+	_scatter_lib("foliage/periwinkle_plant", flowers, 24.0, 35.0, false, true)
+	_scatter_lib("foliage/nettle_plant", nettles, 24.0, 35.0, false, true)
+	_scatter_lib("props/dry_branches_medium_01", twigs, 24.0, 30.0, false, true)
+	_scatter_pebbles(pebbles)
+	_build_micro_life(rng)
+
+
+func _scatter_lib(rel: String, xforms: Array, chunk: float, vis_end: float, shadows: bool, hq: bool) -> void:
+	var path := LIB + rel + ".glb"
+	if xforms.is_empty() or not ResourceLoader.exists(path):
+		return
+	ENV.scatter(self, path, xforms, {}, chunk, vis_end, shadows, "hq_detail" if hq else "")
+
+
+## Pebbles: three procedural low-poly stones with the triplanar rock + moss material.
+func _scatter_pebbles(xforms: Array) -> void:
+	if xforms.is_empty():
+		return
+	var meshes: Array = []
+	for v in 3:
+		var sph := SphereMesh.new()
+		sph.radius = 0.5
+		sph.height = 1.0
+		sph.radial_segments = 7
+		sph.rings = 4
+		var arr := sph.get_mesh_arrays()
+		var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var nz := FastNoiseLite.new()
+		nz.seed = 70 + v
+		nz.frequency = 1.6
+		for i in verts.size():
+			var q := verts[i]
+			verts[i] = q * (1.0 + nz.get_noise_3dv(q * 2.0) * 0.35)
+		arr[Mesh.ARRAY_VERTEX] = verts
+		var am := ArrayMesh.new()
+		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		var st := SurfaceTool.new()
+		st.create_from(am, 0)
+		st.generate_normals()
+		var m := st.commit()
+		m.surface_set_material(0, ENV.m("rock"))
+		meshes.append(m)
+	var buckets := {}
+	for i in xforms.size():
+		var t: Transform3D = xforms[i]
+		var key := Vector3i(int(floor(t.origin.x / 16.0)), i % 3, int(floor(t.origin.z / 16.0)))
+		if not buckets.has(key):
+			buckets[key] = []
+		buckets[key].append(t)
+	for key in buckets:
+		var list: Array = buckets[key]
+		var center := Vector3((key.x + 0.5) * 16.0, 0, (key.z + 0.5) * 16.0)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = meshes[key.y]
+		mm.instance_count = list.size()
+		for j in list.size():
+			mm.set_instance_transform(j, (list[j] as Transform3D).translated(-center))
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.position = center
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mmi.visibility_range_end = 28.0
+		mmi.add_to_group("hq_detail")
+		add_child(mmi)
+
+
+func _build_micro_life(rng: RandomNumberGenerator) -> void:
+	var ff: Array = []
+	var spores: Array = []
+	var beetles: Array = []
+	var moths: Array = []
+	for i in 900:
+		var p := Vector3(rng.randf_range(-21.0, 21.0), 0, rng.randf_range(12.0, -175.0))
+		var c := _splat_at(p)
+		if i < 380:
+			ff.append(p + Vector3(0, rng.randf_range(0.4, 2.2), 0))
+		elif i < 700:
+			if c.g > 0.3 or absf(p.x) > 12.0:
+				spores.append(p + Vector3(0, rng.randf_range(0.5, 5.0), 0))
+		elif i < 840:
+			if c.r < 0.5:
+				beetles.append(p + Vector3(0, 0.01, 0))
 		else:
-			grass2.append(xf)
-	scatter_props("Grass", grass, {"Green": "grass"}, 16.0, 42.0, false, true)
-	scatter_props("Grass_2", grass2, {"Green": "grass"}, 16.0, 42.0, false, true)
-	scatter_props("Plant_3", ferns, {"DarkGreen": "leaf_low"}, 24.0, 60.0, false)
-	scatter_props("Plant_1", ferns2, {"Green": "leaf_low"}, 24.0, 60.0, false)
-	scatter_props("Flowers", flowers, {"Green": "grass"}, 24.0, 50.0, false, true)
+			moths.append(p + Vector3(0, 0.3, 0))
+	# fireflies: green-gold blinkers, a few amber
+	AmbientFX.motes(self, ff, {"mode": 0, "color_a": Color(0.6, 1.0, 0.45), "color_b": Color(1.0, 0.7, 0.3), "energy": 4.0, "size": 0.07, "range_y": 1.2, "drift": 1.0, "fade": 38.0}, 11)
+	# spores and dust drifting under the canopy
+	AmbientFX.motes(self, spores, {"mode": 2, "color_a": Color(0.7, 0.75, 0.85), "color_b": Color(0.5, 0.9, 1.0), "energy": 0.9, "size": 0.025, "range_y": 2.0, "drift": 1.5, "fade": 26.0}, 12)
+	# ley motes rising from the glowing ground lines and conduits
+	var motes: Array = []
+	for i in 160:
+		var t := float(i) / 160.0
+		var a: Vector3 = PATH[mini(int(t * (PATH.size() - 1)), PATH.size() - 2)]
+		var b: Vector3 = PATH[mini(int(t * (PATH.size() - 1)) + 1, PATH.size() - 1)]
+		var f := fmod(t * (PATH.size() - 1), 1.0)
+		motes.append(a.lerp(b, f) + Vector3(rng.randf_range(-9.0, 9.0), 0.1, rng.randf_range(-2.0, 2.0)))
+	AmbientFX.motes(self, motes, {"mode": 1, "color_a": Color(0.3, 0.95, 1.0), "color_b": Color(0.5, 0.7, 1.0), "energy": 2.5, "size": 0.035, "range_y": 3.0, "drift": 1.0, "fade": 34.0}, 13)
+	AmbientFX.critters(self, beetles, 0, 21)
+	AmbientFX.critters(self, moths, 1, 22)
+	# moonlight shafts at the forest edges, along the key light
+	var md := Vector3(0.62, 0.55, -0.56)
+	for i in 10:
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var g := Vector3(side * rng.randf_range(9.0, 14.0), 0, 6.0 - i * 17.0 + rng.randf_range(-3.0, 3.0))
+		AmbientFX.shaft(self, g, -md, rng.randf_range(12.0, 18.0), rng.randf_range(1.6, 3.0), Color(0.55, 0.66, 1.0), 0.09)
 
 
 const WILD := preload("res://world/wildlife.gd")
@@ -1014,3 +1182,31 @@ func debug_playthrough() -> void:
 	await dbg_wait(1.0)
 	dbg_teleport(Vector3(0, 0.2, -167))
 	await dbg_wait(0.5)
+
+
+## A cluster of pale-blue ley crystals (WORLD_LOOK s5): hexagonal prisms, glossy, glowing from within.
+func _crystal_cluster(p: Vector3, rng: RandomNumberGenerator, size: float = 0.7) -> void:
+	var cm := StandardMaterial3D.new()
+	cm.albedo_color = Color(0.55, 0.85, 1.0)
+	cm.roughness = 0.08
+	cm.metallic = 0.1
+	cm.rim_enabled = true
+	cm.rim = 0.8
+	cm.emission_enabled = true
+	cm.emission = Color(0.25, 0.8, 1.0)
+	cm.emission_energy_multiplier = 1.6
+	for i in rng.randi_range(4, 7):
+		var cyl := CylinderMesh.new()
+		var h := rng.randf_range(0.25, 0.9) * size
+		cyl.height = h
+		cyl.top_radius = 0.0
+		cyl.bottom_radius = rng.randf_range(0.05, 0.11) * size * 1.4
+		cyl.radial_segments = 6
+		cyl.rings = 1
+		var mi := MeshInstance3D.new()
+		mi.mesh = cyl
+		mi.material_override = cm
+		mi.position = p + Vector3(rng.randf_range(-0.2, 0.2), h * 0.4, rng.randf_range(-0.2, 0.2)) * Vector3(size, 1, size)
+		mi.rotation = Vector3(rng.randf_range(-0.5, 0.5), rng.randf() * TAU, rng.randf_range(-0.5, 0.5))
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)

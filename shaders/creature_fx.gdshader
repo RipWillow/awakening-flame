@@ -19,6 +19,11 @@ uniform float flash = 0.0;
 uniform float alpha = 1.0;
 uniform float metal = 0.0;
 uniform float rough = 0.7;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap;
+uniform float use_normal = 0.0;
+uniform sampler2D rough_tex : hint_default_white, filter_linear_mipmap;
+uniform vec3 emis_color : source_color = vec3(0.0);
+uniform float dissolve = 0.0;
 
 varying vec3 lp;
 
@@ -54,8 +59,19 @@ void fragment() {
 			discard;
 		}
 	}
+	if (dissolve > 0.0) {
+		// construct failing: flickering scan-out, sparks along the edge
+		float h = fract(sin(dot(floor(lp * 40.0), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+		if (h < dissolve * 1.05) {
+			discard;
+		}
+		e += energy * 3.0 * step(h, dissolve * 1.05 + 0.06);
+	}
 	ALBEDO = c;
 	METALLIC = metal;
-	ROUGHNESS = rough;
-	EMISSION = e;
+	ROUGHNESS = rough * texture(rough_tex, UV).g;
+	EMISSION = e + emis_color;
+	if (use_normal > 0.5) {
+		NORMAL_MAP = texture(normal_tex, UV).rgb;
+	}
 }

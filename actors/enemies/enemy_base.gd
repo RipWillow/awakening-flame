@@ -12,6 +12,9 @@ var leash_home: Vector3 = Vector3.ZERO
 var awake: bool = false
 var stun_t: float = 0.0
 var _retarget_t: float = 0.0
+## Seconds the death clip plays before the body is removed; energy creatures dissolve instead of shrinking.
+var death_hold: float = 1.1
+var dissolve_on_death: bool = false
 
 
 func _ready() -> void:
@@ -20,6 +23,8 @@ func _ready() -> void:
 	collision_layer = LAYER_ENEMY
 	collision_mask = LAYER_WORLD | LAYER_PARTY | LAYER_ENEMY
 	leash_home = global_position
+	if visual != null:
+		dissolve_on_death = bool(visual.fx_cfg.get("dissolve", false))
 
 
 func stun(t: float) -> void:
@@ -98,6 +103,11 @@ func _on_died() -> void:
 	var tw := create_tween()
 	if visual.has_clip("death"):
 		visual.play("death")
-		tw.tween_interval(1.1)
-	tw.tween_property(visual, "scale", Vector3.ONE * 0.05, 0.35)
+		tw.tween_interval(death_hold)
+	if dissolve_on_death and visual.dissolve_out(0.8):
+		# "dissolved into harmless motes of blue light" (book1 L272)
+		Combat.spawn_burst(get_parent(), global_position + Vector3(0, body_height * 0.5, 0), Color(0.4, 0.85, 1.0), 40, 2.5)
+		tw.tween_interval(0.85)
+	else:
+		tw.tween_property(visual, "scale", Vector3.ONE * 0.05, 0.35)
 	tw.tween_callback(queue_free)

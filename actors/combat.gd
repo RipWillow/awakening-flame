@@ -1,5 +1,6 @@
 class_name Combat
 extends RefCounted
+const VANGUARD_SHIELD_VFX := preload("res://shaders/vfx_vanguard_shield.gdshader")
 ## Shared combat helpers: melee sweeps, target selection, hit effects, floating numbers.
 
 
@@ -92,7 +93,46 @@ static func spawn_burst(parent: Node, pos: Vector3, col: Color, amount: int = 16
 	parent.add_child(p)
 	p.global_position = pos
 	p.emitting = true
+	# Brief physical light flash so magic impacts illuminate nearby armor and terrain
+	var fl := OmniLight3D.new()
+	fl.light_color = col
+	fl.light_energy = 2.2
+	fl.omni_range = 5.0
+	parent.add_child(fl)
+	fl.global_position = pos
+	var ltw := fl.create_tween()
+	ltw.tween_property(fl, "light_energy", 0.0, 0.28)
+	ltw.tween_callback(fl.queue_free)
 	parent.get_tree().create_timer(1.2).timeout.connect(p.queue_free)
+
+
+static func spawn_vanguard_shield(parent: Node, pos: Vector3, radius: float = 1.6, duration: float = 0.0) -> Node3D:
+	var root := Node3D.new()
+	root.position = pos
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = radius
+	sm.height = radius * 2.0
+	sm.radial_segments = 24
+	sm.rings = 12
+	mi.mesh = sm
+	var mat := ShaderMaterial.new()
+	mat.shader = VANGUARD_SHIELD_VFX
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(mi)
+	var lt := OmniLight3D.new()
+	lt.light_color = Color(0.25, 0.72, 1.0)
+	lt.light_energy = 1.8
+	lt.omni_range = radius * 4.5
+	root.add_child(lt)
+	parent.add_child(root)
+	if duration > 0.0:
+		var tw := root.create_tween()
+		tw.tween_interval(maxf(0.1, duration - 0.3))
+		tw.tween_property(lt, "light_energy", 0.0, 0.3)
+		tw.tween_callback(root.queue_free)
+	return root
 
 
 static func float_text(parent: Node, pos: Vector3, text: String, col: Color) -> void:

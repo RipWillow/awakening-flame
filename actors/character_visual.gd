@@ -29,6 +29,7 @@ var model_y_offset: float = 0.0
 var fx_cfg: Dictionary = {}
 var _fx_mats: Array[ShaderMaterial] = []
 const CREATURE_FX := preload("res://shaders/creature_fx.gdshader")
+const ENERGY_FX := preload("res://shaders/energy_serpent.gdshader")
 var is_placeholder: bool = true
 var _body: Node3D = null
 var _weapon_pivot: Node3D = null
@@ -91,6 +92,11 @@ func build() -> void:
 				model_root.position.y = model_y_offset
 				add_child(model_root)
 				anim_player = _find_anim_player(model_root)
+				if anim_player != null:
+					for st in ["idle", "run"]:
+						var cn := _resolve_anim(st)
+						if cn != "":
+							anim_player.get_animation(cn).loop_mode = Animation.LOOP_LINEAR
 				if not fx_cfg.is_empty():
 					_apply_fx(model_root)
 				is_placeholder = false
@@ -186,12 +192,30 @@ func _apply_fx(root: Node) -> void:
 				mi.set_surface_override_material(si, cache[src])
 				continue
 			var sm := ShaderMaterial.new()
+			if str(fx_cfg.get("shader", "")) == "energy":
+				sm.shader = ENERGY_FX
+				sm.set_shader_parameter("energy", _fx_color("energy", Color(0.25, 0.7, 1.0)))
+				cache[src] = sm
+				_fx_mats.append(sm)
+				mi.set_surface_override_material(si, sm)
+				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				continue
 			sm.shader = CREATURE_FX
 			if src is BaseMaterial3D:
 				var b := src as BaseMaterial3D
 				sm.set_shader_parameter("albedo_color", b.albedo_color)
 				if b.albedo_texture != null:
 					sm.set_shader_parameter("albedo_tex", b.albedo_texture)
+				if bool(fx_cfg.get("pbr", false)):
+					# keep the model's own PBR look (metal plates, normal maps, glowing parts)
+					if b.normal_enabled and b.normal_texture != null:
+						sm.set_shader_parameter("normal_tex", b.normal_texture)
+						sm.set_shader_parameter("use_normal", 1.0)
+					if b.roughness_texture != null:
+						sm.set_shader_parameter("rough_tex", b.roughness_texture)
+					if b.emission_enabled:
+						var ec := b.emission * b.emission_energy_multiplier
+						sm.set_shader_parameter("emis_color", Vector3(ec.r, ec.g, ec.b))
 			sm.set_shader_parameter("tint", _fx_color("tint", Color(1, 1, 1)))
 			sm.set_shader_parameter("energy", _fx_color("energy", Color(0.3, 0.8, 1.0)))
 			sm.set_shader_parameter("recolor", float(fx_cfg.get("recolor", 0.0)))
@@ -199,11 +223,25 @@ func _apply_fx(root: Node) -> void:
 			sm.set_shader_parameter("bands", float(fx_cfg.get("bands", 0.0)))
 			sm.set_shader_parameter("metal", float(fx_cfg.get("metal", 0.0)))
 			sm.set_shader_parameter("rough", float(fx_cfg.get("rough", 0.7)))
+			if bool(fx_cfg.get("pbr", false)) and src is BaseMaterial3D:
+				sm.set_shader_parameter("metal", (src as BaseMaterial3D).metallic)
+				sm.set_shader_parameter("rough", (src as BaseMaterial3D).roughness)
 			var nm := src.resource_name if src != null else ""
 			sm.set_shader_parameter("eye", 1.0 if eyes.has(nm) else 0.0)
 			cache[src] = sm
 			_fx_mats.append(sm)
 			mi.set_surface_override_material(si, sm)
+
+
+## Death dissolve for fx creatures (energy bodies break into motes; constructs flicker out). Returns true if supported.
+func dissolve_out(t: float = 0.9) -> bool:
+	if _fx_mats.is_empty():
+		return false
+	var tw := create_tween()
+	tw.tween_method(func(v: float) -> void:
+		for m in _fx_mats:
+			m.set_shader_parameter("dissolve", v), 0.0, 1.0, t)
+	return true
 
 
 func has_clip(state: String) -> bool:

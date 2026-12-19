@@ -173,7 +173,7 @@
   },
   "ley_wyrmling": {
     "name": "Ley Wyrmling",
-    "model": "res://assets/creatures_q/Snake_angry.glb",
+    "model": "res://assets/creatures_r/ley_wyrmling.glb",
     "shape": "wyrm",
     "color": [
       0.18,
@@ -184,41 +184,29 @@
     "radius": 0.3,
     "max_hp": 32,
     "speed": 6.2,
-    "scale": 0.3,
-    "yaw_offset": 180,
+    "scale": 0.75,
+    "yaw_offset": 0,
     "anims": {
-      "idle": "Snake_Idle",
-      "run": "Snake_Walk",
-      "attack": "Snake_Attack",
-      "cast": "Snake_Attack",
-      "dodge": "Snake_Jump",
-      "death": ""
+      "idle": "Idle",
+      "run": "Run",
+      "attack": "Attack",
+      "cast": "Attack",
+      "dodge": "Run",
+      "death": "Death"
     },
     "fx": {
-      "tint": [
-        0.25,
-        0.6,
-        1.0
-      ],
+      "shader": "energy",
       "energy": [
         0.25,
-        0.75,
+        0.7,
         1.0
       ],
-      "recolor": 0.85,
-      "rim": 1.6,
-      "bands": 0.9,
-      "rough": 0.35,
-      "eyes": [
-        "Yellow",
-        "Red",
-        "Teeth"
-      ]
+      "dissolve": true
     }
   },
   "voltstalker_sentinel": {
     "name": "Voltstalker Sentinel",
-    "model": "res://assets/creatures_q/Stan.glb",
+    "model": "res://assets/creatures_r/voltstalker_sentinel.glb",
     "shape": "sentinel",
     "color": [
       0.32,
@@ -229,31 +217,25 @@
     "radius": 0.55,
     "max_hp": 140,
     "speed": 2.4,
-    "scale": 0.4,
-    "yaw_offset": 180,
+    "scale": 1.0,
+    "yaw_offset": 0,
     "anims": {
       "idle": "Idle",
       "run": "Walk",
-      "attack": "Punch",
-      "cast": "Shoot",
-      "dodge": "Run",
+      "attack": "Attack",
+      "cast": "Attack",
+      "dodge": "Walk",
       "death": "Death"
     },
     "fx": {
-      "tint": [
-        0.36,
-        0.36,
-        0.38
-      ],
+      "pbr": true,
       "energy": [
         0.35,
         0.85,
         1.0
       ],
-      "recolor": 0.75,
-      "rim": 0.9,
-      "metal": 0.6,
-      "rough": 0.4
+      "rim": 0.5,
+      "dissolve": true
     }
   }
 }

@@ -10,6 +10,7 @@ var life: float = 2.2
 var color: Color = Color(1, 0.5, 0.1)
 var knock: float = 3.0
 var _done: bool = false
+const FIRE_VFX := preload("res://shaders/vfx_fire_plasma.gdshader")
 
 
 static func fire(parent: Node, from: Vector3, dir: Vector3, p_team: int, p_damage: float, p_color: Color, p_speed: float = 18.0, size: float = 0.18) -> Projectile:
@@ -35,32 +36,47 @@ func _build(size: float) -> void:
 	sp.radius = size
 	cs.shape = sp
 	add_child(cs)
+	var is_fire := color.r > 0.7 and color.b < 0.35
 	var core := MeshInstance3D.new()
 	var sm := SphereMesh.new()
-	sm.radius = size
-	sm.height = size * 2.0
-	sm.radial_segments = 10
-	sm.rings = 5
+	sm.radius = size * (1.25 if is_fire else 1.0)
+	sm.height = sm.radius * 2.0
+	sm.radial_segments = 14
+	sm.rings = 8
 	core.mesh = sm
-	core.material_override = Combat.unshaded(color.lightened(0.5))
+	var pm := ShaderMaterial.new()
+	pm.shader = FIRE_VFX
+	if is_fire:
+		pm.set_shader_parameter("core_color", Color(1.0, 0.96, 0.84))
+		pm.set_shader_parameter("flame_color", Color(1.0, 0.42, 0.06))
+		pm.set_shader_parameter("smoke_color", Color(0.16, 0.04, 0.02))
+		pm.set_shader_parameter("intensity", 3.0)
+		pm.set_shader_parameter("displace", size * 0.45)
+	else:
+		pm.set_shader_parameter("core_color", Color(0.92, 0.98, 1.0))
+		pm.set_shader_parameter("flame_color", color)
+		pm.set_shader_parameter("smoke_color", color.darkened(0.75))
+		pm.set_shader_parameter("intensity", 2.4)
+		pm.set_shader_parameter("displace", size * 0.25)
+	core.material_override = pm
 	add_child(core)
 	var halo := MeshInstance3D.new()
 	var hm := SphereMesh.new()
-	hm.radius = size * 2.0
-	hm.height = size * 4.0
-	hm.radial_segments = 10
-	hm.rings = 5
+	hm.radius = size * (2.3 if is_fire else 1.9)
+	hm.height = hm.radius * 2.0
+	hm.radial_segments = 12
+	hm.rings = 6
 	halo.mesh = hm
-	halo.material_override = Combat.unshaded(Color(color.r, color.g, color.b, 0.35), true)
+	halo.material_override = Combat.unshaded(Color(color.r, color.g, color.b, 0.28), true)
 	add_child(halo)
 	var light := OmniLight3D.new()
-	light.light_color = color
-	light.light_energy = 1.6
-	light.omni_range = 4.0
+	light.light_color = Color(1.0, 0.55, 0.16) if is_fire else color
+	light.light_energy = 2.8 if is_fire else 2.1
+	light.omni_range = 6.5 if is_fire else 5.0
 	add_child(light)
 	var trail := CPUParticles3D.new()
-	trail.amount = 14
-	trail.lifetime = 0.35
+	trail.amount = 24
+	trail.lifetime = 0.45
 	trail.local_coords = false
 	trail.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
 	trail.emission_sphere_radius = size * 0.6

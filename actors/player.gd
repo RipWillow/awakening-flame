@@ -265,7 +265,9 @@ func _try_cast() -> void:
 		overheated = true
 	var dir := _aim_direction()
 	face_now(dir)
-	Projectile.fire(get_parent(), global_position + Vector3(0, 1.3, 0) + Vector3(dir.x, 0, dir.z).normalized() * 0.6, dir, 0, 16.0, Color(1.0, 0.45, 0.1), 20.0, 0.2)
+	var cast_origin := global_position + Vector3(0, 1.3, 0) + Vector3(dir.x, 0, dir.z).normalized() * 0.6
+	Combat.spawn_burst(get_parent(), cast_origin, Color(1.0, 0.52, 0.12), 14, 2.8)
+	Projectile.fire(get_parent(), cast_origin, dir, 0, 16.0, Color(1.0, 0.45, 0.1), 20.0, 0.22)
 	state = "cast"
 	state_t = 0.0
 	visual.play("cast")

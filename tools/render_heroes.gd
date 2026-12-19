@@ -48,10 +48,10 @@ func _initialize() -> void:
 	var cam := Camera3D.new()
 	world.add_child(cam)
 	match view:
-		"front": # camera sits on +Z looking toward -Z: sees the front of a character whose forward is -Z
-			cam.look_at_from_position(Vector3(0, 1.2, 8.5), Vector3(0, 0.9, 0))
-		"back":
+		"front": # in-game the model faces -Z (yaw_offset 180 turns the +Z glTF front around), so the camera sits on -Z
 			cam.look_at_from_position(Vector3(0, 1.2, -8.5), Vector3(0, 0.9, 0))
+		"back":
+			cam.look_at_from_position(Vector3(0, 1.2, 8.5), Vector3(0, 0.9, 0))
 		"side":
 			cam.look_at_from_position(Vector3(-9, 1.2, 0), Vector3(0, 0.9, 0))
 	cam.fov = 35

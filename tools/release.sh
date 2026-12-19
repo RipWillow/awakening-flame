@@ -3,11 +3,12 @@
 # usage: tools/release.sh "commit message"
 set -e
 cd "$(dirname "$0")/.."
-timeout 300 godot --headless --path . -- --smoke > /tmp/rel_smoke.log 2>&1 || { echo "SMOKE FAILED"; grep -E "FAIL|SCRIPT ERROR" /tmp/rel_smoke.log | head; exit 1; }
+GODOT=$(command -v godot || echo /workspace/tools/godot-4.8/Godot_v4.8-stable_linux.x86_64)
+timeout 300 "$GODOT" --headless --path . -- --smoke > /tmp/rel_smoke.log 2>&1 || { echo "SMOKE FAILED"; grep -E "FAIL|SCRIPT ERROR" /tmp/rel_smoke.log | head; exit 1; }
 echo "smoke: $(grep -c 'ok  ' /tmp/rel_smoke.log) ok, $(grep -o 'failures: [0-9]*' /tmp/rel_smoke.log)"
-timeout 200 godot --headless --path . -- --touchtest > /tmp/rel_touch.log 2>&1 || { echo "TOUCH FAILED"; grep -E "FAIL|SCRIPT ERROR" /tmp/rel_touch.log | head; exit 1; }
+timeout 200 "$GODOT" --headless --path . -- --touchtest > /tmp/rel_touch.log 2>&1 || { echo "TOUCH FAILED"; grep -E "FAIL|SCRIPT ERROR" /tmp/rel_touch.log | head; exit 1; }
 echo "touch: $(grep -c 'ok  ' /tmp/rel_touch.log) ok, $(grep -o 'failures: [0-9]*' /tmp/rel_touch.log)"
-godot --headless --path . --export-release "Web" export/web/index.html > /tmp/rel_export.log 2>&1
+"$GODOT" --headless --path . --export-release "Web" export/web/index.html > /tmp/rel_export.log 2>&1
 ls -la export/web/index.pck export/web/index.wasm | awk '{print $5, $9}'
 ./deploy.sh
 git add -A
