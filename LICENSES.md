@@ -22,4 +22,6 @@ unless a row says otherwise. Hero and faction character models are original work
 | Terrain detail & litter textures (detail_nrm, gravel, leaves, moss) | ambientCG / Poly Haven | CC0 1.0 | High-frequency terrain detail normals, pebble/gravel, leaf litter, and moss PBR maps | assets/terrain/ |
 | Realistic Chapter 1 creatures (ley_wyrmling, voltstalker_sentinel) | Custom Blender + CC0 PBR textures | CC0 1.0 | Upgraded rigged/textured Chapter 1 creatures | assets/creatures_r/ |
 
+| Wave 2 Book 1 & Concept-Art World Assets (4 log types, boulder-stack outcrop, reeds, brambles, wildflowers, glowing ley flora, ley crystals) | Custom Blender 5.3 + CC0 ambientCG/Poly Haven PBR textures | CC0 1.0 | Chapter 1 testbed foliage, logs, boulder outcrop & clutter | assets/lib/wave2/ |
+
 Originals and downloads are kept outside the game in /workspace/awakening-game/world_src/.

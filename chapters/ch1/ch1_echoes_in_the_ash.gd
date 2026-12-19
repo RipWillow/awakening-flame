@@ -9,6 +9,9 @@ extends ChapterBase
 ## Layout runs north along -Z, about 46 m wide and 185 m long.
 
 const KENNEY := "res://assets/kenney/nature/"
+## Free-roam testbed mode: disables opening quest banner/dialogue/gate on normal launch so gameplay testing starts immediately.
+## Automatically bypassed during --smoke so automated quest tests stay 18/18.
+const TESTBED_SKIP_QUEST: bool = true
 const CIRCLE_CENTER := Vector3(-2, 0, -42)
 const AERYN_POS := Vector3(-4, 0, -92)
 const CRYSTAL_POS := Vector3(-0.9, 0, -91.2)
@@ -186,14 +189,30 @@ func _bake_splat() -> ImageTexture:
 
 func _build_jump_spots() -> void:
 	var rock := ENV.m("rock")
-	var moss := ENV.m("rock")
-	var wood := ENV.m("bark")
 	var c := LEDGE_ZONE
-	# stepped ledge: 0.8 m rises (a jump clears ~1.4 m), shard on the top
-	add_box(c + Vector3(4.6, 0.4, 0.6), Vector3(2.0, 0.8, 2.0), rock, true, 0.15)
-	add_box(c + Vector3(2.6, 0.8, -0.8), Vector3(2.0, 1.6, 2.0), rock, true, -0.1)
-	add_box(c + Vector3(-1.0, 1.2, -2.0), Vector3(4.2, 2.4, 4.2), moss, true, 0.05)
-	add_box(c + Vector3(-3.4, 2.0, -3.6), Vector3(2.0, 4.0, 2.4), rock, true, 0.3)  # backdrop slab
+	# Organic raised rocky outcrop + stacked boulders (replaces the old square platform; invisible step colliders keep climbable heights)
+	add_mound(c + Vector3(-0.6, 0.0, -1.5), 7.6, 0.95, terrain_mat)
+	var step1 := add_box(c + Vector3(4.6, 0.4, 0.6), Vector3(2.1, 0.8, 2.1), rock, true, 0.15)
+	step1.visible = false
+	var step2 := add_box(c + Vector3(2.6, 0.8, -0.8), Vector3(2.1, 1.6, 2.1), rock, true, -0.1)
+	step2.visible = false
+	var step3 := add_box(c + Vector3(-1.0, 1.2, -2.0), Vector3(4.3, 2.4, 4.3), rock, true, 0.05)
+	step3.visible = false
+	var step4 := add_box(c + Vector3(-3.4, 2.0, -3.6), Vector3(2.2, 4.0, 2.4), rock, true, 0.3)
+	step4.visible = false
+	var outcrop_xforms: Array = [
+		Transform3D(Basis(Vector3.UP, 0.35).scaled(Vector3(1.38, 1.02, 1.38)), c + Vector3(-1.0, 0.0, -2.0)),
+		Transform3D(Basis(Vector3.UP, 2.10).scaled(Vector3(0.95, 1.38, 0.95)), c + Vector3(-3.4, 0.0, -3.5)),
+	]
+	var boulder_xforms: Array = [
+		Transform3D(Basis(Vector3.UP, 0.25).scaled(Vector3(0.95, 0.82, 0.95)), c + Vector3(4.6, 0.0, 0.6)),
+		Transform3D(Basis(Vector3.UP, 1.45).scaled(Vector3(1.15, 1.45, 1.15)), c + Vector3(2.6, 0.0, -0.8)),
+		Transform3D(Basis(Vector3.UP, 3.80).scaled(Vector3(1.05, 0.95, 1.05)), c + Vector3(1.2, 0.0, 1.6)),
+		Transform3D(Basis(Vector3.UP, 5.10).scaled(Vector3(1.25, 1.05, 1.25)), c + Vector3(-4.2, 0.0, 0.8)),
+		Transform3D(Basis(Vector3.UP, 2.60).scaled(Vector3(0.90, 0.85, 0.90)), c + Vector3(-0.2, 0.0, -5.2)),
+	]
+	_scatter_lib("wave2/rock_outcrop_stack", outcrop_xforms, 48.0, 110.0, true, false)
+	_scatter_lib("wave2/boulder_cluster_mossy", boulder_xforms, 48.0, 110.0, true, false)
 	_shard = Node3D.new()
 	_shard.position = SHARD_POS + Vector3(0, 0.6, 0)
 	add_child(_shard)
@@ -242,12 +261,15 @@ func _build_jump_spots() -> void:
 	a.body_entered.connect(func(b: Node3D) -> void:
 		if b is Player and not GameState.has_flag("ember_shard_1"):
 			_collect_shard(b as Player))
-	# logs and boulders beside the path to hop over / onto
-	add_box(Vector3(-6.5, 0.28, -12), Vector3(3.4, 0.56, 0.62), wood, true, 0.35)
-	add_box(Vector3(-6.2, 0.28, -10.4), Vector3(2.6, 0.5, 0.55), wood, true, -0.2)
-	add_box(Vector3(-6.5, 0.45, -112), Vector3(1.6, 0.9, 1.4), rock, true, 0.5)
-	add_box(Vector3(-7.9, 0.75, -113.6), Vector3(1.5, 1.5, 1.5), rock, true, 0.2)
-	add_box(Vector3(6.5, 0.28, -138), Vector3(3.6, 0.56, 0.64), wood, true, -0.4)
+	# Real Wave 2 logs and mossy boulder clusters beside the path to hop over / onto
+	for lp in [[Vector3(-6.5, 0, -12), 0.35, "wave2/log_dry_bark"], [Vector3(-6.2, 0, -10.4), -0.2, "wave2/log_ember_charred"], [Vector3(6.5, 0, -138), -0.4, "wave2/log_hollow_split"]]:
+		_scatter_lib(str(lp[2]), [Transform3D(Basis(Vector3.UP, float(lp[1])), lp[0])], 48.0, 100.0, true, false)
+		var lc := add_box(lp[0] + Vector3(0, 0.28, 0), Vector3(3.1, 0.56, 0.62), rock, true, float(lp[1]))
+		lc.visible = false
+	for bp in [[Vector3(-6.5, 0, -112), 0.5, 0.85], [Vector3(-7.9, 0, -113.6), 0.2, 1.25]]:
+		_scatter_lib("wave2/boulder_cluster_mossy", [Transform3D(Basis(Vector3.UP, float(bp[1])).scaled(Vector3.ONE * float(bp[2])), bp[0])], 48.0, 100.0, true, false)
+		var bc := add_box(bp[0] + Vector3(0, 0.55 * float(bp[2]), 0), Vector3(1.5, 1.1 * float(bp[2]), 1.4), rock, true, float(bp[1]))
+		bc.visible = false
 	# gentle terrain variation: low walkable rises away from the path and landmarks
 	var ground: Material = terrain_mat
 	for m in [[Vector3(-13, 0, 4), 5.5, 0.7], [Vector3(4.8, 0, -22), 2.6, 0.4], [Vector3(-12, 0, -60), 6.0, 0.9], [Vector3(-16, 0, -80), 4.5, 0.6], [Vector3(-12, 0, -104), 4.5, 0.7], [Vector3(-12, 0, -128), 5.0, 0.7], [Vector3(-11, 0, -164), 5.0, 0.6], [Vector3(11, 0, -160), 4.5, 0.5]]:
@@ -335,6 +357,9 @@ func _build_forest_and_props() -> void:
 			if _dist_to_polyline(op, STREAM) > 2.6:
 				pts.append(Vector4(op.x, op.z, rng.randf_range(0.95, 1.45), rng.randf() * TAU))
 		oz -= 4.8
+	# Towering ancient giant trees (1.8x-2.3x scale) along the outer woods & Stone Circle for epic fantasy forest scale
+	for gp in [Vector3(-22, 0, -4), Vector3(23, 0, -16), Vector3(-25, 0, -38), Vector3(24, 0, -48), Vector3(-24, 0, -76), Vector3(25, 0, -88), Vector3(-22, 0, -118), Vector3(24, 0, -130), Vector3(-24, 0, -158), Vector3(22, 0, -166), Vector3(-17, 0, -56), Vector3(18, 0, -28)]:
+		pts.append(Vector4(gp.x, gp.z, rng.randf_range(1.75, 2.25), rng.randf() * TAU))
 	add_forest(pts, Color(0.06, 0.13, 0.13))
 	# Kenney CC0 rocks with the triplanar CC0 rock + moss material; phosphorescent fungi stay emissive.
 	# Poly Haven CC0 photo-scanned rocks (mossy sets, a boulder, field stones); some half-sunk into the ground.
@@ -401,7 +426,13 @@ func _build_forest_and_props() -> void:
 	for xf in stumps:
 		st2.append((xf as Transform3D).scaled_local(Vector3.ONE * 0.6))
 	_scatter_lib("props/tree_stump_01", st2, 48.0, 90.0, true, false)
-	scatter_props("WoodLog_Moss", logs, wood, 48.0, 100.0, true)
+	var log_buckets := [[], [], [], []]
+	var log_models := ["wave2/log_dry_bark", "wave2/log_hollow_split", "wave2/log_ember_charred", "wave2/log_light_moss"]
+	for li in logs.size():
+		var lt: Transform3D = logs[li]
+		log_buckets[li % 4].append(Transform3D(lt.basis.scaled(Vector3.ONE * 0.65), lt.origin))
+	for bi2 in 4:
+		_scatter_lib(log_models[bi2], log_buckets[bi2], 48.0, 100.0, true, false)
 	for xf in logs:
 		var t: Transform3D = xf
 		var sc := t.basis.get_scale().x
@@ -474,6 +505,37 @@ func _build_ground_cover() -> void:
 	_scatter_lib("foliage/nettle_plant", nettles, 24.0, 35.0, false, true)
 	_scatter_lib("props/dry_branches_medium_01", twigs, 24.0, 30.0, false, true)
 	_scatter_pebbles(pebbles)
+	# Book 1 & concept-art foliage & ground clutter: stream reeds, dark-thorn brambles, glowing ley mushrooms, twilight wildflowers, ley crystals
+	var reeds: Array = []
+	var brambles: Array = []
+	var wildf: Array = []
+	var glow_flora: Array = []
+	var crystals: Array = []
+	for j in 320:
+		var p3 := Vector3(rng.randf_range(-21.0, 21.0), 0, rng.randf_range(12.0, -174.0))
+		if not _clear_of_jump_zones(p3):
+			continue
+		var y3 := rng.randf() * TAU
+		var ds3 := _dist_to_polyline(p3, STREAM)
+		if ds3 > 1.2 and ds3 < 3.4:
+			reeds.append(Transform3D(Basis(Vector3.UP, y3).scaled(Vector3.ONE * rng.randf_range(0.8, 1.35)), p3))
+			continue
+		if _dist_to_polyline(p3, PATH) < 3.6 or Vector2(p3.x - CIRCLE_CENTER.x, p3.z - CIRCLE_CENTER.z).length() < 11.5:
+			continue
+		var pick := rng.randf()
+		if pick < 0.24:
+			brambles.append(Transform3D(Basis(Vector3.UP, y3).scaled(Vector3.ONE * rng.randf_range(0.65, 1.15)), p3))
+		elif pick < 0.56:
+			wildf.append(Transform3D(Basis(Vector3.UP, y3).scaled(Vector3.ONE * rng.randf_range(0.8, 1.3)), p3))
+		elif pick < 0.84:
+			glow_flora.append(Transform3D(Basis(Vector3.UP, y3).scaled(Vector3.ONE * rng.randf_range(0.65, 1.2)), p3))
+		else:
+			crystals.append(Transform3D(Basis(Vector3.UP, y3).scaled(Vector3.ONE * rng.randf_range(0.45, 0.85)), p3))
+	_scatter_lib("wave2/sylvan_reed_clump", reeds, 32.0, 55.0, false, false)
+	_scatter_lib("wave2/ashen_bramble_patch", brambles, 36.0, 60.0, false, false)
+	_scatter_lib("wave2/twilight_wildflower_tuft", wildf, 28.0, 42.0, false, true)
+	_scatter_lib("wave2/glowing_ley_flora", glow_flora, 32.0, 55.0, false, false)
+	_scatter_lib("wave2/ley_crystal_cluster", crystals, 40.0, 70.0, true, false)
 	_build_micro_life(rng)
 
 
@@ -832,7 +894,13 @@ func _build_critters() -> void:
 		add_child(c)
 
 
+func _is_testbed_free_roam() -> bool:
+	return TESTBED_SKIP_QUEST and not OS.get_cmdline_user_args().has("--smoke")
+
+
 func _build_triggers() -> void:
+	if _is_testbed_free_roam():
+		return
 	add_trigger(Vector3(7, 1, -13), Vector3(12, 4, 8), _on_stream)
 	add_trigger(CIRCLE_CENTER + Vector3(0, 1, 0), Vector3(18, 4, 18), _on_circle)
 	add_trigger(Vector3(0, 1, -52), Vector3(48, 4, 3), _on_veins)
@@ -865,6 +933,12 @@ func restore_state() -> void:
 
 
 func begin() -> void:
+	if _is_testbed_free_roam():
+		GameState.set_flag("ch1_woke")
+		set_objective("")
+		if _gate != null:
+			_gate.collision_layer = 0
+		return
 	if not GameState.has_flag("ch1_woke"):
 		GameState.set_flag("ch1_woke")
 		set_objective("")

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://qj0ot8avsh4b"
-path="res://.godot/imported/WoodLog_Moss.glb-4246bac1485d103f53863becbad09be0.scn"
+uid="uid://bx3tif8lxo8of"
+path="res://.godot/imported/log_dry_bark.glb-fd820f0a3048429ef15fab6ca06cdbe9.scn"
 
 [deps]
 
-source_file="res://assets/nature_q/WoodLog_Moss.glb"
-dest_files=["res://.godot/imported/WoodLog_Moss.glb-4246bac1485d103f53863becbad09be0.scn"]
+source_file="res://assets/lib/wave2/log_dry_bark.glb"
+dest_files=["res://.godot/imported/log_dry_bark.glb-fd820f0a3048429ef15fab6ca06cdbe9.scn"]
 
 [params]
 
