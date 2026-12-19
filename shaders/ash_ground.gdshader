@@ -29,8 +29,8 @@ void fragment() {
 	float n = vnoise(p * 0.15) * 0.6 + vnoise(p * 0.6) * 0.3 + vnoise(p * 2.7) * 0.1;
 	vec3 c = mix(ash_a, ash_b, n);
 	c = mix(c, moss, smoothstep(0.55, 0.75, vnoise(p * 0.09 + 7.0)) * 0.8);
-	ALBEDO = c;
+	ALBEDO = clamp(c, vec3(0.0), vec3(1.0));
 	ROUGHNESS = 0.95;
 	float v = abs(vnoise(p * 0.07 + 3.0) - 0.5);
-	EMISSION = vein_color * (1.0 - smoothstep(0.0, 0.018, v)) * vein_strength * (0.7 + 0.3 * sin(TIME * 1.5 + p.y * 0.2));
+	EMISSION = clamp(vein_color * (1.0 - smoothstep(0.0, 0.018, v)) * vein_strength * (0.7 + 0.3 * sin(TIME * 1.5 + p.y * 0.2)), vec3(0.0), vec3(2.5));
 }

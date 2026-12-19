@@ -143,10 +143,11 @@ func setup_environment(p: Dictionary) -> void:
 	env.fog_sun_scatter = float(p.get("fog_sun_scatter", 0.25))
 	env.fog_height = float(p.get("fog_height", 0.8))
 	env.fog_height_density = float(p.get("fog_height_density", 0.1))
-	env.glow_enabled = true
+	env.glow_enabled = not OS.has_feature("android")
 	env.glow_intensity = 0.8
 	env.glow_bloom = 0.06
 	env.glow_hdr_threshold = 0.9
+	env.glow_hdr_luminance_cap = 3.0
 	world_env = WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)

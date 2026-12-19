@@ -412,7 +412,7 @@ func _build_jump_spots() -> void:
 	prism.height = 0.45
 	prism.radial_segments = 4
 	sm.mesh = prism
-	sm.material_override = mat("ember_shard", Color(1.0, 0.5, 0.15), 0.3, Color(1.0, 0.45, 0.1), 3.0)
+	sm.material_override = mat("ember_shard", Color(1.0, 0.5, 0.15), 0.3, Color(1.0, 0.45, 0.1), 2.2)
 	_shard.add_child(sm)
 	var sm2 := MeshInstance3D.new()
 	sm2.mesh = prism
@@ -1028,7 +1028,7 @@ func _build_wildlife() -> void:
 	antler.albedo_color = Color(0.55, 0.95, 0.9)
 	antler.emission_enabled = true
 	antler.emission = Color(0.25, 1.0, 0.9)
-	antler.emission_energy_multiplier = 2.4
+	antler.emission_energy_multiplier = 2.2
 	var sheen := ShaderMaterial.new()
 	var sh := Shader.new()
 	sh.code = "shader_type spatial;\nrender_mode blend_add, unshaded, cull_back;\nuniform vec3 col : source_color = vec3(0.2, 0.8, 0.75);\nvoid fragment() { float f = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0); ALBEDO = col * f * (0.7 + 0.3 * sin(TIME * 2.0)); }"
@@ -1108,7 +1108,7 @@ func _build_stone_circle() -> void:
 		var face := atan2(-to_c.x, -to_c.z)
 		if i == 0:
 			add_cyl(p + Vector3(0, 0.6, 0), 1.5, 1.2, scorched, true, 10)
-			add_box(p + Vector3(0, 1.21, 0), Vector3(0.12, 0.03, 2.6), mat("crack", Color(0.9, 0.3, 0.05), 1.0, Color(1.0, 0.4, 0.1), 2.5), false, 0.6)
+			add_box(p + Vector3(0, 1.21, 0), Vector3(0.12, 0.03, 2.6), mat("crack", Color(0.9, 0.3, 0.05), 1.0, Color(1.0, 0.4, 0.1), 2.2), false, 0.6)
 			add_box(p + Vector3(0.4, 1.21, 0.3), Vector3(0.08, 0.03, 1.2), mat("crack", Color.BLACK), false, -0.4)
 			add_embers(p + Vector3(0, 1.4, 0), Vector3(1.0, 0.2, 1.0), Color(1.0, 0.5, 0.15), 22)
 			_ember_light = add_omni(p + Vector3(0, 1.8, 0), Color(1.0, 0.45, 0.15), 1.2, 7.0)
@@ -1279,7 +1279,7 @@ func _build_ley_veins() -> void:
 
 
 func _build_surge_site() -> void:
-	_crystal_mat = mat("crystal", Color(0.35, 0.6, 0.95), 0.15, Color(0.3, 0.6, 1.0), 1.8)
+	_crystal_mat = mat("crystal", Color(0.35, 0.6, 0.95), 0.25, Color(0.3, 0.6, 1.0), 1.8)
 	var main := add_cyl(CRYSTAL_POS + Vector3(0, 1.3, 0), 0.45, 2.6, _crystal_mat, true, 6, 0.08)
 	main.rotation.z = 0.12
 	add_cyl(CRYSTAL_POS + Vector3(0.5, 0.8, 0.3), 0.28, 1.6, _crystal_mat, true, 6, 0.05)
@@ -1776,8 +1776,8 @@ func _build_central_lookout() -> void:
 	var stone := mat("lk_stone", Color(0.36, 0.35, 0.39), 0.88)
 	var trim := mat("lk_trim", Color(0.46, 0.43, 0.46), 0.82)
 	var dark_stone := mat("lk_dark", Color(0.24, 0.24, 0.28), 0.90)
-	var amber_glow := mat("lk_amber", Color(1.0, 0.62, 0.22), 0.18, Color(1.0, 0.55, 0.16), 3.2)
-	var beacon_beam := mat("lk_beam", Color(1.0, 0.64, 0.24, 0.22), 0.1, Color(1.0, 0.58, 0.18), 2.4)
+	var amber_glow := mat("lk_amber", Color(1.0, 0.62, 0.22), 0.28, Color(1.0, 0.55, 0.16), 2.2)
+	var beacon_beam := mat("lk_beam", Color(1.0, 0.64, 0.24, 0.22), 0.28, Color(1.0, 0.58, 0.18), 2.0)
 
 	# 1. Broad dressed-stone summit vista terrace (flush with y = 52.0 m peak)
 	add_cyl(Vector3(lc.x, sy - 0.38, lc.y), 10.6, 0.84, dark_stone, true, 16)
@@ -1916,8 +1916,8 @@ func _build_open_world_landmarks() -> void:
 
 	# 3. Six Distant Book 1 Landmarks across the outer quadrants (ruined archways, ley spires & beacons)
 	var ruin_stone := mat("ow_ruin", Color(0.32, 0.31, 0.36), 0.9)
-	var ley_glow := mat("ow_ley", Color(0.32, 0.85, 1.0), 0.12, Color(0.25, 0.78, 1.0), 2.8)
-	var fire_glow := mat("ow_fire", Color(1.0, 0.56, 0.22), 0.18, Color(1.0, 0.48, 0.15), 2.8)
+	var ley_glow := mat("ow_ley", Color(0.32, 0.85, 1.0), 0.28, Color(0.25, 0.78, 1.0), 2.1)
+	var fire_glow := mat("ow_fire", Color(1.0, 0.56, 0.22), 0.28, Color(1.0, 0.48, 0.15), 2.1)
 	var landmarks := [
 		[Vector2(175.0, -235.0), "arch", ley_glow],     # North-East Lakeshore Ruined Arch
 		[Vector2(-265.0, -330.0), "spire", ley_glow],   # North-West Ridge Ley Spire

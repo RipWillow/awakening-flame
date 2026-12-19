@@ -8,7 +8,7 @@ uniform float vein_strength = 1.4;
 void fragment() {
 	float v = abs(fract(UV.x * 5.0 + sin(UV.y * 9.0) * 0.15) - 0.5);
 	float vein = (1.0 - smoothstep(0.0, 0.045, v));
-	ALBEDO = bark_color;
+	ALBEDO = clamp(bark_color, vec3(0.0), vec3(1.0));
 	ROUGHNESS = 0.9;
-	EMISSION = vein_color * vein * vein_strength * (0.6 + 0.4 * sin(TIME * 1.3 + UV.y * 6.0));
+	EMISSION = clamp(vein_color * vein * vein_strength * (0.6 + 0.4 * sin(TIME * 1.3 + UV.y * 6.0)), vec3(0.0), vec3(2.5));
 }

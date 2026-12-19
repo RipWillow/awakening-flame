@@ -2039,118 +2039,322 @@
       },
       "hero_landmarks": [
         {
-          "slug": "gearharrow_gate",
-          "wave": "wave5b",
-          "position": [
-            -430,
-            -60
-          ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
-          "yaw_deg": 90,
-          "scale": 1.0,
-          "footprint_radius_m": 12,
-          "collision": "static_box",
-          "visibility_range_end_m": 750,
-          "narrative_role": "Gearhollow outskirts gate on the west road",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 6.77
-        },
-        {
+          "id": "gh_kappa_gate",
           "slug": "kappa_main_gate",
           "wave": "wave3",
           "position": [
             -520,
             230
           ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
-          "yaw_deg": 60,
-          "scale": 1.0,
-          "footprint_radius_m": 12,
-          "collision": "static_box",
-          "visibility_range_end_m": 720,
-          "narrative_role": "Outpost Kappa-9 main gate above the salvage yard",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 9.88
+          "yaw_deg": 15,
+          "scale": 1.4,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
         },
         {
+          "id": "gh_facade_w",
+          "slug": "gearhollow_facade_module",
+          "wave": "wave4",
+          "position": [
+            -531,
+            224
+          ],
+          "yaw_deg": 24,
+          "scale": 1.5,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "gh_facade_e",
+          "slug": "gearhollow_facade_module",
+          "wave": "wave4",
+          "position": [
+            -509,
+            227
+          ],
+          "yaw_deg": -8,
+          "scale": 1.5,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "gh_siphon_core",
+          "slug": "echo_engine_siphon_core",
+          "wave": "wave3",
+          "position": [
+            -522,
+            212
+          ],
+          "yaw_deg": 0,
+          "scale": 1.3,
+          "visibility_range_end_m": 780,
+          "collision": {
+            "enabled": true,
+            "shape": "static_cylinder"
+          }
+        },
+        {
+          "id": "gh_watchtower",
+          "slug": "vanguard_watchtower",
+          "wave": "custom",
+          "position": [
+            -502,
+            234
+          ],
+          "yaw_deg": 30,
+          "scale": 1.25,
+          "visibility_range_end_m": 720,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "gh_pipes_w",
+          "slug": "gearhollow_pipe_vent_cluster",
+          "wave": "wave4",
+          "position": [
+            -529,
+            235
+          ],
+          "yaw_deg": 35,
+          "scale": 1.35,
+          "visibility_range_end_m": 520,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "gh_pipes_e",
+          "slug": "gearhollow_pipe_vent_cluster",
+          "wave": "wave4",
+          "position": [
+            -511,
+            236
+          ],
+          "yaw_deg": -45,
+          "scale": 1.35,
+          "visibility_range_end_m": 520,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "gh_cog_reg",
+          "slug": "gearhollow_steam_cog_regulator",
+          "wave": "wave4",
+          "position": [
+            -536,
+            232
+          ],
+          "yaw_deg": 50,
+          "scale": 1.35,
+          "visibility_range_end_m": 520,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "gh_barricade_w",
+          "slug": "kappa_barricade_temporary",
+          "wave": "wave4_p0",
+          "position": [
+            -527,
+            242
+          ],
+          "yaw_deg": 20,
+          "scale": 1.25,
+          "visibility_range_end_m": 420,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "gh_barricade_e",
+          "slug": "kappa_barricade_temporary",
+          "wave": "wave4_p0",
+          "position": [
+            -513,
+            243
+          ],
+          "yaw_deg": -15,
+          "scale": 1.25,
+          "visibility_range_end_m": 420,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "gh_lamp_w",
+          "slug": "vanguard_mage_lamp",
+          "wave": "custom",
+          "position": [
+            -525,
+            238
+          ],
+          "yaw_deg": 0,
+          "scale": 1.2,
+          "visibility_range_end_m": 420,
+          "collision": {
+            "enabled": false
+          }
+        },
+        {
+          "id": "gh_lamp_e",
+          "slug": "vanguard_mage_lamp",
+          "wave": "custom",
+          "position": [
+            -515,
+            239
+          ],
+          "yaw_deg": 0,
+          "scale": 1.2,
+          "visibility_range_end_m": 420,
+          "collision": {
+            "enabled": false
+          }
+        },
+        {
+          "id": "gh_crate1",
+          "slug": "vanguard_supply_crate",
+          "wave": "custom",
+          "position": [
+            -507,
+            238
+          ],
+          "yaw_deg": 22,
+          "scale": 1.2,
+          "visibility_range_end_m": 320,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "gh_barrel1",
+          "slug": "vanguard_supply_barrel",
+          "wave": "wave2",
+          "position": [
+            -505,
+            240
+          ],
+          "yaw_deg": 0,
+          "scale": 1.2,
+          "visibility_range_end_m": 320,
+          "collision": {
+            "enabled": true,
+            "shape": "static_cylinder"
+          }
+        },
+        {
+          "id": "gh_crag_w",
+          "slug": "rock_outcrop_stack",
+          "wave": "wave2",
+          "position": [
+            -545,
+            222
+          ],
+          "yaw_deg": 25,
+          "scale": 2.0,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "gh_crag_e",
+          "slug": "rock_outcrop_stack",
+          "wave": "wave2",
+          "position": [
+            -494,
+            219
+          ],
+          "yaw_deg": 140,
+          "scale": 1.9,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "gh_watchtower_sw",
           "slug": "vanguard_watchtower",
           "wave": "custom",
           "position": [
             -220,
             255
           ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
           "yaw_deg": 45,
-          "scale": 1.1,
-          "footprint_radius_m": 6,
-          "collision": "static_box",
-          "visibility_range_end_m": 720,
-          "narrative_role": "South-West ancient watch beacon tower beside the Milestone G beacon",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 13.18
+          "scale": 1.2,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
         },
         {
-          "slug": "echo_engine_siphon_core",
-          "wave": "wave3",
-          "position": [
-            -600,
-            420
-          ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
-          "yaw_deg": 0,
-          "scale": 1.0,
-          "footprint_radius_m": 10,
-          "collision": "static_convex",
-          "visibility_range_end_m": 700,
-          "narrative_role": "Salvaged siphon core dumped in the salvage yard",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 1.4
-        },
-        {
-          "slug": "rock_outcrop_stack",
-          "wave": "wave2",
-          "position": [
-            -560,
-            -150
-          ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
-          "yaw_deg": 30,
-          "scale": 2.2,
-          "footprint_radius_m": 12,
-          "collision": "static_convex",
-          "visibility_range_end_m": 720,
-          "narrative_role": "Basalt crag stack on the north-west edge of the outskirts",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 3.65
-        },
-        {
+          "id": "gh_facade_south",
           "slug": "gearhollow_facade_module",
           "wave": "wave4",
           "position": [
             -380,
             420
           ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
           "yaw_deg": 200,
-          "scale": 1.0,
-          "footprint_radius_m": 9,
-          "collision": "static_box",
+          "scale": 1.4,
           "visibility_range_end_m": 650,
-          "narrative_role": "Collapsed Gearhollow facade at the salvage yard edge",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 16.09
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "gh_siphon_far",
+          "slug": "echo_engine_siphon_core",
+          "wave": "wave3",
+          "position": [
+            -600,
+            420
+          ],
+          "yaw_deg": 0,
+          "scale": 1.25,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_cylinder"
+          }
+        },
+        {
+          "id": "gh_crag_nw",
+          "slug": "rock_outcrop_stack",
+          "wave": "wave2",
+          "position": [
+            -560,
+            -150
+          ],
+          "yaw_deg": 30,
+          "scale": 2.2,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
         }
       ],
       "medium_props": [
@@ -2309,8 +2513,8 @@
       ],
       "scatter_pools": [
         {
-          "slug": "ironmaw_basalt_rock",
-          "wave": "wave5c",
+          "slug": "rock_mire_black",
+          "wave": "wave4_p0",
           "kind": "rocks",
           "density_per_100m2": 0.5,
           "max_instances_per_chunk": 80,
@@ -2338,8 +2542,8 @@
           "visibility_range_fade_m": 16
         },
         {
-          "slug": "boulder_ashen",
-          "wave": "wave5c",
+          "slug": "rock_07",
+          "wave": "rocks",
           "kind": "rocks",
           "density_per_100m2": 0.3,
           "max_instances_per_chunk": 50,
@@ -2367,8 +2571,8 @@
           "visibility_range_fade_m": 16
         },
         {
-          "slug": "rock_cliff_module",
-          "wave": "wave4c",
+          "slug": "rock_outcrop_stack",
+          "wave": "wave2",
           "kind": "rocks",
           "density_per_100m2": 0.12,
           "max_instances_per_chunk": 20,
@@ -2422,8 +2626,8 @@
           "visibility_range_fade_m": 10
         },
         {
-          "slug": "stump_burned",
-          "wave": "wave4c",
+          "slug": "dead_tree_trunk_02",
+          "wave": "trees",
           "kind": "debris",
           "density_per_100m2": 0.3,
           "max_instances_per_chunk": 45,
@@ -2451,8 +2655,8 @@
           "visibility_range_fade_m": 14
         },
         {
-          "slug": "kappa_slag_mass",
-          "wave": "wave4e",
+          "slug": "rubble_masonry_pile",
+          "wave": "wave4_p0",
           "kind": "debris",
           "density_per_100m2": 0.15,
           "max_instances_per_chunk": 25,
@@ -2509,8 +2713,8 @@
           "visibility_range_fade_m": 14
         },
         {
-          "slug": "pebble_gravel_scatter",
-          "wave": "wave3_cc0",
+          "slug": "boulder_01",
+          "wave": "rocks",
           "kind": "debris",
           "density_per_100m2": 2.0,
           "max_instances_per_chunk": 220,
@@ -2571,137 +2775,306 @@
       },
       "hero_landmarks": [
         {
+          "id": "mon_approach_gate",
           "slug": "monastery_collapsed_gate",
           "wave": "wave3",
           "position": [
             0,
             300
           ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
           "yaw_deg": 0,
-          "scale": 1.0,
-          "footprint_radius_m": 9,
-          "collision": "static_trimesh",
-          "visibility_range_end_m": 700,
-          "narrative_role": "Collapsed monastery gate at the head of the approach",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 3.55
+          "scale": 1.4,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
         },
         {
+          "id": "mon_approach_wall_w",
+          "slug": "monastery_wall_kit",
+          "wave": "wave3",
+          "position": [
+            -17,
+            304
+          ],
+          "yaw_deg": 8,
+          "scale": 1.05,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "mon_approach_wall_e",
+          "slug": "monastery_wall_kit",
+          "wave": "wave3",
+          "position": [
+            17,
+            304
+          ],
+          "yaw_deg": -8,
+          "scale": 1.05,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "mon_approach_braz_w",
+          "slug": "monastery_stone_brazier",
+          "wave": "wave2",
+          "position": [
+            -6,
+            294
+          ],
+          "yaw_deg": 0,
+          "scale": 1.25,
+          "visibility_range_end_m": 420,
+          "collision": {
+            "enabled": true,
+            "shape": "static_cylinder"
+          }
+        },
+        {
+          "id": "mon_approach_braz_e",
+          "slug": "monastery_stone_brazier",
+          "wave": "wave2",
+          "position": [
+            6,
+            294
+          ],
+          "yaw_deg": 0,
+          "scale": 1.25,
+          "visibility_range_end_m": 420,
+          "collision": {
+            "enabled": true,
+            "shape": "static_cylinder"
+          }
+        },
+        {
+          "id": "mon_sanctum_tower",
           "slug": "monastery_leaning_tower",
           "wave": "wave3",
           "position": [
             -35,
-            520
+            516
           ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
-          "yaw_deg": 0,
-          "scale": 1.0,
-          "footprint_radius_m": 10,
-          "collision": "static_trimesh",
+          "yaw_deg": 12,
+          "scale": 1.25,
           "visibility_range_end_m": 780,
-          "narrative_role": "Crooked leaning tower, the south skyline landmark",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 8.64
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
         },
         {
-          "slug": "monastery_chancel",
-          "wave": "wave4e",
+          "id": "mon_sanctum_gate",
+          "slug": "monastery_collapsed_gate",
+          "wave": "wave3",
           "position": [
-            40,
-            545
+            -33,
+            478
           ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
-          "yaw_deg": 180,
-          "scale": 1.0,
-          "footprint_radius_m": 14,
-          "collision": "static_box",
+          "yaw_deg": 6,
+          "scale": 1.45,
           "visibility_range_end_m": 650,
-          "narrative_role": "Sanctum chancel ruins behind the courtyard",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 5.73
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
         },
         {
+          "id": "mon_sanctum_wall_w",
           "slug": "monastery_wall_kit",
           "wave": "wave3",
           "position": [
-            -80,
-            440
+            -52,
+            496
           ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
-          "yaw_deg": 90,
-          "scale": 1.0,
-          "footprint_radius_m": 10,
-          "collision": "static_box",
-          "visibility_range_end_m": 600,
-          "narrative_role": "West courtyard wall run, slumped and moss-draped",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 9.06
+          "yaw_deg": 78,
+          "scale": 1.15,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
         },
         {
+          "id": "mon_sanctum_wall_e",
           "slug": "monastery_wall_kit",
           "wave": "wave3",
           "position": [
-            85,
-            440
+            -14,
+            498
           ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
-          "yaw_deg": 90,
-          "scale": 1.0,
-          "footprint_radius_m": 10,
-          "collision": "static_box",
-          "visibility_range_end_m": 600,
-          "narrative_role": "East courtyard wall run",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 1.4
+          "yaw_deg": -78,
+          "scale": 1.15,
+          "visibility_range_end_m": 650,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
         },
         {
+          "id": "mon_sanctum_breach",
           "slug": "monastery_side_breach",
           "wave": "wave4_p0",
           "position": [
-            -55,
-            500
+            -46,
+            485
           ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
-          "yaw_deg": 80,
-          "scale": 1.0,
-          "footprint_radius_m": 6,
-          "collision": "static_trimesh",
+          "yaw_deg": 35,
+          "scale": 1.3,
           "visibility_range_end_m": 550,
-          "narrative_role": "Side breach near the base of the leaning tower",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 5.96
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
         },
         {
-          "slug": "frontier_patrol_tower_distant",
-          "wave": "wave5a",
+          "id": "mon_sanctum_corridor",
+          "slug": "monastery_corridor_kit",
+          "wave": "wave4",
           "position": [
-            305,
-            230
+            -21,
+            490
           ],
-          "y_offset": 0.0,
-          "snap_to_terrain": true,
-          "yaw_deg": 300,
-          "scale": 1.0,
-          "footprint_radius_m": 7,
-          "collision": "static_box",
-          "visibility_range_end_m": 700,
-          "narrative_role": "South-East frontier outpost tower (library stand-in beside the Milestone G beacon)",
-          "allow_water": false,
-          "placement": "dry_ground",
-          "terrain_height_m_estimate": 3.84
+          "yaw_deg": -15,
+          "scale": 1.25,
+          "visibility_range_end_m": 550,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "mon_sanctum_altar",
+          "slug": "monastery_broken_altar",
+          "wave": "wave2",
+          "position": [
+            -34,
+            498
+          ],
+          "yaw_deg": 180,
+          "scale": 1.3,
+          "visibility_range_end_m": 420,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "mon_sanctum_braz_w",
+          "slug": "monastery_stone_brazier",
+          "wave": "wave2",
+          "position": [
+            -40,
+            474
+          ],
+          "yaw_deg": 0,
+          "scale": 1.25,
+          "visibility_range_end_m": 420,
+          "collision": {
+            "enabled": true,
+            "shape": "static_cylinder"
+          }
+        },
+        {
+          "id": "mon_sanctum_braz_e",
+          "slug": "monastery_stone_brazier",
+          "wave": "wave2",
+          "position": [
+            -26,
+            474
+          ],
+          "yaw_deg": 0,
+          "scale": 1.25,
+          "visibility_range_end_m": 420,
+          "collision": {
+            "enabled": true,
+            "shape": "static_cylinder"
+          }
+        },
+        {
+          "id": "mon_sanctum_stat_w",
+          "slug": "gothic_statue",
+          "wave": "ruins",
+          "position": [
+            -41,
+            488
+          ],
+          "yaw_deg": 110,
+          "scale": 1.4,
+          "visibility_range_end_m": 420,
+          "collision": {
+            "enabled": true,
+            "shape": "static_cylinder"
+          }
+        },
+        {
+          "id": "mon_sanctum_stat_e",
+          "slug": "gothic_statue",
+          "wave": "ruins",
+          "position": [
+            -26,
+            488
+          ],
+          "yaw_deg": -110,
+          "scale": 1.4,
+          "visibility_range_end_m": 420,
+          "collision": {
+            "enabled": true,
+            "shape": "static_cylinder"
+          }
+        },
+        {
+          "id": "mon_sanctum_sarc",
+          "slug": "monastery_sarcophagus_collapsed",
+          "wave": "wave4",
+          "position": [
+            -29,
+            493
+          ],
+          "yaw_deg": 25,
+          "scale": 1.2,
+          "visibility_range_end_m": 420,
+          "collision": {
+            "enabled": true,
+            "shape": "static_box"
+          }
+        },
+        {
+          "id": "mon_sanctum_rubble1",
+          "slug": "monastery_rubble_masonry",
+          "wave": "wave4_p0",
+          "position": [
+            -42,
+            481
+          ],
+          "yaw_deg": 40,
+          "scale": 1.35,
+          "visibility_range_end_m": 380,
+          "collision": {
+            "enabled": false
+          }
+        },
+        {
+          "id": "mon_sanctum_rubble2",
+          "slug": "monastery_rubble_masonry",
+          "wave": "wave4_p0",
+          "position": [
+            -25,
+            482
+          ],
+          "yaw_deg": 150,
+          "scale": 1.3,
+          "visibility_range_end_m": 380,
+          "collision": {
+            "enabled": false
+          }
         }
       ],
       "medium_props": [
@@ -2889,8 +3262,8 @@
           "visibility_range_fade_m": 18
         },
         {
-          "slug": "ossaria_dead_tree",
-          "wave": "wave5c",
+          "slug": "dead_tree_trunk_02",
+          "wave": "trees",
           "kind": "trees",
           "density_per_100m2": 0.15,
           "max_instances_per_chunk": 30,

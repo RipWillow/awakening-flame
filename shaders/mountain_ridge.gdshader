@@ -17,7 +17,7 @@ varying vec3 wnorm;
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	wnorm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	wnorm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz + vec3(0.0, 1e-4, 0.0));
 }
 
 void fragment() {
@@ -29,15 +29,15 @@ void fragment() {
 	col = mix(col, peak_color * (0.85 + 0.28 * rock_luma), peak_mask * 0.68);
 
 	// Analytical directional twilight lighting
-	vec3 n = normalize(wnorm);
+	vec3 n = normalize(wnorm + vec3(0.0, 1e-4, 0.0));
 	float moon_lit = clamp(dot(n, normalize(vec3(0.55, 0.65, -0.52))) * 0.5 + 0.5, 0.0, 1.0);
 	float sun_lit = clamp(dot(n, normalize(vec3(-0.25, 0.25, -0.94))) * 0.5 + 0.5, 0.0, 1.0);
 	col *= 0.68 + 0.42 * moon_lit;
-	col += glow_color * pow(sun_lit, 2.2) * smoothstep(65.0, 220.0, wpos.y) * 0.24;
+	col += glow_color * pow(max(sun_lit, 0.0001), 2.2) * smoothstep(65.0, 220.0, wpos.y) * 0.24;
 
 	// Atmospheric aerial perspective calibrated for 800-1,600 m sightlines
-	vec3 view_dir = normalize(wpos - CAMERA_POSITION_WORLD);
-	float rim = pow(max(dot(view_dir, normalize(sun_dir)), 0.0), 2.5);
+	vec3 view_dir = normalize(wpos - CAMERA_POSITION_WORLD + vec3(1e-4));
+	float rim = pow(max(dot(view_dir, normalize(sun_dir)), 0.0001), 2.5);
 	float dist = length(wpos - CAMERA_POSITION_WORLD);
 	float base_mist = 1.0 - smoothstep(15.0, 95.0, wpos.y);
 	float haze = clamp((dist - 480.0) / 1450.0, 0.12, 0.62);
@@ -45,5 +45,5 @@ void fragment() {
 	vec3 atm = mix(haze_color, glow_color * 0.58 + haze_color * 0.42, rim * 0.68);
 	col = mix(col, atm, haze);
 
-	ALBEDO = col;
+	ALBEDO = clamp(col, vec3(0.0), vec3(1.0));
 }

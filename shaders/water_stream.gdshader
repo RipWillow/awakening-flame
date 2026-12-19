@@ -37,7 +37,7 @@ void fragment() {
 	vec3 nrm = normalize(vec3((n1.xy + n2.xy) * normal_scale, 1.0));
 
 	vec3 base = mix(shallow_color, deep_color, smoothstep(0.06, 0.72, d));
-	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.6);
+	float fres = pow(max(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 0.0001), 3.6);
 	vec3 refl = mix(sky_reflect, warm_glint, smoothstep(0.2, 0.9, nrm.x + 0.5) * 0.28);
 	vec3 col = mix(base, refl, fres * 0.58);
 
@@ -46,8 +46,8 @@ void fragment() {
 	float shore = (1.0 - smoothstep(0.04, 0.20 + wave * 0.06, d)) * smoothstep(0.01, 0.06, d);
 	col = mix(col, foam_color, shore * 0.52);
 
-	ALBEDO = col;
-	ROUGHNESS = mix(0.14, 0.42, shore);
+	ALBEDO = clamp(col, vec3(0.0), vec3(1.0));
+	ROUGHNESS = clamp(mix(0.25, 0.45, shore), 0.25, 1.0);
 	SPECULAR = 0.55;
 	NORMAL_MAP = nrm * 0.5 + 0.5;
 	NORMAL_MAP_DEPTH = 0.35;

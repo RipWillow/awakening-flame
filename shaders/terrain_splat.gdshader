@@ -43,9 +43,9 @@ float vnoise(vec2 p) {
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	wnorm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	wnorm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz + vec3(0.0, 1e-4, 0.0));
 	TANGENT = normalize(cross(NORMAL, vec3(0.0, 0.0, 1.0)) + vec3(1e-4, 0.0, 0.0));
-	BINORMAL = normalize(cross(TANGENT, NORMAL));
+	BINORMAL = normalize(cross(TANGENT, NORMAL) + vec3(0.0, 0.0, 1e-4));
 }
 
 void fragment() {
@@ -126,7 +126,7 @@ void fragment() {
 			+ mix(texture(path_nrm, p * tiles.z).rgb, texture(gravel_nrm, p * tiles2.x).rgb, gravel) * w.z + texture(rock_nrm, p * tiles.w).rgb * w.w;
 		float fade = 1.0 - smoothstep(6.0, 22.0, length(VERTEX));
 		vec3 dn = texture(detail_nrm, p * 2.1).rgb;
-		nn = normalize(mix(nn, vec3(nn.xy + (dn.xy - 0.5) * detail_strength, nn.z), fade));
+		nn = normalize(mix(nn, vec3(nn.xy + (dn.xy - 0.5) * detail_strength, nn.z), fade) + vec3(0.0, 0.0, 1e-4));
 		wet = m.a;
 		puddle = smoothstep(0.62, 0.72, wet * (0.55 + 0.6 * n2));
 		c *= mix(1.0, 0.55, wet);
@@ -134,13 +134,13 @@ void fragment() {
 		rough = mix(rough, 0.35, wet);
 		rough = mix(rough, 0.04, puddle);
 		nn = mix(nn, vec3(0.5 + 0.01 * sin(TIME + p.x * 6.0), 0.5, 1.0), puddle);
-		float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
+		float fres = pow(max(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 0.0001), 4.0);
 		c += iridescence * fres * (w.x + moss) * 0.12 * (0.6 + 0.4 * sin(p.x * 0.9 + p.y * 0.7));
 	}
 	// Steep-slope triplanar cliff rock (reuses rock_alb & rock_nrm)
 	float slope_mask = 1.0 - smoothstep(cliff_full, cliff_start, wnorm.y);
 	if (slope_mask > 0.01) {
-		vec3 tb = pow(abs(wnorm), vec3(4.0));
+		vec3 tb = pow(max(abs(wnorm), vec3(0.0001)), vec3(4.0));
 		tb /= (tb.x + tb.y + tb.z + 1e-4);
 		vec3 cliff_c = texture(rock_alb, wpos.zy * tiles.w).rgb * tb.x
 			+ texture(rock_alb, wpos.xz * tiles.w).rgb * tb.y
@@ -158,16 +158,16 @@ void fragment() {
 		rough = mix(rough, 0.22, bank_wet);
 		if (hq) {
 			vec3 peb_n = texture(gravel_nrm, p * tiles2.x).rgb;
-			nn = normalize(mix(nn, peb_n, submerge * 0.8));
+			nn = normalize(mix(nn, peb_n, submerge * 0.8) + vec3(0.0, 0.0, 1e-4));
 		}
 	}
-	ALBEDO = c;
-	ROUGHNESS = rough;
+	ALBEDO = clamp(c, vec3(0.0), vec3(1.0));
+	ROUGHNESS = clamp(rough, 0.25, 1.0);
 	SPECULAR = mix(0.4, 0.5, max(puddle, bank_wet * 0.7));
 	NORMAL_MAP = nn;
 	NORMAL_MAP_DEPTH = 1.2;
 	float v = abs(vnoise(p * 0.07 + 3.0) - 0.5);
 	float v2 = abs(vnoise(p * 0.23 + 17.0) - 0.5);
 	float vein = (1.0 - smoothstep(0.0, 0.016, v)) + (1.0 - smoothstep(0.0, 0.01, v2)) * 0.5 * (w.y + moss);
-	EMISSION = vein_color * vein * vein_strength * (w.x + w.y) * (1.0 - puddle) * (1.0 - submerge) * (0.7 + 0.3 * sin(TIME * 1.5 + p.y * 0.2));
+	EMISSION = clamp(vein_color * vein * vein_strength * (w.x + w.y) * (1.0 - puddle) * (1.0 - submerge) * (0.7 + 0.3 * sin(TIME * 1.5 + p.y * 0.2)), vec3(0.0), vec3(2.5));
 }

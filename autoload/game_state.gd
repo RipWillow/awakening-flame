@@ -211,7 +211,7 @@ func apply_graphics() -> void:
 		(tm as ShaderMaterial).set_shader_parameter("hq", high)
 	var we: Variant = ch.get("world_env")
 	if we is WorldEnvironment and (we as WorldEnvironment).environment != null:
-		(we as WorldEnvironment).environment.glow_enabled = high
+		(we as WorldEnvironment).environment.glow_enabled = high and not OS.has_feature("android")
 	var sm: Variant = ch.get("sky_mat")
 	if sm is ShaderMaterial:
 		(sm as ShaderMaterial).set_shader_parameter("clouds", high)
