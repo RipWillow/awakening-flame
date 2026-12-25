@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8jkimpp4t8n8"
-path="res://.godot/imported/vanguard_signpost_roughness_11.jpg-d580bb421a417daa63a51c8e56db732d.ctex"
+path.s3tc="res://.godot/imported/vanguard_signpost_roughness_11.jpg-d580bb421a417daa63a51c8e56db732d.s3tc.ctex"
+path.etc2="res://.godot/imported/vanguard_signpost_roughness_11.jpg-d580bb421a417daa63a51c8e56db732d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "e8f791a8f7b32dd4d1e551dc4b31cf69"
+"md5": "addc6eb9dad7bc9f733a83e13acb5c08"
 }
 
 [deps]
 
 source_file="res://assets/lib/custom/vanguard_signpost_roughness_11.jpg"
-dest_files=["res://.godot/imported/vanguard_signpost_roughness_11.jpg-d580bb421a417daa63a51c8e56db732d.ctex"]
+dest_files=["res://.godot/imported/vanguard_signpost_roughness_11.jpg-d580bb421a417daa63a51c8e56db732d.s3tc.ctex", "res://.godot/imported/vanguard_signpost_roughness_11.jpg-d580bb421a417daa63a51c8e56db732d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

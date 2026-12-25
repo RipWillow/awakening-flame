@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bn72e4itp2dje"
-path="res://.godot/imported/giant_ancient_tree_Bark014_1K-JPG_Color.jpg-6c15b0d1bde35e269594065245249835.ctex"
+path.s3tc="res://.godot/imported/giant_ancient_tree_Bark014_1K-JPG_Color.jpg-6c15b0d1bde35e269594065245249835.s3tc.ctex"
+path.etc2="res://.godot/imported/giant_ancient_tree_Bark014_1K-JPG_Color.jpg-6c15b0d1bde35e269594065245249835.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0d5412d402a9e830208e5ad41abb8d4b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave2/giant_ancient_tree_Bark014_1K-JPG_Color.jpg"
-dest_files=["res://.godot/imported/giant_ancient_tree_Bark014_1K-JPG_Color.jpg-6c15b0d1bde35e269594065245249835.ctex"]
+dest_files=["res://.godot/imported/giant_ancient_tree_Bark014_1K-JPG_Color.jpg-6c15b0d1bde35e269594065245249835.s3tc.ctex", "res://.godot/imported/giant_ancient_tree_Bark014_1K-JPG_Color.jpg-6c15b0d1bde35e269594065245249835.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=1024
 detect_3d/compress_to=1

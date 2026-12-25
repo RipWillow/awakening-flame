@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2dl7infmknjf"
-path="res://.godot/imported/shadowfen_ruin_arch_albedo_7.jpg-0747c772e65c77ca49b88e907e68c21a.ctex"
+path.s3tc="res://.godot/imported/shadowfen_ruin_arch_albedo_7.jpg-0747c772e65c77ca49b88e907e68c21a.s3tc.ctex"
+path.etc2="res://.godot/imported/shadowfen_ruin_arch_albedo_7.jpg-0747c772e65c77ca49b88e907e68c21a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "2116cd8f5bd45a98dbf1e85019f5b61b"
+"md5": "dd73cb1b40b33697d2f3bd76b3a4822f"
 }
 
 [deps]
 
 source_file="res://assets/lib/custom/shadowfen_ruin_arch_albedo_7.jpg"
-dest_files=["res://.godot/imported/shadowfen_ruin_arch_albedo_7.jpg-0747c772e65c77ca49b88e907e68c21a.ctex"]
+dest_files=["res://.godot/imported/shadowfen_ruin_arch_albedo_7.jpg-0747c772e65c77ca49b88e907e68c21a.s3tc.ctex", "res://.godot/imported/shadowfen_ruin_arch_albedo_7.jpg-0747c772e65c77ca49b88e907e68c21a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

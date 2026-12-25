@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://coymca55vj1xp"
-path="res://.godot/imported/monastery_collapsed_gate_roughness_8.jpg-50d8ca5f1a9fa7e6bea6688cfc4dd3af.ctex"
+path.s3tc="res://.godot/imported/monastery_collapsed_gate_roughness_8.jpg-50d8ca5f1a9fa7e6bea6688cfc4dd3af.s3tc.ctex"
+path.etc2="res://.godot/imported/monastery_collapsed_gate_roughness_8.jpg-50d8ca5f1a9fa7e6bea6688cfc4dd3af.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "516d2cc1c2628f60c48f887cb9b26e63"
+"md5": "32bc4c45371762a31fb35916698601f8"
 }
 
 [deps]
 
 source_file="res://assets/lib/wave3/monastery_collapsed_gate_roughness_8.jpg"
-dest_files=["res://.godot/imported/monastery_collapsed_gate_roughness_8.jpg-50d8ca5f1a9fa7e6bea6688cfc4dd3af.ctex"]
+dest_files=["res://.godot/imported/monastery_collapsed_gate_roughness_8.jpg-50d8ca5f1a9fa7e6bea6688cfc4dd3af.s3tc.ctex", "res://.godot/imported/monastery_collapsed_gate_roughness_8.jpg-50d8ca5f1a9fa7e6bea6688cfc4dd3af.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

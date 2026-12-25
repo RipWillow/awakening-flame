@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://muesn6lisne2"
-path="res://.godot/imported/gearhollow_steam_cog_regulator_roughness_11.jpg-1821049d74d2b98b4425c708c721df8a.ctex"
+path.s3tc="res://.godot/imported/gearhollow_steam_cog_regulator_roughness_11.jpg-1821049d74d2b98b4425c708c721df8a.s3tc.ctex"
+path.etc2="res://.godot/imported/gearhollow_steam_cog_regulator_roughness_11.jpg-1821049d74d2b98b4425c708c721df8a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "d173fb25780fd2629dc0fa76b7d54f56"
+"md5": "addc6eb9dad7bc9f733a83e13acb5c08"
 }
 
 [deps]
 
 source_file="res://assets/lib/wave4/gearhollow_steam_cog_regulator_roughness_11.jpg"
-dest_files=["res://.godot/imported/gearhollow_steam_cog_regulator_roughness_11.jpg-1821049d74d2b98b4425c708c721df8a.ctex"]
+dest_files=["res://.godot/imported/gearhollow_steam_cog_regulator_roughness_11.jpg-1821049d74d2b98b4425c708c721df8a.s3tc.ctex", "res://.godot/imported/gearhollow_steam_cog_regulator_roughness_11.jpg-1821049d74d2b98b4425c708c721df8a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

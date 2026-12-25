@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b66sispukwrfw"
-path="res://.godot/imported/border_village_timber_house_roughness_26.jpg-b1e068286f483bf6b3e8105452fda9cc.ctex"
+path.s3tc="res://.godot/imported/border_village_timber_house_roughness_26.jpg-b1e068286f483bf6b3e8105452fda9cc.s3tc.ctex"
+path.etc2="res://.godot/imported/border_village_timber_house_roughness_26.jpg-b1e068286f483bf6b3e8105452fda9cc.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "704b3edf299429a07bb8a217682edaa1"
+"md5": "addc6eb9dad7bc9f733a83e13acb5c08"
 }
 
 [deps]
 
 source_file="res://assets/lib/showcase/wave4/border_village_timber_house_roughness_26.jpg"
-dest_files=["res://.godot/imported/border_village_timber_house_roughness_26.jpg-b1e068286f483bf6b3e8105452fda9cc.ctex"]
+dest_files=["res://.godot/imported/border_village_timber_house_roughness_26.jpg-b1e068286f483bf6b3e8105452fda9cc.s3tc.ctex", "res://.godot/imported/border_village_timber_house_roughness_26.jpg-b1e068286f483bf6b3e8105452fda9cc.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

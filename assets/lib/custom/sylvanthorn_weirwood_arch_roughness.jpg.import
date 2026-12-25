@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://df5qhxaqhclpc"
-path="res://.godot/imported/sylvanthorn_weirwood_arch_roughness.jpg-2b2c328a6c8d117d7c76ddc3a7f75fbc.ctex"
+path.s3tc="res://.godot/imported/sylvanthorn_weirwood_arch_roughness.jpg-2b2c328a6c8d117d7c76ddc3a7f75fbc.s3tc.ctex"
+path.etc2="res://.godot/imported/sylvanthorn_weirwood_arch_roughness.jpg-2b2c328a6c8d117d7c76ddc3a7f75fbc.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "ed421bf9c80f119566ea906b67f328a0"
+"md5": "a01bfaf1f02eea2ed31dd6c863de9c71"
 }
 
 [deps]
 
 source_file="res://assets/lib/custom/sylvanthorn_weirwood_arch_roughness.jpg"
-dest_files=["res://.godot/imported/sylvanthorn_weirwood_arch_roughness.jpg-2b2c328a6c8d117d7c76ddc3a7f75fbc.ctex"]
+dest_files=["res://.godot/imported/sylvanthorn_weirwood_arch_roughness.jpg-2b2c328a6c8d117d7c76ddc3a7f75fbc.s3tc.ctex", "res://.godot/imported/sylvanthorn_weirwood_arch_roughness.jpg-2b2c328a6c8d117d7c76ddc3a7f75fbc.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

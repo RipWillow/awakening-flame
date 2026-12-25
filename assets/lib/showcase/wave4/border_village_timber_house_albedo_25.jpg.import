@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbok7c76preal"
-path="res://.godot/imported/border_village_timber_house_albedo_25.jpg-4d2cc6edd86011b94a55b0261d3c7704.ctex"
+path.s3tc="res://.godot/imported/border_village_timber_house_albedo_25.jpg-4d2cc6edd86011b94a55b0261d3c7704.s3tc.ctex"
+path.etc2="res://.godot/imported/border_village_timber_house_albedo_25.jpg-4d2cc6edd86011b94a55b0261d3c7704.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "29d0f7a0016a26a97c0416e2215713a2"
+"md5": "5c9a8462ca0af5b26e90af0545bfaf9b"
 }
 
 [deps]
 
 source_file="res://assets/lib/showcase/wave4/border_village_timber_house_albedo_25.jpg"
-dest_files=["res://.godot/imported/border_village_timber_house_albedo_25.jpg-4d2cc6edd86011b94a55b0261d3c7704.ctex"]
+dest_files=["res://.godot/imported/border_village_timber_house_albedo_25.jpg-4d2cc6edd86011b94a55b0261d3c7704.s3tc.ctex", "res://.godot/imported/border_village_timber_house_albedo_25.jpg-4d2cc6edd86011b94a55b0261d3c7704.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

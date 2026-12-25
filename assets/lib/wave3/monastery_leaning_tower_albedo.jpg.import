@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://80ff3p877gyh"
-path="res://.godot/imported/monastery_leaning_tower_albedo.jpg-a7b88ede8fd916effe39015bb5721448.ctex"
+path.s3tc="res://.godot/imported/monastery_leaning_tower_albedo.jpg-a7b88ede8fd916effe39015bb5721448.s3tc.ctex"
+path.etc2="res://.godot/imported/monastery_leaning_tower_albedo.jpg-a7b88ede8fd916effe39015bb5721448.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "dd73cb1b40b33697d2f3bd76b3a4822f"
+"md5": "6b3de1613d5ad835af5092f428127bad"
 }
 
 [deps]
 
 source_file="res://assets/lib/wave3/monastery_leaning_tower_albedo.jpg"
-dest_files=["res://.godot/imported/monastery_leaning_tower_albedo.jpg-a7b88ede8fd916effe39015bb5721448.ctex"]
+dest_files=["res://.godot/imported/monastery_leaning_tower_albedo.jpg-a7b88ede8fd916effe39015bb5721448.s3tc.ctex", "res://.godot/imported/monastery_leaning_tower_albedo.jpg-a7b88ede8fd916effe39015bb5721448.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

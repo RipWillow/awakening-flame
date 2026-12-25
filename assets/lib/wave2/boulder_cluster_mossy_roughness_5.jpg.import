@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bytuw262whjh7"
-path="res://.godot/imported/boulder_cluster_mossy_roughness_5.jpg-c2a46cc137ca805c41b5a76461b16a27.ctex"
+path.s3tc="res://.godot/imported/boulder_cluster_mossy_roughness_5.jpg-c2a46cc137ca805c41b5a76461b16a27.s3tc.ctex"
+path.etc2="res://.godot/imported/boulder_cluster_mossy_roughness_5.jpg-c2a46cc137ca805c41b5a76461b16a27.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "ed421bf9c80f119566ea906b67f328a0"
+"md5": "b57e57d6d6567717b79d1e605a613c31"
 }
 
 [deps]
 
 source_file="res://assets/lib/wave2/boulder_cluster_mossy_roughness_5.jpg"
-dest_files=["res://.godot/imported/boulder_cluster_mossy_roughness_5.jpg-c2a46cc137ca805c41b5a76461b16a27.ctex"]
+dest_files=["res://.godot/imported/boulder_cluster_mossy_roughness_5.jpg-c2a46cc137ca805c41b5a76461b16a27.s3tc.ctex", "res://.godot/imported/boulder_cluster_mossy_roughness_5.jpg-c2a46cc137ca805c41b5a76461b16a27.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

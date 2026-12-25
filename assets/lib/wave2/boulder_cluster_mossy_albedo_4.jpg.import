@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dojag2ekkhv"
-path="res://.godot/imported/boulder_cluster_mossy_albedo_4.jpg-5dc3b98d8ce851befff4979fbc4ad35f.ctex"
+path.s3tc="res://.godot/imported/boulder_cluster_mossy_albedo_4.jpg-5dc3b98d8ce851befff4979fbc4ad35f.s3tc.ctex"
+path.etc2="res://.godot/imported/boulder_cluster_mossy_albedo_4.jpg-5dc3b98d8ce851befff4979fbc4ad35f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "b0369148b6006889b44aa01ee8c4e3ae"
+"md5": "48874bba0268bb59f553fc6398bd898d"
 }
 
 [deps]
 
 source_file="res://assets/lib/wave2/boulder_cluster_mossy_albedo_4.jpg"
-dest_files=["res://.godot/imported/boulder_cluster_mossy_albedo_4.jpg-5dc3b98d8ce851befff4979fbc4ad35f.ctex"]
+dest_files=["res://.godot/imported/boulder_cluster_mossy_albedo_4.jpg-5dc3b98d8ce851befff4979fbc4ad35f.s3tc.ctex", "res://.godot/imported/boulder_cluster_mossy_albedo_4.jpg-5dc3b98d8ce851befff4979fbc4ad35f.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

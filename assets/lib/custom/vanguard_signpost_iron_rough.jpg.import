@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccsl43ltg740w"
-path="res://.godot/imported/vanguard_signpost_iron_rough.jpg-db3100a253f396762618d3c36a680d78.ctex"
+path.s3tc="res://.godot/imported/vanguard_signpost_iron_rough.jpg-db3100a253f396762618d3c36a680d78.s3tc.ctex"
+path.etc2="res://.godot/imported/vanguard_signpost_iron_rough.jpg-db3100a253f396762618d3c36a680d78.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c261d86b956cf999e8aa076f6243d158"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/custom/vanguard_signpost_iron_rough.jpg"
-dest_files=["res://.godot/imported/vanguard_signpost_iron_rough.jpg-db3100a253f396762618d3c36a680d78.ctex"]
+dest_files=["res://.godot/imported/vanguard_signpost_iron_rough.jpg-db3100a253f396762618d3c36a680d78.s3tc.ctex", "res://.godot/imported/vanguard_signpost_iron_rough.jpg-db3100a253f396762618d3c36a680d78.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=1024
 detect_3d/compress_to=1

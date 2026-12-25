@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://h408h3crru02"
-path="res://.godot/imported/monastery_collapsed_gate_Bricks076C_1K-JPG_Color.jpg-8164d74106b1dbaca545631d8edc08d4.ctex"
+path.s3tc="res://.godot/imported/monastery_collapsed_gate_Bricks076C_1K-JPG_Color.jpg-8164d74106b1dbaca545631d8edc08d4.s3tc.ctex"
+path.etc2="res://.godot/imported/monastery_collapsed_gate_Bricks076C_1K-JPG_Color.jpg-8164d74106b1dbaca545631d8edc08d4.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "88b2feafe5c59b6831cda37b8623dd2f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/monastery_collapsed_gate_Bricks076C_1K-JPG_Color.jpg"
-dest_files=["res://.godot/imported/monastery_collapsed_gate_Bricks076C_1K-JPG_Color.jpg-8164d74106b1dbaca545631d8edc08d4.ctex"]
+dest_files=["res://.godot/imported/monastery_collapsed_gate_Bricks076C_1K-JPG_Color.jpg-8164d74106b1dbaca545631d8edc08d4.s3tc.ctex", "res://.godot/imported/monastery_collapsed_gate_Bricks076C_1K-JPG_Color.jpg-8164d74106b1dbaca545631d8edc08d4.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=1024
 detect_3d/compress_to=1

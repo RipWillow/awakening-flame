@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b07yh1i3hrr07"
-path="res://.godot/imported/sylvan_silver_bark_tree_Moss002_1K-JPG_Roughness.jpg-9466393aae0c37b5ea208b4e6f883f37.ctex"
+path.s3tc="res://.godot/imported/sylvan_silver_bark_tree_Moss002_1K-JPG_Roughness.jpg-9466393aae0c37b5ea208b4e6f883f37.s3tc.ctex"
+path.etc2="res://.godot/imported/sylvan_silver_bark_tree_Moss002_1K-JPG_Roughness.jpg-9466393aae0c37b5ea208b4e6f883f37.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7fd2abede9ed271cb11c378e56e92409"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/sylvan_silver_bark_tree_Moss002_1K-JPG_Roughness.jpg"
-dest_files=["res://.godot/imported/sylvan_silver_bark_tree_Moss002_1K-JPG_Roughness.jpg-9466393aae0c37b5ea208b4e6f883f37.ctex"]
+dest_files=["res://.godot/imported/sylvan_silver_bark_tree_Moss002_1K-JPG_Roughness.jpg-9466393aae0c37b5ea208b4e6f883f37.s3tc.ctex", "res://.godot/imported/sylvan_silver_bark_tree_Moss002_1K-JPG_Roughness.jpg-9466393aae0c37b5ea208b4e6f883f37.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=1024
 detect_3d/compress_to=1

@@ -3,22 +3,24 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://diap62gl82cwl"
-path="res://.godot/imported/vanguard_mage_lamp_roughness_5.jpg-a522f8a19dcc0a4164b202da57e0c84e.ctex"
+path.s3tc="res://.godot/imported/vanguard_mage_lamp_roughness_5.jpg-a522f8a19dcc0a4164b202da57e0c84e.s3tc.ctex"
+path.etc2="res://.godot/imported/vanguard_mage_lamp_roughness_5.jpg-a522f8a19dcc0a4164b202da57e0c84e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "00ace141f3331e0127a782df552ff671"
+"md5": "6f0ca45cfe1bf78d744946978b98d20a"
 }
 
 [deps]
 
 source_file="res://assets/lib/custom/vanguard_mage_lamp_roughness_5.jpg"
-dest_files=["res://.godot/imported/vanguard_mage_lamp_roughness_5.jpg-a522f8a19dcc0a4164b202da57e0c84e.ctex"]
+dest_files=["res://.godot/imported/vanguard_mage_lamp_roughness_5.jpg-a522f8a19dcc0a4164b202da57e0c84e.s3tc.ctex", "res://.godot/imported/vanguard_mage_lamp_roughness_5.jpg-a522f8a19dcc0a4164b202da57e0c84e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=1

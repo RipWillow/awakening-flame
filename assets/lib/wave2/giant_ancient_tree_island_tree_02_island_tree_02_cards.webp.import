@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxolvwp3clkym"
-path="res://.godot/imported/giant_ancient_tree_island_tree_02_island_tree_02_cards.webp-bbb82ab49bc52334e96d502ce9e72fe0.ctex"
+path.s3tc="res://.godot/imported/giant_ancient_tree_island_tree_02_island_tree_02_cards.webp-bbb82ab49bc52334e96d502ce9e72fe0.s3tc.ctex"
+path.etc2="res://.godot/imported/giant_ancient_tree_island_tree_02_island_tree_02_cards.webp-bbb82ab49bc52334e96d502ce9e72fe0.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fa12a20ff059f61b6b7691e8898b8be7"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave2/giant_ancient_tree_island_tree_02_island_tree_02_cards.webp"
-dest_files=["res://.godot/imported/giant_ancient_tree_island_tree_02_island_tree_02_cards.webp-bbb82ab49bc52334e96d502ce9e72fe0.ctex"]
+dest_files=["res://.godot/imported/giant_ancient_tree_island_tree_02_island_tree_02_cards.webp-bbb82ab49bc52334e96d502ce9e72fe0.s3tc.ctex", "res://.godot/imported/giant_ancient_tree_island_tree_02_island_tree_02_cards.webp-bbb82ab49bc52334e96d502ce9e72fe0.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=1024
 detect_3d/compress_to=1

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "description": "Clean Reworked Asset Gallery — 22 upgraded, 10-angle-audited, Adreno-640-safe Aetherreach models",
+  "description": "Clean Reworked Asset Gallery \u2014 26 upgraded, 10-angle-audited, Adreno-640-safe Aetherreach models (Pass 2 + ALPHA_SCISSOR Trees)",
   "models": [
     {
       "index": 1,
@@ -176,6 +176,38 @@
       "category": "nature",
       "category_label": "NATURE & ROCKS",
       "res_path": "res://assets/lib/wave2/log_ember_charred.glb",
+      "enterable": false
+    },
+    {
+      "index": 23,
+      "slug": "giant_ancient_tree",
+      "category": "nature",
+      "category_label": "NATURE, ROCKS & TREES",
+      "res_path": "res://assets/lib/wave2/giant_ancient_tree.glb",
+      "enterable": false
+    },
+    {
+      "index": 24,
+      "slug": "sylvan_silver_bark_tree",
+      "category": "nature",
+      "category_label": "NATURE, ROCKS & TREES",
+      "res_path": "res://assets/lib/wave4_p0/sylvan_silver_bark_tree.glb",
+      "enterable": false
+    },
+    {
+      "index": 25,
+      "slug": "CommonTree_1",
+      "category": "nature",
+      "category_label": "NATURE, ROCKS & TREES",
+      "res_path": "res://assets/nature_q/CommonTree_1.glb",
+      "enterable": false
+    },
+    {
+      "index": 26,
+      "slug": "PineTree_1",
+      "category": "nature",
+      "category_label": "NATURE, ROCKS & TREES",
+      "res_path": "res://assets/nature_q/PineTree_1.glb",
       "enterable": false
     }
   ]
