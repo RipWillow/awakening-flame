@@ -56,6 +56,7 @@ var _lookout_heights: PackedFloat32Array = PackedFloat32Array()
 var _outer_heights: PackedFloat32Array = PackedFloat32Array()
 var _stream: Array = []
 var _path: Array = []
+var _city_gallery: bool = false
 
 # Flat y=0.0 pads: [center Vector2, flat_radius, blend_radius]
 const FLAT_PADS := [
@@ -84,9 +85,10 @@ const HILLS := [
 ]
 
 
-func _init(stream_pts: Array, path_pts: Array) -> void:
+func _init(stream_pts: Array, path_pts: Array, city_gallery: bool = false) -> void:
 	_stream = stream_pts
 	_path = path_pts
+	_city_gallery = city_gallery
 	_bake()
 
 
@@ -118,7 +120,39 @@ func lookout_trail_point(u: float) -> Vector3:
 	return Vector3(wx, height_at(wx, wz), wz)
 
 
+func _eval_city_inner(x: float, z: float) -> float:
+	# Ancient Gearhollow terraced test district:
+	# - South Gate Plaza & Lower Working Quarter (z >= -46): flat y = 0.0
+	# - Central Avenue Ramp (z in [-56..-46], |x| < 9.5): smooth 0.0 -> +1.40 m
+	# - Flanking Retaining Wall Embankment (|x| >= 9.5): crisp rise at z = -51
+	# - Upper Citadel & Monument Terrace (z in [-86..-56]): flat y = +1.40 m
+	# - Northern Wilds & Ancient Groves (z < -86): gentle rolling rise to +2.6 m
+	var ax := absf(x)
+	var y := 0.0
+	if z < -46.0:
+		var ramp_k := 1.0 - _smoothstep(7.5, 11.5, ax)
+		var ramp_t := _smoothstep(-46.0, -56.0, z)
+		var wall_t := _smoothstep(-49.0, -53.0, z)
+		var rise_t := lerpf(wall_t, ramp_t, ramp_k)
+		y = 1.40 * rise_t
+	if z < -86.0:
+		var wild_t := _smoothstep(-86.0, -118.0, z)
+		var undul := 0.28 * sin(x * 0.11 + 0.4) * cos(z * 0.09) + 0.16 * sin(x * 0.21 - z * 0.14)
+		y += wild_t * (1.15 + undul)
+	# Gentle twilight valley slopes framing the city perimeter (outside |x| > 29 or z > 16 or z < -126)
+	var edge_x := _smoothstep(29.0, 46.0, ax)
+	var edge_s := _smoothstep(16.0, 34.0, z)
+	var edge_n := _smoothstep(-126.0, -152.0, z)
+	var rim := maxf(edge_x, maxf(edge_s, edge_n))
+	if rim > 0.0:
+		var rim_var := 0.78 + 0.22 * sin(z * 0.08 + x * 0.05)
+		y += rim * rim * 6.2 * rim_var
+	return y
+
+
 func _eval_inner(x: float, z: float) -> float:
+	if _city_gallery:
+		return _eval_city_inner(x, z)
 	var p := Vector2(x, z)
 	# Base gentle organic rolling relief
 	var y := 0.42 * sin(x * 0.085 + 0.6) * cos(z * 0.048 - 0.3)

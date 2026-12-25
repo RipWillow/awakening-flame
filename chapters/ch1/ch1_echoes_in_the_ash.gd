@@ -241,10 +241,11 @@ func _build_terrain() -> void:
 	terrain_mat.set_shader_parameter("moss_alb", load("res://assets/terrain/moss_alb.jpg"))
 	terrain_mat.set_shader_parameter("detail_nrm", load("res://assets/terrain/detail_nrm.jpg"))
 	terrain_mat.set_shader_parameter("splat_rect", SPLAT_RECT)
-	terrain_mat.set_shader_parameter("splat", _bake_splat())
+	var is_city := _is_clean_gallery_mode()
+	terrain_mat.set_shader_parameter("splat", _bake_city_splat() if is_city else _bake_splat())
 	terrain_mat.set_shader_parameter("water_y", TerrainField.WATER_Y)
 	# Sculpted 1,500 m x 1,500 m terrain: 1.0 m inner corridor + 2.0 m Central Lookout Peak + 10x10 outer chunks
-	terrain_field = TerrainField.new(STREAM, PATH)
+	terrain_field = TerrainField.new(STREAM, PATH, is_city)
 	add_child(terrain_field.build_node(terrain_mat))
 	add_child(terrain_field.build_lookout_node(terrain_mat))
 	var outer_root := Node3D.new()
@@ -269,9 +270,10 @@ func _build_terrain_async() -> void:
 	terrain_mat.set_shader_parameter("moss_alb", load("res://assets/terrain/moss_alb.jpg"))
 	terrain_mat.set_shader_parameter("detail_nrm", load("res://assets/terrain/detail_nrm.jpg"))
 	terrain_mat.set_shader_parameter("splat_rect", SPLAT_RECT)
-	terrain_mat.set_shader_parameter("splat", _bake_splat())
+	var is_city := _is_clean_gallery_mode()
+	terrain_mat.set_shader_parameter("splat", _bake_city_splat() if is_city else _bake_splat())
 	terrain_mat.set_shader_parameter("water_y", TerrainField.WATER_Y)
-	terrain_field = TerrainField.new(STREAM, PATH)
+	terrain_field = TerrainField.new(STREAM, PATH, is_city)
 	add_child(terrain_field.build_node(terrain_mat))
 	add_child(terrain_field.build_lookout_node(terrain_mat))
 	var outer_root := Node3D.new()
@@ -304,6 +306,78 @@ func _build_world_boundaries() -> void:
 		add_wall(Vector3(740.0, 40.0, -75.0), Vector3(4.0, 120.0, 1500.0))
 		add_wall(Vector3(0.0, 40.0, -815.0), Vector3(1500.0, 120.0, 4.0))
 		add_wall(Vector3(0.0, 40.0, 665.0), Vector3(1500.0, 120.0, 4.0))
+
+
+## Ancient Gearhollow city test-district splat mask: worn stone avenues, cobble plazas & mossy outskirts.
+func _bake_city_splat() -> ImageTexture:
+	var w := int(SPLAT_RECT.z * 2.0)
+	var h := int(SPLAT_RECT.w * 2.0)
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var nz := FastNoiseLite.new()
+	nz.seed = 7711
+	nz.frequency = 0.09
+	var nz2 := FastNoiseLite.new()
+	nz2.seed = 313
+	nz2.frequency = 0.28
+	for y in h:
+		for x in w:
+			var wx := SPLAT_RECT.x + (x + 0.5) * 0.5
+			var wz := SPLAT_RECT.y + (y + 0.5) * 0.5
+			var n := nz.get_noise_2d(wx, wz)
+			var n2 := nz2.get_noise_2d(wx, wz)
+			var r := 0.0  # worn dirt/cobble earth
+			var b := 0.0  # weathered stone/gravel pavement
+			var g := 0.0  # dark mossy outskirts / forest floor
+			# Central Grand Avenue (x in [-4.5..4.5], z in [-86..12])
+			if wz <= 14.0 and wz >= -88.0:
+				var ave_d := absf(wx) + n * 0.45
+				var ave_w := 1.0 - smoothstep(3.6, 5.4, ave_d)
+				b = maxf(b, ave_w * 0.82)
+				r = maxf(r, ave_w * 0.18)
+			# Lower Working Quarter cross-street (z around -30) & plazas
+			var low_d := absf(wz + 30.0) + n * 0.5
+			if absf(wx) <= 22.0:
+				var low_w := 1.0 - smoothstep(3.2, 5.5, low_d)
+				r = maxf(r, low_w * 0.65)
+				b = maxf(b, low_w * 0.35)
+			# Upper Citadel Terrace stone courtyard (z in [-84..-56], |x| <= 24)
+			if wz <= -55.0 and wz >= -86.0 and absf(wx) <= 25.0:
+				var cit_x := 1.0 - smoothstep(20.0, 25.0, absf(wx) + n * 1.2)
+				var cit_z := smoothstep(-86.0, -82.0, wz) * (1.0 - smoothstep(-59.0, -55.0, wz))
+				b = maxf(b, cit_x * cit_z * 0.78)
+				r = maxf(r, cit_x * cit_z * 0.16)
+			# South Gate Plaza (around (0, -4))
+			var gate_d := Vector2(wx, wz + 4.0).length() + n * 0.9
+			var gate_w := 1.0 - smoothstep(6.5, 10.5, gate_d)
+			b = maxf(b, gate_w * 0.72)
+			r = maxf(r, gate_w * 0.25)
+			# Building courtyard aprons (dirt/stone wear around footprints)
+			var pads := [
+				Vector3(-14.5, -30.0, 8.5),
+				Vector3( 14.5, -30.0, 8.0),
+				Vector3(-16.0, -43.0, 6.5),
+				Vector3(-16.5, -66.0, 8.5),
+				Vector3(  0.0, -78.0, 9.5),
+				Vector3( 17.5, -68.0, 8.0),
+			]
+			for pd in pads:
+				var d := Vector2(wx - pd.x, wz - pd.y).length() + n2 * 0.6
+				var pw := 1.0 - smoothstep(pd.z * 0.65, pd.z, d)
+				b = maxf(b, pw * 0.60)
+				r = maxf(r, pw * 0.35)
+			# Northern Wilds & perimeter dark forest floor
+			g = maxf(g, smoothstep(-86.0, -98.0, wz) * (0.55 + 0.35 * clampf(n + 0.5, 0.0, 1.0)))
+			g = maxf(g, smoothstep(20.0, 28.0, absf(wx) + n * 2.0) * 0.75)
+			var tot := r + g + b
+			if tot > 1.0:
+				r /= tot
+				g /= tot
+				b /= tot
+			# Subtle damp ancient-stone puddles on streets & gutters
+			var wet := clampf((n * 0.5 + n2 * 0.5) * 2.6 - 0.95, 0.0, 0.55) * (b + r * 0.6)
+			img.set_pixel(x, y, Color(r, g, b, wet))
+	splat_img = img
+	return ImageTexture.create_from_image(img)
 
 
 ## Splat mask at 0.5 m per pixel: R = dirt path, G = forest floor, B = rock / gravel, remainder = grass.
