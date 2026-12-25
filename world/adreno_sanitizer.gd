@@ -65,6 +65,9 @@ static func sanitize_material(m: Material) -> void:
 		if bm.blend_mode == BaseMaterial3D.BLEND_MODE_ADD:
 			bm.blend_mode = BaseMaterial3D.BLEND_MODE_MIX
 			fixed_count += 1
+		if bm.vertex_color_use_as_albedo and not bm.vertex_color_is_srgb:
+			bm.vertex_color_is_srgb = true
+			fixed_count += 1
 		if bm.normal_enabled:
 			if bm.normal_texture == null:
 				bm.normal_enabled = false

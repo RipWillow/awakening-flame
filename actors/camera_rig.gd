@@ -184,7 +184,7 @@ func _process(delta: float) -> void:
 			var d := lock_target.global_position - target.global_position
 			var flat := Vector2(d.x, d.z)
 			if flat.length() > 0.5:
-				yaw = lerp_angle(yaw, atan2(-d.x, -d.z), 1.0 - exp(-9.0 * delta))
+				yaw = lerp_angle(yaw, atan2(-d.x, -d.z), 1.0 - exp(-15.0 * delta))
 				_auto_active = false
 			focus += Vector3(d.x, 0, d.z).limit_length(3.0) * 0.3
 			arm = clampf(zoom_dist + flat.length() * 0.08, ZOOM_MIN, ZOOM_MAX)
