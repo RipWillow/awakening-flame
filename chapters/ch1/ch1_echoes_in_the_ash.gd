@@ -172,38 +172,42 @@ func build_level_async() -> void:
 	register_checkpoint("surge_site", _grounded(Vector3(1.5, 0, -97)), 0.0)
 	register_checkpoint("conduit_path", _grounded(Vector3(0, 0, -133)), 0.0)
 	register_checkpoint("meeting", _grounded(Vector3(0, 0, -148)), 0.0)
-	_build_jump_spots()
-	UI.update_loading("Preparing twilight sky & water...", 0.40)
-	await get_tree().process_frame
-	_build_stream()
-	UI.update_loading("Growing ancient trees & foliage...", 0.56)
-	await get_tree().process_frame
-	_build_forest_and_props()
-	_build_giant_trees()
-	UI.update_loading("Raising Central Lookout & distant groves...", 0.66)
-	await get_tree().process_frame
-	_build_central_lookout()
-	_build_open_world_landmarks()
-	_flush_rock_parts()
-	_build_ground_cover()
-	UI.update_loading("Placing world props & collisions...", 0.78)
-	await get_tree().process_frame
-	_build_ruins()
-	_build_wildlife()
-	_build_stone_circle()
-	_build_wave3_wave4_props()
-	_build_ley_veins()
-	_build_surge_site()
-	_build_conduits()
-	_build_critters()
-	_build_triggers()
-	spawn_companion("aeryn", _grounded(AERYN_POS), -PI * 0.5, false)
-	spawn_companion("will", _grounded(Vector3(-1.2, 0, -153)), PI, false)
-	spawn_companion("elira", _grounded(Vector3(1.5, 0, -153.6)), PI, false)
-	var aeryn: Companion = companions["aeryn"]
-	aeryn.visual.scale = Vector3(1.0, 0.7, 1.0)
-	if _cage_body != null:
-		aeryn.add_collision_exception_with(_cage_body)
+	if not _is_clean_gallery_mode():
+		_build_jump_spots()
+		UI.update_loading("Preparing twilight sky & water...", 0.40)
+		await get_tree().process_frame
+		_build_stream()
+		UI.update_loading("Growing ancient trees & foliage...", 0.56)
+		await get_tree().process_frame
+		_build_forest_and_props()
+		_build_giant_trees()
+		UI.update_loading("Raising Central Lookout & distant groves...", 0.66)
+		await get_tree().process_frame
+		_build_central_lookout()
+		_build_open_world_landmarks()
+		_flush_rock_parts()
+		_build_ground_cover()
+		UI.update_loading("Placing world props & collisions...", 0.78)
+		await get_tree().process_frame
+		_build_ruins()
+		_build_wildlife()
+		_build_stone_circle()
+		_build_wave3_wave4_props()
+		_build_ley_veins()
+		_build_surge_site()
+		_build_conduits()
+		_build_critters()
+		_build_triggers()
+		spawn_companion("aeryn", _grounded(AERYN_POS), -PI * 0.5, false)
+		spawn_companion("will", _grounded(Vector3(-1.2, 0, -153)), PI, false)
+		spawn_companion("elira", _grounded(Vector3(1.5, 0, -153.6)), PI, false)
+		var aeryn: Companion = companions["aeryn"]
+		aeryn.visual.scale = Vector3(1.0, 0.7, 1.0)
+		if _cage_body != null:
+			aeryn.add_collision_exception_with(_cage_body)
+	else:
+		UI.update_loading("Preparing clean asset gallery...", 0.75)
+		await get_tree().process_frame
 	UI.update_loading("Warming up twilight shaders...", 0.94)
 	# Render 3 full-angle frames behind the loading overlay so Adreno 640 compiles all world shaders up front
 	if camera_rig != null:
@@ -1374,6 +1378,11 @@ func _is_testbed_free_roam() -> bool:
 	return TESTBED_SKIP_QUEST and not OS.get_cmdline_user_args().has("--smoke")
 
 
+func _is_clean_gallery_mode() -> bool:
+	var args := OS.get_cmdline_user_args()
+	return TESTBED_SKIP_QUEST and not args.has("--smoke") and not args.has("--touchtest") and not args.has("--colcheck")
+
+
 func _build_triggers() -> void:
 	if _is_testbed_free_roam():
 		return
@@ -1409,16 +1418,19 @@ func restore_state() -> void:
 
 
 func begin() -> void:
+	var stream_enabled: bool = TESTBED_SKIP_QUEST and not _is_clean_gallery_mode()
 	if world_streamer == null:
 		world_streamer = WorldStreamer.new()
 		add_child(world_streamer)
 		world_streamer.brazier_spawned.connect(AudioManager.attach_brazier_emitter)
-		world_streamer.setup(player, terrain_field, TESTBED_SKIP_QUEST)
+		world_streamer.setup(player, terrain_field, stream_enabled)
 		AudioManager.bind_world(player, terrain_field, world_streamer)
 	if model_showcase == null:
 		model_showcase = ModelShowcase.new()
 		add_child(model_showcase)
 		model_showcase.setup(player, terrain_field, TESTBED_SKIP_QUEST)
+		if _is_clean_gallery_mode():
+			model_showcase.ensure_built()
 	if _is_testbed_free_roam():
 		GameState.set_flag("ch1_woke")
 		set_objective("")
