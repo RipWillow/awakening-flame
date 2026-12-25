@@ -2,7 +2,7 @@ shader_type spatial;
 // Arcane Vanguard Hexagonal Runic Barrier per refs/magic_vfx_guide.md:
 // Electric-blue geometric hexagonal grid, glowing faceted borders, central diamond/spear sigil,
 // and crackling cobalt-white lightning arcs racing along the outer rim.
-render_mode unshaded, cull_disabled, blend_add, depth_draw_never;
+render_mode unshaded, cull_disabled, blend_mix, depth_draw_never;
 
 uniform vec3 primary_color : source_color = vec3(0.18, 0.68, 1.0);
 uniform vec3 rim_color : source_color = vec3(0.75, 0.93, 1.0);
@@ -49,7 +49,7 @@ void fragment() {
 	float spear = abs(p.x) + smoothstep(0.55, 0.7, abs(p.y));
 	float sigil = (1.0 - smoothstep(0.015, 0.04, diam)) + (1.0 - smoothstep(0.015, 0.035, spear)) * 0.7;
 	// Crackling cobalt-white lightning racing around the rim
-	float ang = atan(p.y, p.x);
+	float ang = atan(p.y, p.x + 1e-5);
 	float bolt = sin(ang * 12.0 + TIME * 14.0) * sin(ang * 7.0 - TIME * 9.0);
 	float crackle = smoothstep(0.55, 0.92, bolt + hash1(floor(TIME * 18.0 + ang * 4.0)) * 0.35);
 	float rim_mask = clamp(fres * 1.2 + smoothstep(0.76, 0.96, rad), 0.0, 1.0);

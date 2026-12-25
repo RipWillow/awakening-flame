@@ -83,7 +83,8 @@ void sky() {
 	vec3 col = mix(horizon_color, mid_color, t_mid);
 	col = mix(col, top_color, t_top);
 	// Soft dusty rose-violet wash across the mid-lower sky
-	float mauve_band = exp(-pow((h - 0.14) * 5.2, 2.0)) * (0.35 + 0.65 * brush);
+	float mauve_d = (h - 0.14) * 5.2;
+	float mauve_band = exp(-(mauve_d * mauve_d)) * (0.35 + 0.65 * brush);
 	col = mix(col, rose_glow * 0.55 + mid_color * 0.45, mauve_band * 0.35);
 
 	// Warm burnt-amber / rose-gold horizon afterglow around the set sun

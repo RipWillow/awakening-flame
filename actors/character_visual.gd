@@ -91,6 +91,7 @@ func build() -> void:
 				model_root.rotation.y = deg_to_rad(model_yaw_offset_deg)
 				model_root.position.y = model_y_offset
 				add_child(model_root)
+				AdrenoSanitizer.sanitize_tree(model_root)
 				anim_player = _find_anim_player(model_root)
 				if anim_player != null:
 					for st in ["idle", "run"]:

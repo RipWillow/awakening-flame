@@ -1,7 +1,7 @@
 shader_type spatial;
 // Ley Wyrmling body (WORLD_LOOK s8): "pure blue energy", crackling. Additive, bright core along the spine, rim glow,
 // current pulses running head->tail, flicker. dissolve 0..1 breaks it into motes on death.
-render_mode blend_add, unshaded, cull_disabled, depth_draw_never, shadows_disabled;
+render_mode blend_mix, unshaded, cull_disabled, depth_draw_never, shadows_disabled;
 
 uniform vec3 energy : source_color = vec3(0.25, 0.7, 1.0);
 uniform vec3 core : source_color = vec3(0.75, 0.95, 1.0);
@@ -41,5 +41,6 @@ void fragment() {
 		discard;
 	}
 	c += energy * 4.0 * (1.0 - smoothstep(dissolve * 1.1, dissolve * 1.1 + 0.08, d)) * step(0.001, dissolve);
-	ALBEDO = clamp(c * alpha, vec3(0.0), vec3(1.0));
+	ALBEDO = clamp(c, vec3(0.0), vec3(1.0));
+	ALPHA = clamp(alpha * clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0), 0.0, 1.0);
 }

@@ -130,7 +130,7 @@ func setup_environment(p: Dictionary) -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = p.get("ambient", Color(0.34, 0.38, 0.55))
 	env.ambient_light_energy = float(p.get("ambient_energy", 0.85))
-	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY  # wet ground and puddles mirror the twilight sky
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED if OS.has_feature("android") else Environment.REFLECTION_SOURCE_SKY  # Adreno 640 GLES3: avoid incremental sky radiance cubemap corruption
 	# cinematic grade: filmic ACES curve, gentle contrast and saturation lift
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_exposure = float(p.get("exposure", 1.05))
