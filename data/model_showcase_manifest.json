@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "description": "Clean Reworked Asset Gallery — only upgraded, 10-angle-audited, Adreno-640-safe models",
+  "description": "Clean Reworked Asset Gallery — 22 upgraded, 10-angle-audited, Adreno-640-safe Aetherreach models",
   "models": [
     {
       "index": 1,
@@ -68,54 +68,86 @@
     },
     {
       "index": 9,
-      "slug": "ley_pylon_conduit",
-      "category": "props",
-      "category_label": "PROPS & CAMP",
-      "res_path": "res://assets/lib/custom/ley_pylon_conduit.glb",
-      "enterable": false
+      "slug": "sylvanthorn_weirwood_arch",
+      "category": "structures",
+      "category_label": "STRUCTURES & LANDMARKS",
+      "res_path": "res://assets/lib/custom/sylvanthorn_weirwood_arch.glb",
+      "enterable": true
     },
     {
       "index": 10,
-      "slug": "vanguard_mage_lamp",
-      "category": "props",
-      "category_label": "PROPS & CAMP",
-      "res_path": "res://assets/lib/custom/vanguard_mage_lamp.glb",
-      "enterable": false
+      "slug": "shadowfen_ruin_arch",
+      "category": "structures",
+      "category_label": "STRUCTURES & LANDMARKS",
+      "res_path": "res://assets/lib/custom/shadowfen_ruin_arch.glb",
+      "enterable": true
     },
     {
       "index": 11,
-      "slug": "vanguard_supply_crate",
+      "slug": "gearhollow_steam_cog_regulator",
       "category": "props",
-      "category_label": "PROPS & CAMP",
-      "res_path": "res://assets/lib/custom/vanguard_supply_crate.glb",
+      "category_label": "AETHERREACH TECH & PROPS",
+      "res_path": "res://assets/lib/wave4/gearhollow_steam_cog_regulator.glb",
       "enterable": false
     },
     {
       "index": 12,
-      "slug": "vanguard_signpost",
+      "slug": "clockmaw_cog_console",
       "category": "props",
-      "category_label": "PROPS & CAMP",
-      "res_path": "res://assets/lib/custom/vanguard_signpost.glb",
+      "category_label": "AETHERREACH TECH & PROPS",
+      "res_path": "res://assets/lib/showcase/wave2/clockmaw_cog_console.glb",
       "enterable": false
     },
     {
       "index": 13,
-      "slug": "monastery_stone_brazier",
+      "slug": "ley_pylon_conduit",
       "category": "props",
-      "category_label": "PROPS & CAMP",
-      "res_path": "res://assets/lib/wave2/monastery_stone_brazier.glb",
+      "category_label": "AETHERREACH TECH & PROPS",
+      "res_path": "res://assets/lib/custom/ley_pylon_conduit.glb",
       "enterable": false
     },
     {
       "index": 14,
-      "slug": "frontier_campfire_ring",
+      "slug": "vanguard_mage_lamp",
       "category": "props",
-      "category_label": "PROPS & CAMP",
-      "res_path": "res://assets/lib/showcase/wave2/frontier_campfire_ring.glb",
+      "category_label": "AETHERREACH TECH & PROPS",
+      "res_path": "res://assets/lib/custom/vanguard_mage_lamp.glb",
       "enterable": false
     },
     {
       "index": 15,
+      "slug": "vanguard_supply_crate",
+      "category": "props",
+      "category_label": "AETHERREACH TECH & PROPS",
+      "res_path": "res://assets/lib/custom/vanguard_supply_crate.glb",
+      "enterable": false
+    },
+    {
+      "index": 16,
+      "slug": "vanguard_signpost",
+      "category": "props",
+      "category_label": "AETHERREACH TECH & PROPS",
+      "res_path": "res://assets/lib/custom/vanguard_signpost.glb",
+      "enterable": false
+    },
+    {
+      "index": 17,
+      "slug": "monastery_stone_brazier",
+      "category": "props",
+      "category_label": "AETHERREACH TECH & PROPS",
+      "res_path": "res://assets/lib/wave2/monastery_stone_brazier.glb",
+      "enterable": false
+    },
+    {
+      "index": 18,
+      "slug": "frontier_campfire_ring",
+      "category": "props",
+      "category_label": "AETHERREACH TECH & PROPS",
+      "res_path": "res://assets/lib/showcase/wave2/frontier_campfire_ring.glb",
+      "enterable": false
+    },
+    {
+      "index": 19,
       "slug": "boulder_cluster_mossy",
       "category": "nature",
       "category_label": "NATURE & ROCKS",
@@ -123,11 +155,27 @@
       "enterable": false
     },
     {
-      "index": 16,
+      "index": 20,
       "slug": "ley_crystal_cluster",
       "category": "nature",
       "category_label": "NATURE & ROCKS",
       "res_path": "res://assets/lib/wave2/ley_crystal_cluster.glb",
+      "enterable": false
+    },
+    {
+      "index": 21,
+      "slug": "rock_outcrop_stack",
+      "category": "nature",
+      "category_label": "NATURE & ROCKS",
+      "res_path": "res://assets/lib/wave2/rock_outcrop_stack.glb",
+      "enterable": false
+    },
+    {
+      "index": 22,
+      "slug": "log_ember_charred",
+      "category": "nature",
+      "category_label": "NATURE & ROCKS",
+      "res_path": "res://assets/lib/wave2/log_ember_charred.glb",
       "enterable": false
     }
   ]
