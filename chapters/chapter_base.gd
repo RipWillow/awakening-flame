@@ -142,7 +142,7 @@ func setup_environment(p: Dictionary) -> void:
 	env.fog_light_color = p.get("fog_color", Color(0.26, 0.27, 0.4))
 	env.fog_density = float(p.get("fog_density", 0.018))
 	env.fog_sky_affect = 0.15
-	env.fog_sun_scatter = float(p.get("fog_sun_scatter", 0.25))
+	env.fog_sun_scatter = 0.0 if OS.has_feature("android") else float(p.get("fog_sun_scatter", 0.25))  # Adreno 640 GLES3: avoid pow(dot,8) NaN & HDR directional fog scatter
 	env.fog_height = float(p.get("fog_height", 0.8))
 	env.fog_height_density = float(p.get("fog_height_density", 0.1))
 	env.glow_enabled = not OS.has_feature("android")

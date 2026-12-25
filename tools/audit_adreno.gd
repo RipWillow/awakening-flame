@@ -34,6 +34,199 @@ func _flag(path: String, issue: String) -> void:
 		arr.append(issue)
 
 
+var seen_rough_min: Dictionary = {} # tex_id -> float (min channel value)
+var sky_issues: Array[String] = []
+
+
+func _sample_roughness_min(tex: Texture2D, channel: int) -> float:
+	if tex == null:
+		return 1.0
+	var key := "%d:%d" % [tex.get_instance_id(), channel]
+	if seen_rough_min.has(key):
+		return float(seen_rough_min[key])
+	var img := tex.get_image()
+	if img == null or img.is_empty():
+		seen_rough_min[key] = 1.0
+		return 1.0
+	if img.is_compressed():
+		if img.decompress() != OK:
+			seen_rough_min[key] = 1.0
+			return 1.0
+	var w := img.get_width()
+	var h := img.get_height()
+	var step_x := maxi(1, w / 64)
+	var step_y := maxi(1, h / 64)
+	var min_v := 1.0
+	var y := 0
+	while y < h:
+		var x := 0
+		while x < w:
+			var c := img.get_pixel(x, y)
+			var v := c.g
+			if channel == BaseMaterial3D.TEXTURE_CHANNEL_RED:
+				v = c.r
+			elif channel == BaseMaterial3D.TEXTURE_CHANNEL_BLUE:
+				v = c.b
+			elif channel == BaseMaterial3D.TEXTURE_CHANNEL_ALPHA:
+				v = c.a
+			if v < min_v:
+				min_v = v
+			x += step_x
+		y += step_y
+	seen_rough_min[key] = min_v
+	return min_v
+
+
+func _pt_in_tri_2d(px: float, py: float, ax: float, ay: float, bx: float, by: float, cx: float, cy: float) -> bool:
+	var d1 := (px - bx) * (ay - by) - (ax - bx) * (py - by)
+	var d2 := (px - cx) * (by - cy) - (bx - cx) * (py - cy)
+	var d3 := (px - ax) * (cy - ay) - (cx - ax) * (py - ay)
+	var eps := 1e-5
+	var has_neg := (d1 < -eps) or (d2 < -eps) or (d3 < -eps)
+	var has_pos := (d1 > eps) or (d2 > eps) or (d3 > eps)
+	return not (has_neg and has_pos)
+
+
+func _audit_coplanar_mesh(mesh: Mesh, owner_path: String) -> void:
+	# Detect coplanar overlapping triangles (z-fighting) across all surfaces of a mesh.
+	var v0s: Array[Vector3] = []
+	var v1s: Array[Vector3] = []
+	var v2s: Array[Vector3] = []
+	var nrms: Array[Vector3] = []
+	var ds_flags: Array[bool] = []
+
+	for s in mesh.get_surface_count():
+		var arrays := mesh.surface_get_arrays(s)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX] if arrays[Mesh.ARRAY_VERTEX] != null else PackedVector3Array()
+		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+		var mat := mesh.surface_get_material(s)
+		var is_ds := (mat is BaseMaterial3D and (mat as BaseMaterial3D).cull_mode == BaseMaterial3D.CULL_DISABLED)
+		var n_tris := (indices.size() / 3) if indices.size() > 0 else (verts.size() / 3)
+		if n_tris == 0 or n_tris > 12000:
+			continue
+		var vc := verts.size()
+		for t in n_tris:
+			var i0 := indices[t * 3] if indices.size() > 0 else t * 3
+			var i1 := indices[t * 3 + 1] if indices.size() > 0 else t * 3 + 1
+			var i2 := indices[t * 3 + 2] if indices.size() > 0 else t * 3 + 2
+			if i0 == i1 or i1 == i2 or i0 == i2 or i0 < 0 or i1 < 0 or i2 < 0 or i0 >= vc or i1 >= vc or i2 >= vc:
+				continue
+			var a := verts[i0]
+			var b := verts[i1]
+			var c := verts[i2]
+			var cr := (b - a).cross(c - a)
+			var clen := cr.length()
+			if clen < 2e-6:
+				continue
+			v0s.append(a)
+			v1s.append(b)
+			v2s.append(c)
+			nrms.append(cr / clen)
+			ds_flags.append(is_ds)
+
+	var total_t := v0s.size()
+	if total_t < 2 or total_t > 12000:
+		return
+
+	var planes: Dictionary = {}
+	for t in total_t:
+		var cn := nrms[t]
+		if absf(cn.x) > 1e-3:
+			if cn.x < 0.0: cn = -cn
+		elif absf(cn.y) > 1e-3:
+			if cn.y < 0.0: cn = -cn
+		elif cn.z < 0.0:
+			cn = -cn
+		var dval := cn.dot(v0s[t])
+		var key := "%d,%d,%d,%d" % [int(roundf(cn.x * 50.0)), int(roundf(cn.y * 50.0)), int(roundf(cn.z * 50.0)), int(roundf(dval * 100.0))]
+		if not planes.has(key):
+			planes[key] = [t]
+		else:
+			(planes[key] as Array).append(t)
+
+	var same_pairs := 0
+	var ds_opp_pairs := 0
+	for key in planes.keys():
+		var tlist: Array = planes[key]
+		var m := tlist.size()
+		if m < 2 or m > 200:
+			continue
+		var n0 := nrms[int(tlist[0])]
+		var ax0 := 0
+		var ax1 := 1
+		if absf(n0.z) >= absf(n0.x) and absf(n0.z) >= absf(n0.y):
+			ax0 = 0; ax1 = 1
+		elif absf(n0.y) >= absf(n0.x):
+			ax0 = 0; ax1 = 2
+		else:
+			ax0 = 1; ax1 = 2
+
+		for i in m:
+			var ta := int(tlist[i])
+			var a0 := v0s[ta]; var a1 := v1s[ta]; var a2 := v2s[ta]
+			var ax_0 := a0[ax0]; var ay_0 := a0[ax1]
+			var ax_1 := a1[ax0]; var ay_1 := a1[ax1]
+			var ax_2 := a2[ax0]; var ay_2 := a2[ax1]
+			var min_ax := minf(ax_0, minf(ax_1, ax_2))
+			var max_ax := maxf(ax_0, maxf(ax_1, ax_2))
+			var min_ay := minf(ay_0, minf(ay_1, ay_2))
+			var max_ay := maxf(ay_0, maxf(ay_1, ay_2))
+			var cax := (ax_0 + ax_1 + ax_2) / 3.0
+			var cay := (ay_0 + ay_1 + ay_2) / 3.0
+			for j in range(i + 1, m):
+				var tb := int(tlist[j])
+				var ndot := nrms[ta].dot(nrms[tb])
+				if absf(ndot) < 0.995:
+					continue
+				if absf(nrms[ta].dot(v0s[tb] - a0)) > 0.002:
+					continue
+				var b0 := v0s[tb]; var b1 := v1s[tb]; var b2 := v2s[tb]
+				var bx_0 := b0[ax0]; var by_0 := b0[ax1]
+				var bx_1 := b1[ax0]; var by_1 := b1[ax1]
+				var bx_2 := b2[ax0]; var by_2 := b2[ax1]
+				if max_ax <= minf(bx_0, minf(bx_1, bx_2)) + 1e-4 or maxf(bx_0, maxf(bx_1, bx_2)) <= min_ax + 1e-4:
+					continue
+				if max_ay <= minf(by_0, minf(by_1, by_2)) + 1e-4 or maxf(by_0, maxf(by_1, by_2)) <= min_ay + 1e-4:
+					continue
+				var cbx := (bx_0 + bx_1 + bx_2) / 3.0
+				var cby := (by_0 + by_1 + by_2) / 3.0
+				if _pt_in_tri_2d(cax, cay, bx_0, by_0, bx_1, by_1, bx_2, by_2) or _pt_in_tri_2d(cbx, cby, ax_0, ay_0, ax_1, ay_1, ax_2, ay_2):
+					if ndot > 0.0:
+						same_pairs += 1
+					elif ds_flags[ta] or ds_flags[tb]:
+						ds_opp_pairs += 1
+
+	if same_pairs > 0:
+		_flag(owner_path, "coplanar_zfight(%d)" % same_pairs)
+		_inc("mesh_coplanar_zfight")
+	if ds_opp_pairs > 0:
+		_flag(owner_path, "coplanar_doublesided_zfight(%d)" % ds_opp_pairs)
+		_inc("mesh_coplanar_doublesided_zfight")
+
+
+func _audit_sky_shaders() -> void:
+	var d := DirAccess.open("res://shaders")
+	if d == null:
+		return
+	d.list_dir_begin()
+	var fname := d.get_next()
+	while fname != "":
+		if fname.ends_with(".gdshader") and "sky" in fname.to_lower():
+			var full := "res://shaders/" + fname
+			var src := FileAccess.get_file_as_string(full)
+			if "smoothstep(0.99" in src:
+				sky_issues.append("%s: fp16_smoothstep_near_1" % full)
+				_inc("sky_fp16_smoothstep")
+			if "*= 17.0" in src and "p.x * p.y * p.z" in src:
+				sky_issues.append("%s: fp16_hash3_overflow" % full)
+				_inc("sky_fp16_hash3_overflow")
+			if "1e-5" in src:
+				sky_issues.append("%s: fp16_subnormal_1e5" % full)
+				_inc("sky_fp16_subnormal")
+		fname = d.get_next()
+	d.list_dir_end()
+
+
 func _is_pot(n: int) -> bool:
 	return n > 0 and (n & (n - 1)) == 0
 
@@ -170,6 +363,12 @@ func _audit_material(mat: Material, owner_path: String, has_vcolor: bool) -> Dic
 		_audit_texture(bm.albedo_texture, "albedo", owner_path)
 		_audit_texture(bm.normal_texture, "normal", owner_path)
 		_audit_texture(bm.roughness_texture, "roughness", owner_path)
+		if bm.roughness_texture != null and bm.shading_mode != BaseMaterial3D.SHADING_MODE_UNSHADED:
+			var rmin := _sample_roughness_min(bm.roughness_texture, bm.roughness_texture_channel)
+			var eff_r := bm.roughness * rmin
+			if eff_r < MIN_SAFE_ROUGHNESS - 0.005:
+				_flag(owner_path, "low_roughness_tex(%.2f)" % eff_r)
+				if first_time: _inc("mat_low_roughness_tex")
 		_audit_texture(bm.metallic_texture, "metallic", owner_path)
 		_audit_texture(bm.emission_texture, "emission", owner_path)
 		_audit_texture(bm.ao_texture, "ao", owner_path)
@@ -325,6 +524,7 @@ func _audit_mesh(mesh: Mesh, owner_path: String) -> void:
 			if deg > 0:
 				_flag(owner_path, "degen_tris(%d/%d)" % [deg, n_tris])
 				_inc("surf_degen_tris")
+	_audit_coplanar_mesh(mesh, owner_path)
 
 
 func _walk_node(node: Node, owner_path: String) -> void:
@@ -375,6 +575,11 @@ func _init() -> void:
 		_walk_node(inst, p)
 		inst.free()
 
+	_audit_sky_shaders()
+	if sky_issues.size() > 0:
+		print("--- SKY SHADER FP16 ISSUES ---")
+		for si in sky_issues:
+			print("  ", si)
 	print("Totals: glbs=%d, meshes=%d, surfaces=%d, unique_materials=%d, unique_textures=%d" % [
 		total_glbs, total_meshes, total_surfaces, total_materials, seen_texs.size()
 	])
