@@ -1158,6 +1158,27 @@ func _build_wildlife() -> void:
 	add_child(rs)
 
 
+## v0.9.2: Rift Stalker as ambient wildlife in the Northern Wilds of the free-roam test district.
+func _spawn_ambient_rift_stalker() -> void:
+	if find_child("RiftStalker_Ambient", true, false) != null:
+		return
+	var spot := Vector3(15.0, 0.0, -99.0)
+	spot.y = terrain_field.height_at(spot.x, spot.z) if terrain_field != null else 0.0
+	var rs: Node3D = WILD.make("res://assets/creatures/rift_stalker/rift_stalker.glb", spot, 1.8, 777)
+	rs.name = "RiftStalker_Ambient"
+	rs.set("radius", 4.0)
+	var rs_anims: Dictionary = rs.get("anims")
+	if rs_anims.has("Prowl"):
+		rs_anims["Walk"] = rs_anims["Prowl"]
+		rs_anims["Gallop"] = rs_anims["Prowl"]
+		var rs_ap := rs.get("ap") as AnimationPlayer
+		if rs_ap != null:
+			rs_ap.get_animation(rs_anims["Prowl"]).loop_mode = Animation.LOOP_LINEAR
+			if rs_anims.has("Idle"):
+				rs_ap.get_animation(rs_anims["Idle"]).loop_mode = Animation.LOOP_LINEAR
+	add_child(rs)
+
+
 ## Ruins of the old wardens: broken pillars, a standing arch, tumbled blocks.
 func _build_ruins() -> void:
 	var rng := RandomNumberGenerator.new()
@@ -1520,6 +1541,7 @@ func begin() -> void:
 		model_showcase.setup(player, terrain_field, TESTBED_SKIP_QUEST)
 		if _is_clean_gallery_mode():
 			model_showcase.ensure_built()
+			_spawn_ambient_rift_stalker()  # v0.9.2: free-roam test district skips _build_wildlife()
 	if _is_testbed_free_roam():
 		GameState.set_flag("ch1_woke")
 		set_objective("")
