@@ -81,3 +81,17 @@ All items below are CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
 | Asset | Source | License | Used for |
 |---|---|---|---|
 | `water_ripple_nrm.png` (downscaled from `water_ripple_fine_nor_gl_1k.png`) | Procedural / CC0 normal map (`assets_lib/milestone_e_tex/water_normals/`) | CC0 1.0 | Chapter 1 animated river & pond water ripples |
+
+### Placeholder world music (2026-12-24)
+
+Background music played by the `MusicPlayer` autoload (`audio/music/`), replacing the procedural noise ambient beds. All tracks are CC0 1.0; each license was checked on its OpenGameArt page. Files were converted to OGG Vorbis (q2, 44.1 kHz stereo) and loudness-matched to about -18 LUFS.
+
+| File | Title | Author | Source | License |
+|---|---|---|---|---|
+| `music_breves_dies_hominis.ogg` | Breves dies hominis | Magdalen Kadel (Makemi) | https://opengameart.org/content/breves-dies-hominis | CC0 1.0 |
+| `music_fantasy_choir_1.ogg` | Fantasy Choir (piece 1 of "Fantasy Choir - 3 orchestral pieces") | Snabisch | https://opengameart.org/content/fantasy-choir-3-orchestral-pieces | CC0 1.0 |
+| `music_a_legend_will_rise.ogg` | A Legend Will Rise (Orchestral) | bekjan.zv | https://opengameart.org/content/a-legend-will-rise-orchestral | CC0 1.0 |
+| `music_treasure_hunter.ogg` | Treasure Hunter | Bo Jingles | https://opengameart.org/content/treasure-hunter | CC0 1.0 |
+| `music_field_of_dreams.ogg` | The Field of Dreams | Anonymous (as listed on the page) | https://opengameart.org/content/the-field-of-dreams | CC0 1.0 |
+| `music_town_theme.ogg` | Town Theme RPG | Bonsaiheldin | https://opengameart.org/content/town-theme-rpg | CC0 1.0 |
+| `music_old_tower_inn.ogg` | The Old Tower Inn (loop version) | AntumDeluge | https://opengameart.org/content/medieval-the-old-tower-inn | CC0 1.0 |

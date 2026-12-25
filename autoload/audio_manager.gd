@@ -21,6 +21,11 @@ const BUS_WORLD3D := "SFX_World3D"
 const BUS_PLAYER := "SFX_Player"
 const BUS_UI := "UI"
 
+## The procedural noise ambient beds (region wind/marsh/hum beds, lookout wind layer,
+## river/lake proximity layer) sounded like loud static on phones, so they are off and
+## replaced by placeholder music from the MusicPlayer autoload. Set true to restore them.
+const WORLD_AMBIENT_BEDS_ENABLED := false
+
 # Voice priority tiers (higher = harder to steal)
 const PRIO_AMBIENT := 10
 const PRIO_WORLD3D := 20
@@ -224,10 +229,16 @@ func _setup_audio_buses() -> void:
 		AudioServer.set_bus_volume_db(idx, vol_db)
 		if bname == BUS_AMBIENT:
 			_ambient_base_db = vol_db
+	if not WORLD_AMBIENT_BEDS_ENABLED:
+		var amb_idx := AudioServer.get_bus_index(BUS_AMBIENT)
+		if amb_idx >= 0:
+			AudioServer.set_bus_mute(amb_idx, true)
 
 
 func _setup_ambient_players() -> void:
 	_bed_players.clear()
+	if not WORLD_AMBIENT_BEDS_ENABLED:
+		return
 	for i in 2:
 		var p := AudioStreamPlayer.new()
 		p.name = "AmbientBed_%d" % i
@@ -390,6 +401,9 @@ func _query_region_id(ppos: Vector3) -> String:
 
 
 func _start_region_bed(region_id: String, instant: bool) -> void:
+	if not WORLD_AMBIENT_BEDS_ENABLED or _bed_players.size() < 2:
+		_current_region_id = region_id
+		return
 	_current_region_id = region_id
 	var rcfg: Dictionary = _region_cfg.get(region_id, {})
 	var clip_id := str(rcfg.get("bed", "amb_ashwood_twilight"))
@@ -422,6 +436,8 @@ func _start_region_bed(region_id: String, instant: bool) -> void:
 
 
 func _tick_bed_crossfade(delta: float) -> void:
+	if _bed_players.size() < 2:
+		return
 	if _crossfade_t >= 1.0:
 		return
 	_crossfade_t = minf(1.0, _crossfade_t + delta / maxf(0.1, _crossfade_dur))

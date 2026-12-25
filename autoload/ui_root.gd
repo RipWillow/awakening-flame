@@ -268,6 +268,7 @@ const CONTROLS_HELP := "Desktop: WASD move - mouse look - Left click attack - Q 
 
 var settings_panel: Control
 var _sens_label: Label
+var _music_label: Label
 
 
 func _build_settings() -> Control:
@@ -287,7 +288,7 @@ func _build_settings() -> Control:
 	sb.set_content_margin_all(24)
 	panel.add_theme_stylebox_override("panel", sb)
 	root.add_child(panel)
-	_place(panel, Vector4(0.5, 0.5, 0.5, 0.5), Vector4(-300, -230, 300, 230))
+	_place(panel, Vector4(0.5, 0.5, 0.5, 0.5), Vector4(-300, -300, 300, 300))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	panel.add_child(v)
@@ -321,6 +322,17 @@ func _build_settings() -> Control:
 		GameState.settings["graphics"] = "low" if i == 1 else "high"
 		GameState.save_settings())
 	v.add_child(gq)
+	_music_label = _label("", 20, Color(0.9, 0.92, 0.95), HORIZONTAL_ALIGNMENT_LEFT)
+	v.add_child(_music_label)
+	var msl := HSlider.new()
+	msl.min_value = 0.0
+	msl.max_value = 1.0
+	msl.step = 0.05
+	msl.custom_minimum_size = Vector2(0, 40)
+	msl.value = float(GameState.settings.get("music_volume", 1.0))
+	msl.value_changed.connect(_on_music_changed)
+	v.add_child(msl)
+	_on_music_label(msl.value)
 	var back := _button("Back")
 	back.pressed.connect(func() -> void: settings_panel.visible = false)
 	v.add_child(back)
@@ -328,9 +340,25 @@ func _build_settings() -> Control:
 		if root.visible:
 			sl.set_value_no_signal(float(GameState.settings.get("mouse_sensitivity", 1.0)))
 			_on_sens_label(sl.value)
+			msl.set_value_no_signal(float(GameState.settings.get("music_volume", 1.0)))
+			_on_music_label(msl.value)
 			inv.set_pressed_no_signal(bool(GameState.settings.get("invert_y", false)))
 			gq.selected = 1 if str(GameState.settings.get("graphics", "high")) == "low" else 0)
 	return root
+
+
+func _on_music_changed(v: float) -> void:
+	GameState.settings["music_volume"] = v
+	_on_music_label(v)
+	var mp := get_node_or_null("/root/MusicPlayer")
+	if mp != null and mp.has_method("set_music_volume"):
+		mp.call("set_music_volume", v)
+	GameState.save_settings()
+
+
+func _on_music_label(v: float) -> void:
+	if _music_label != null:
+		_music_label.text = "Music volume: %d%%" % int(round(v * 100.0))
 
 
 func _on_sens_label(v: float) -> void:
