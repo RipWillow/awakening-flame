@@ -1,0 +1,48 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bntuicvn36mjt"
+path.s3tc="res://.godot/imported/echo_engine_dome_roughness_16.jpg-d85b4540f3c7f6b8222eddeb3dada6d2.s3tc.ctex"
+path.etc2="res://.godot/imported/echo_engine_dome_roughness_16.jpg-d85b4540f3c7f6b8222eddeb3dada6d2.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "9a13d65a6e7c2825a8aeaf59b4e19550"
+}
+
+[deps]
+
+source_file="res://assets/lib/wave3/echo_engine_dome_roughness_16.jpg"
+dest_files=["res://.godot/imported/echo_engine_dome_roughness_16.jpg-d85b4540f3c7f6b8222eddeb3dada6d2.s3tc.ctex", "res://.godot/imported/echo_engine_dome_roughness_16.jpg-d85b4540f3c7f6b8222eddeb3dada6d2.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/high_quality_mode=0
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=1024
+detect_3d/compress_to=1
