@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8dqpxemuyrld"
-path="res://.godot/imported/glowing_root_veins_ground_Bark014_1K-JPG_NormalGL.jpg-5c017a4e51f8674d8c711b5ca54643ed.ctex"
+path.bptc="res://.godot/imported/glowing_root_veins_ground_Bark014_1K-JPG_NormalGL.jpg-5c017a4e51f8674d8c711b5ca54643ed.bptc.ctex"
+path.astc="res://.godot/imported/glowing_root_veins_ground_Bark014_1K-JPG_NormalGL.jpg-5c017a4e51f8674d8c711b5ca54643ed.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fb7eaf55b4d2fc57f548db656534600b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave3/glowing_root_veins_ground_Bark014_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/glowing_root_veins_ground_Bark014_1K-JPG_NormalGL.jpg-5c017a4e51f8674d8c711b5ca54643ed.ctex"]
+dest_files=["res://.godot/imported/glowing_root_veins_ground_Bark014_1K-JPG_NormalGL.jpg-5c017a4e51f8674d8c711b5ca54643ed.bptc.ctex", "res://.godot/imported/glowing_root_veins_ground_Bark014_1K-JPG_NormalGL.jpg-5c017a4e51f8674d8c711b5ca54643ed.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

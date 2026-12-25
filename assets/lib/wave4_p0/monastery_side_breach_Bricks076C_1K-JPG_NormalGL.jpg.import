@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2608pfxlipw"
-path="res://.godot/imported/monastery_side_breach_Bricks076C_1K-JPG_NormalGL.jpg-c4083be4aa711d6af095b3a3f57f96b9.ctex"
+path.bptc="res://.godot/imported/monastery_side_breach_Bricks076C_1K-JPG_NormalGL.jpg-c4083be4aa711d6af095b3a3f57f96b9.bptc.ctex"
+path.astc="res://.godot/imported/monastery_side_breach_Bricks076C_1K-JPG_NormalGL.jpg-c4083be4aa711d6af095b3a3f57f96b9.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "803e1f393eba95249a01997ebbb158e1"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/monastery_side_breach_Bricks076C_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/monastery_side_breach_Bricks076C_1K-JPG_NormalGL.jpg-c4083be4aa711d6af095b3a3f57f96b9.ctex"]
+dest_files=["res://.godot/imported/monastery_side_breach_Bricks076C_1K-JPG_NormalGL.jpg-c4083be4aa711d6af095b3a3f57f96b9.bptc.ctex", "res://.godot/imported/monastery_side_breach_Bricks076C_1K-JPG_NormalGL.jpg-c4083be4aa711d6af095b3a3f57f96b9.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

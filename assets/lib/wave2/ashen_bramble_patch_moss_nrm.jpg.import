@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3xef3r0ame4t"
-path="res://.godot/imported/ashen_bramble_patch_moss_nrm.jpg-416858a4497ccd2b90aaaf97d63f8398.ctex"
+path.bptc="res://.godot/imported/ashen_bramble_patch_moss_nrm.jpg-416858a4497ccd2b90aaaf97d63f8398.bptc.ctex"
+path.astc="res://.godot/imported/ashen_bramble_patch_moss_nrm.jpg-416858a4497ccd2b90aaaf97d63f8398.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "eec37919a239e669384867aca9e11ae5"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave2/ashen_bramble_patch_moss_nrm.jpg"
-dest_files=["res://.godot/imported/ashen_bramble_patch_moss_nrm.jpg-416858a4497ccd2b90aaaf97d63f8398.ctex"]
+dest_files=["res://.godot/imported/ashen_bramble_patch_moss_nrm.jpg-416858a4497ccd2b90aaaf97d63f8398.bptc.ctex", "res://.godot/imported/ashen_bramble_patch_moss_nrm.jpg-416858a4497ccd2b90aaaf97d63f8398.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

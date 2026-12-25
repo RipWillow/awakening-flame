@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0mhkbbcuaxxv"
-path="res://.godot/imported/pine_roots_pine_roots_a_nor_gl_1k.webp-f3a00da336c51519a67d4cb14ab6b1be.ctex"
+path.bptc="res://.godot/imported/pine_roots_pine_roots_a_nor_gl_1k.webp-f3a00da336c51519a67d4cb14ab6b1be.bptc.ctex"
+path.astc="res://.godot/imported/pine_roots_pine_roots_a_nor_gl_1k.webp-f3a00da336c51519a67d4cb14ab6b1be.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "01c5ab9af184024a785d42246c44f52e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/props/pine_roots_pine_roots_a_nor_gl_1k.webp"
-dest_files=["res://.godot/imported/pine_roots_pine_roots_a_nor_gl_1k.webp-f3a00da336c51519a67d4cb14ab6b1be.ctex"]
+dest_files=["res://.godot/imported/pine_roots_pine_roots_a_nor_gl_1k.webp-f3a00da336c51519a67d4cb14ab6b1be.bptc.ctex", "res://.godot/imported/pine_roots_pine_roots_a_nor_gl_1k.webp-f3a00da336c51519a67d4cb14ab6b1be.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

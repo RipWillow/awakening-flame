@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm217tsju0pv6"
-path="res://.godot/imported/dead_tree_trunk_02_dead_tree_trunk_02_nor_gl_1k.webp-a7ae6fae0c3a398f6239d09b8b0fd6d1.ctex"
+path.s3tc="res://.godot/imported/dead_tree_trunk_02_dead_tree_trunk_02_nor_gl_1k.webp-a7ae6fae0c3a398f6239d09b8b0fd6d1.s3tc.ctex"
+path.etc2="res://.godot/imported/dead_tree_trunk_02_dead_tree_trunk_02_nor_gl_1k.webp-a7ae6fae0c3a398f6239d09b8b0fd6d1.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ba3c9a4942b179dcb3b3f0982cbb89e3"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/trees/dead_tree_trunk_02_dead_tree_trunk_02_nor_gl_1k.webp"
-dest_files=["res://.godot/imported/dead_tree_trunk_02_dead_tree_trunk_02_nor_gl_1k.webp-a7ae6fae0c3a398f6239d09b8b0fd6d1.ctex"]
+dest_files=["res://.godot/imported/dead_tree_trunk_02_dead_tree_trunk_02_nor_gl_1k.webp-a7ae6fae0c3a398f6239d09b8b0fd6d1.s3tc.ctex", "res://.godot/imported/dead_tree_trunk_02_dead_tree_trunk_02_nor_gl_1k.webp-a7ae6fae0c3a398f6239d09b8b0fd6d1.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

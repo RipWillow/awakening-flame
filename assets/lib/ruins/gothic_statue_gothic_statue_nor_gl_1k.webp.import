@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://doy68p4bfjcca"
-path="res://.godot/imported/gothic_statue_gothic_statue_nor_gl_1k.webp-731c39090ca13353d0418e3f694a35f0.ctex"
+path.s3tc="res://.godot/imported/gothic_statue_gothic_statue_nor_gl_1k.webp-731c39090ca13353d0418e3f694a35f0.s3tc.ctex"
+path.etc2="res://.godot/imported/gothic_statue_gothic_statue_nor_gl_1k.webp-731c39090ca13353d0418e3f694a35f0.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "13dbc2de6d5a0d8e6c377f2d7fee8c4d"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/ruins/gothic_statue_gothic_statue_nor_gl_1k.webp"
-dest_files=["res://.godot/imported/gothic_statue_gothic_statue_nor_gl_1k.webp-731c39090ca13353d0418e3f694a35f0.ctex"]
+dest_files=["res://.godot/imported/gothic_statue_gothic_statue_nor_gl_1k.webp-731c39090ca13353d0418e3f694a35f0.s3tc.ctex", "res://.godot/imported/gothic_statue_gothic_statue_nor_gl_1k.webp-731c39090ca13353d0418e3f694a35f0.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

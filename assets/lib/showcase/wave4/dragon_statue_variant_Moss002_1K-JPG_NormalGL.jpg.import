@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ds273ecc2leb8"
-path="res://.godot/imported/dragon_statue_variant_Moss002_1K-JPG_NormalGL.jpg-7f0a6999b9bea5a03d8ca99eac1e7709.ctex"
+path.bptc="res://.godot/imported/dragon_statue_variant_Moss002_1K-JPG_NormalGL.jpg-7f0a6999b9bea5a03d8ca99eac1e7709.bptc.ctex"
+path.astc="res://.godot/imported/dragon_statue_variant_Moss002_1K-JPG_NormalGL.jpg-7f0a6999b9bea5a03d8ca99eac1e7709.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9dd45531033bebfb7215490a5d5d25a5"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave4/dragon_statue_variant_Moss002_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/dragon_statue_variant_Moss002_1K-JPG_NormalGL.jpg-7f0a6999b9bea5a03d8ca99eac1e7709.ctex"]
+dest_files=["res://.godot/imported/dragon_statue_variant_Moss002_1K-JPG_NormalGL.jpg-7f0a6999b9bea5a03d8ca99eac1e7709.bptc.ctex", "res://.godot/imported/dragon_statue_variant_Moss002_1K-JPG_NormalGL.jpg-7f0a6999b9bea5a03d8ca99eac1e7709.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

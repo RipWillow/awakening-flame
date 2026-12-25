@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbogvtbtgiii1"
-path="res://.godot/imported/vanguard_mage_lamp_brass_nrm.jpg-740400651a9de2b80c4c4d18e836629e.ctex"
+path.bptc="res://.godot/imported/vanguard_mage_lamp_brass_nrm.jpg-740400651a9de2b80c4c4d18e836629e.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_mage_lamp_brass_nrm.jpg-740400651a9de2b80c4c4d18e836629e.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1a389ba12c884d102570c91b36f2a102"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/custom/vanguard_mage_lamp_brass_nrm.jpg"
-dest_files=["res://.godot/imported/vanguard_mage_lamp_brass_nrm.jpg-740400651a9de2b80c4c4d18e836629e.ctex"]
+dest_files=["res://.godot/imported/vanguard_mage_lamp_brass_nrm.jpg-740400651a9de2b80c4c4d18e836629e.bptc.ctex", "res://.godot/imported/vanguard_mage_lamp_brass_nrm.jpg-740400651a9de2b80c4c4d18e836629e.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://gjbasuq7rhty"
-path="res://.godot/imported/wet_branch_waterlogged_Bark014_1K-JPG_NormalGL.jpg-cd2d53a3bf43a49894af8aa5784f5105.ctex"
+path.bptc="res://.godot/imported/wet_branch_waterlogged_Bark014_1K-JPG_NormalGL.jpg-cd2d53a3bf43a49894af8aa5784f5105.bptc.ctex"
+path.astc="res://.godot/imported/wet_branch_waterlogged_Bark014_1K-JPG_NormalGL.jpg-cd2d53a3bf43a49894af8aa5784f5105.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "81ffe7ef6ead9847bae9e8ba256ab004"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/wet_branch_waterlogged_Bark014_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/wet_branch_waterlogged_Bark014_1K-JPG_NormalGL.jpg-cd2d53a3bf43a49894af8aa5784f5105.ctex"]
+dest_files=["res://.godot/imported/wet_branch_waterlogged_Bark014_1K-JPG_NormalGL.jpg-cd2d53a3bf43a49894af8aa5784f5105.bptc.ctex", "res://.godot/imported/wet_branch_waterlogged_Bark014_1K-JPG_NormalGL.jpg-cd2d53a3bf43a49894af8aa5784f5105.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

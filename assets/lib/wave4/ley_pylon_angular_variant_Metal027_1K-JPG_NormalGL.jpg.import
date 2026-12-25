@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0yx63mrnea4y"
-path="res://.godot/imported/ley_pylon_angular_variant_Metal027_1K-JPG_NormalGL.jpg-96701c11c9ade8d182074546a52fd02d.ctex"
+path.bptc="res://.godot/imported/ley_pylon_angular_variant_Metal027_1K-JPG_NormalGL.jpg-96701c11c9ade8d182074546a52fd02d.bptc.ctex"
+path.astc="res://.godot/imported/ley_pylon_angular_variant_Metal027_1K-JPG_NormalGL.jpg-96701c11c9ade8d182074546a52fd02d.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "01db8fd6fe6c8cae1008c173bc37bd40"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4/ley_pylon_angular_variant_Metal027_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/ley_pylon_angular_variant_Metal027_1K-JPG_NormalGL.jpg-96701c11c9ade8d182074546a52fd02d.ctex"]
+dest_files=["res://.godot/imported/ley_pylon_angular_variant_Metal027_1K-JPG_NormalGL.jpg-96701c11c9ade8d182074546a52fd02d.bptc.ctex", "res://.godot/imported/ley_pylon_angular_variant_Metal027_1K-JPG_NormalGL.jpg-96701c11c9ade8d182074546a52fd02d.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

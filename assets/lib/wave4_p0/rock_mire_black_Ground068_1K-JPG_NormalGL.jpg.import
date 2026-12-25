@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjgi3qsn6kyh2"
-path="res://.godot/imported/rock_mire_black_Ground068_1K-JPG_NormalGL.jpg-2a294a938e8a8fb0bcf73e0812a0d2b6.ctex"
+path.bptc="res://.godot/imported/rock_mire_black_Ground068_1K-JPG_NormalGL.jpg-2a294a938e8a8fb0bcf73e0812a0d2b6.bptc.ctex"
+path.astc="res://.godot/imported/rock_mire_black_Ground068_1K-JPG_NormalGL.jpg-2a294a938e8a8fb0bcf73e0812a0d2b6.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1ec8b7fbd37daacce8c2b54a903f9091"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/rock_mire_black_Ground068_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/rock_mire_black_Ground068_1K-JPG_NormalGL.jpg-2a294a938e8a8fb0bcf73e0812a0d2b6.ctex"]
+dest_files=["res://.godot/imported/rock_mire_black_Ground068_1K-JPG_NormalGL.jpg-2a294a938e8a8fb0bcf73e0812a0d2b6.bptc.ctex", "res://.godot/imported/rock_mire_black_Ground068_1K-JPG_NormalGL.jpg-2a294a938e8a8fb0bcf73e0812a0d2b6.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

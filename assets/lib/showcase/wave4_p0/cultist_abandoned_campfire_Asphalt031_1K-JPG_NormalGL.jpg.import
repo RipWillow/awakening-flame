@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dt3vwx7rmh0jt"
-path="res://.godot/imported/cultist_abandoned_campfire_Asphalt031_1K-JPG_NormalGL.jpg-06b9db2281edbe4c57887cac37e0358c.ctex"
+path.bptc="res://.godot/imported/cultist_abandoned_campfire_Asphalt031_1K-JPG_NormalGL.jpg-06b9db2281edbe4c57887cac37e0358c.bptc.ctex"
+path.astc="res://.godot/imported/cultist_abandoned_campfire_Asphalt031_1K-JPG_NormalGL.jpg-06b9db2281edbe4c57887cac37e0358c.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "89ebcb99e70faf52499174e86f5f1166"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave4_p0/cultist_abandoned_campfire_Asphalt031_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/cultist_abandoned_campfire_Asphalt031_1K-JPG_NormalGL.jpg-06b9db2281edbe4c57887cac37e0358c.ctex"]
+dest_files=["res://.godot/imported/cultist_abandoned_campfire_Asphalt031_1K-JPG_NormalGL.jpg-06b9db2281edbe4c57887cac37e0358c.bptc.ctex", "res://.godot/imported/cultist_abandoned_campfire_Asphalt031_1K-JPG_NormalGL.jpg-06b9db2281edbe4c57887cac37e0358c.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://du258x8kwkref"
-path="res://.godot/imported/tree_stump_02_tree_stump_02_nor_gl_1k.webp-5c0182d2c9cc15635119e64ef6a538a9.ctex"
+path.bptc="res://.godot/imported/tree_stump_02_tree_stump_02_nor_gl_1k.webp-5c0182d2c9cc15635119e64ef6a538a9.bptc.ctex"
+path.astc="res://.godot/imported/tree_stump_02_tree_stump_02_nor_gl_1k.webp-5c0182d2c9cc15635119e64ef6a538a9.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "43740c3b9975050ca4f64e30cfdfa092"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/props/tree_stump_02_tree_stump_02_nor_gl_1k.webp"
-dest_files=["res://.godot/imported/tree_stump_02_tree_stump_02_nor_gl_1k.webp-5c0182d2c9cc15635119e64ef6a538a9.ctex"]
+dest_files=["res://.godot/imported/tree_stump_02_tree_stump_02_nor_gl_1k.webp-5c0182d2c9cc15635119e64ef6a538a9.bptc.ctex", "res://.godot/imported/tree_stump_02_tree_stump_02_nor_gl_1k.webp-5c0182d2c9cc15635119e64ef6a538a9.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

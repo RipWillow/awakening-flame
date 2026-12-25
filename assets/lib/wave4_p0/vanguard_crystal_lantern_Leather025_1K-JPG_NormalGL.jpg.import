@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfrenfh4gcpw0"
-path="res://.godot/imported/vanguard_crystal_lantern_Leather025_1K-JPG_NormalGL.jpg-c2fa54e968600cda8f4eafc7b76f8a74.ctex"
+path.bptc="res://.godot/imported/vanguard_crystal_lantern_Leather025_1K-JPG_NormalGL.jpg-c2fa54e968600cda8f4eafc7b76f8a74.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_crystal_lantern_Leather025_1K-JPG_NormalGL.jpg-c2fa54e968600cda8f4eafc7b76f8a74.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fb86c97fa3722bab3636de2c5725ad33"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/vanguard_crystal_lantern_Leather025_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/vanguard_crystal_lantern_Leather025_1K-JPG_NormalGL.jpg-c2fa54e968600cda8f4eafc7b76f8a74.ctex"]
+dest_files=["res://.godot/imported/vanguard_crystal_lantern_Leather025_1K-JPG_NormalGL.jpg-c2fa54e968600cda8f4eafc7b76f8a74.bptc.ctex", "res://.godot/imported/vanguard_crystal_lantern_Leather025_1K-JPG_NormalGL.jpg-c2fa54e968600cda8f4eafc7b76f8a74.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

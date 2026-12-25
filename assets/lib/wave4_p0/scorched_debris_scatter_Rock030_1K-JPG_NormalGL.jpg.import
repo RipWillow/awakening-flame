@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chui57qcrfmdx"
-path="res://.godot/imported/scorched_debris_scatter_Rock030_1K-JPG_NormalGL.jpg-34a480556408045d62015ca8e05fec08.ctex"
+path.bptc="res://.godot/imported/scorched_debris_scatter_Rock030_1K-JPG_NormalGL.jpg-34a480556408045d62015ca8e05fec08.bptc.ctex"
+path.astc="res://.godot/imported/scorched_debris_scatter_Rock030_1K-JPG_NormalGL.jpg-34a480556408045d62015ca8e05fec08.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c9595591cf0e33a6404be7315006e3f4"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/scorched_debris_scatter_Rock030_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/scorched_debris_scatter_Rock030_1K-JPG_NormalGL.jpg-34a480556408045d62015ca8e05fec08.ctex"]
+dest_files=["res://.godot/imported/scorched_debris_scatter_Rock030_1K-JPG_NormalGL.jpg-34a480556408045d62015ca8e05fec08.bptc.ctex", "res://.godot/imported/scorched_debris_scatter_Rock030_1K-JPG_NormalGL.jpg-34a480556408045d62015ca8e05fec08.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqyft3g5i8vwj"
-path="res://.godot/imported/shrub_01_shrub_01_nor_gl_1k.webp-16038dbc86174648d81bacca58e8a48d.ctex"
+path.bptc="res://.godot/imported/shrub_01_shrub_01_nor_gl_1k.webp-16038dbc86174648d81bacca58e8a48d.bptc.ctex"
+path.astc="res://.godot/imported/shrub_01_shrub_01_nor_gl_1k.webp-16038dbc86174648d81bacca58e8a48d.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "415b2c8e4c8ea7e6946e4ccdbecaa22f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/foliage/shrub_01_shrub_01_nor_gl_1k.webp"
-dest_files=["res://.godot/imported/shrub_01_shrub_01_nor_gl_1k.webp-16038dbc86174648d81bacca58e8a48d.ctex"]
+dest_files=["res://.godot/imported/shrub_01_shrub_01_nor_gl_1k.webp-16038dbc86174648d81bacca58e8a48d.bptc.ctex", "res://.godot/imported/shrub_01_shrub_01_nor_gl_1k.webp-16038dbc86174648d81bacca58e8a48d.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

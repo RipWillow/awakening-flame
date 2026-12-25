@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b45fevmv8qdw8"
-path="res://.godot/imported/travel_pack_pile_Leather025_1K-JPG_NormalGL.jpg-825457b0321da8a4d10d3c4848019371.ctex"
+path.bptc="res://.godot/imported/travel_pack_pile_Leather025_1K-JPG_NormalGL.jpg-825457b0321da8a4d10d3c4848019371.bptc.ctex"
+path.astc="res://.godot/imported/travel_pack_pile_Leather025_1K-JPG_NormalGL.jpg-825457b0321da8a4d10d3c4848019371.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fb86c97fa3722bab3636de2c5725ad33"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4/travel_pack_pile_Leather025_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/travel_pack_pile_Leather025_1K-JPG_NormalGL.jpg-825457b0321da8a4d10d3c4848019371.ctex"]
+dest_files=["res://.godot/imported/travel_pack_pile_Leather025_1K-JPG_NormalGL.jpg-825457b0321da8a4d10d3c4848019371.bptc.ctex", "res://.godot/imported/travel_pack_pile_Leather025_1K-JPG_NormalGL.jpg-825457b0321da8a4d10d3c4848019371.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

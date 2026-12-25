@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://m0v46k47kmdf"
-path="res://.godot/imported/vanguard_crystal_lantern_Metal027_1K-JPG_NormalGL.jpg-cb805b2210d97e2f2f912894f431e266.ctex"
+path.bptc="res://.godot/imported/vanguard_crystal_lantern_Metal027_1K-JPG_NormalGL.jpg-cb805b2210d97e2f2f912894f431e266.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_crystal_lantern_Metal027_1K-JPG_NormalGL.jpg-cb805b2210d97e2f2f912894f431e266.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "01db8fd6fe6c8cae1008c173bc37bd40"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/vanguard_crystal_lantern_Metal027_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/vanguard_crystal_lantern_Metal027_1K-JPG_NormalGL.jpg-cb805b2210d97e2f2f912894f431e266.ctex"]
+dest_files=["res://.godot/imported/vanguard_crystal_lantern_Metal027_1K-JPG_NormalGL.jpg-cb805b2210d97e2f2f912894f431e266.bptc.ctex", "res://.godot/imported/vanguard_crystal_lantern_Metal027_1K-JPG_NormalGL.jpg-cb805b2210d97e2f2f912894f431e266.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

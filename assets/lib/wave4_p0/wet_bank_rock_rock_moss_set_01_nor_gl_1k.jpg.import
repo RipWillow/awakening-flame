@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://t43enx7l573k"
-path="res://.godot/imported/wet_bank_rock_rock_moss_set_01_nor_gl_1k.jpg-da4864bed15f4c76d1240e55b2642911.ctex"
+path.s3tc="res://.godot/imported/wet_bank_rock_rock_moss_set_01_nor_gl_1k.jpg-da4864bed15f4c76d1240e55b2642911.s3tc.ctex"
+path.etc2="res://.godot/imported/wet_bank_rock_rock_moss_set_01_nor_gl_1k.jpg-da4864bed15f4c76d1240e55b2642911.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2f783e7ef4a9df2e5f488ef99bef891c"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/wet_bank_rock_rock_moss_set_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/wet_bank_rock_rock_moss_set_01_nor_gl_1k.jpg-da4864bed15f4c76d1240e55b2642911.ctex"]
+dest_files=["res://.godot/imported/wet_bank_rock_rock_moss_set_01_nor_gl_1k.jpg-da4864bed15f4c76d1240e55b2642911.s3tc.ctex", "res://.godot/imported/wet_bank_rock_rock_moss_set_01_nor_gl_1k.jpg-da4864bed15f4c76d1240e55b2642911.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

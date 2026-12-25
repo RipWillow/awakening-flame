@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qjmikpugs51j"
-path="res://.godot/imported/vanguard_defense_turret_Rock050_1K-JPG_NormalGL.jpg-d08a70c3f0ba092a0bb1d0261ba7f0a0.ctex"
+path.bptc="res://.godot/imported/vanguard_defense_turret_Rock050_1K-JPG_NormalGL.jpg-d08a70c3f0ba092a0bb1d0261ba7f0a0.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_defense_turret_Rock050_1K-JPG_NormalGL.jpg-d08a70c3f0ba092a0bb1d0261ba7f0a0.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "600f4faeb27445575c37e2b89c4efeef"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave3/vanguard_defense_turret_Rock050_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/vanguard_defense_turret_Rock050_1K-JPG_NormalGL.jpg-d08a70c3f0ba092a0bb1d0261ba7f0a0.ctex"]
+dest_files=["res://.godot/imported/vanguard_defense_turret_Rock050_1K-JPG_NormalGL.jpg-d08a70c3f0ba092a0bb1d0261ba7f0a0.bptc.ctex", "res://.godot/imported/vanguard_defense_turret_Rock050_1K-JPG_NormalGL.jpg-d08a70c3f0ba092a0bb1d0261ba7f0a0.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

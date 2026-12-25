@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://fpnfvoofhtpj"
-path="res://.godot/imported/ember_shard_pedestal_rock_rock_nrm.jpg-57dae44d503bc3ac2357d4c3d543c4e6.ctex"
+path.bptc="res://.godot/imported/ember_shard_pedestal_rock_rock_nrm.jpg-57dae44d503bc3ac2357d4c3d543c4e6.bptc.ctex"
+path.astc="res://.godot/imported/ember_shard_pedestal_rock_rock_nrm.jpg-57dae44d503bc3ac2357d4c3d543c4e6.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d983306b2cb53509325e62c91c4ed6ca"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave2/ember_shard_pedestal_rock_rock_nrm.jpg"
-dest_files=["res://.godot/imported/ember_shard_pedestal_rock_rock_nrm.jpg-57dae44d503bc3ac2357d4c3d543c4e6.ctex"]
+dest_files=["res://.godot/imported/ember_shard_pedestal_rock_rock_nrm.jpg-57dae44d503bc3ac2357d4c3d543c4e6.bptc.ctex", "res://.godot/imported/ember_shard_pedestal_rock_rock_nrm.jpg-57dae44d503bc3ac2357d4c3d543c4e6.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1rjjosn5swct"
-path="res://.godot/imported/old_elven_ruin_archway_Rock020_1K-JPG_NormalGL.jpg-e0dca7c60eeab19a7e41408ac44c6735.ctex"
+path.bptc="res://.godot/imported/old_elven_ruin_archway_Rock020_1K-JPG_NormalGL.jpg-e0dca7c60eeab19a7e41408ac44c6735.bptc.ctex"
+path.astc="res://.godot/imported/old_elven_ruin_archway_Rock020_1K-JPG_NormalGL.jpg-e0dca7c60eeab19a7e41408ac44c6735.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8eb3a7b7b57f7f1e2a68e0ff09a31c5e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4/old_elven_ruin_archway_Rock020_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/old_elven_ruin_archway_Rock020_1K-JPG_NormalGL.jpg-e0dca7c60eeab19a7e41408ac44c6735.ctex"]
+dest_files=["res://.godot/imported/old_elven_ruin_archway_Rock020_1K-JPG_NormalGL.jpg-e0dca7c60eeab19a7e41408ac44c6735.bptc.ctex", "res://.godot/imported/old_elven_ruin_archway_Rock020_1K-JPG_NormalGL.jpg-e0dca7c60eeab19a7e41408ac44c6735.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

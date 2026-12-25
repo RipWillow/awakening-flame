@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cps0pgx04rfv"
-path="res://.godot/imported/kappa_commander_desk_PaintedMetal004_1K-JPG_NormalGL.jpg-1e8985976b151c877aae8c24f47bb871.ctex"
+path.bptc="res://.godot/imported/kappa_commander_desk_PaintedMetal004_1K-JPG_NormalGL.jpg-1e8985976b151c877aae8c24f47bb871.bptc.ctex"
+path.astc="res://.godot/imported/kappa_commander_desk_PaintedMetal004_1K-JPG_NormalGL.jpg-1e8985976b151c877aae8c24f47bb871.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6e3733abb0c28ff6e55da0915790347a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave4_p0/kappa_commander_desk_PaintedMetal004_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/kappa_commander_desk_PaintedMetal004_1K-JPG_NormalGL.jpg-1e8985976b151c877aae8c24f47bb871.ctex"]
+dest_files=["res://.godot/imported/kappa_commander_desk_PaintedMetal004_1K-JPG_NormalGL.jpg-1e8985976b151c877aae8c24f47bb871.bptc.ctex", "res://.godot/imported/kappa_commander_desk_PaintedMetal004_1K-JPG_NormalGL.jpg-1e8985976b151c877aae8c24f47bb871.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4jqnre27ja8"
-path="res://.godot/imported/vanguard_patrol_marker_Metal027_1K-JPG_NormalGL.jpg-05ccda30ef568fd49bcf21732c14cd86.ctex"
+path.bptc="res://.godot/imported/vanguard_patrol_marker_Metal027_1K-JPG_NormalGL.jpg-05ccda30ef568fd49bcf21732c14cd86.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_patrol_marker_Metal027_1K-JPG_NormalGL.jpg-05ccda30ef568fd49bcf21732c14cd86.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "01db8fd6fe6c8cae1008c173bc37bd40"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/vanguard_patrol_marker_Metal027_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/vanguard_patrol_marker_Metal027_1K-JPG_NormalGL.jpg-05ccda30ef568fd49bcf21732c14cd86.ctex"]
+dest_files=["res://.godot/imported/vanguard_patrol_marker_Metal027_1K-JPG_NormalGL.jpg-05ccda30ef568fd49bcf21732c14cd86.bptc.ctex", "res://.godot/imported/vanguard_patrol_marker_Metal027_1K-JPG_NormalGL.jpg-05ccda30ef568fd49bcf21732c14cd86.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

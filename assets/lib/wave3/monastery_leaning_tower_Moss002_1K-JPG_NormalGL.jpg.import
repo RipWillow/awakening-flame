@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://giofm2l854ru"
-path="res://.godot/imported/monastery_leaning_tower_Moss002_1K-JPG_NormalGL.jpg-534096f3a52636dda552d91aad247414.ctex"
+path.bptc="res://.godot/imported/monastery_leaning_tower_Moss002_1K-JPG_NormalGL.jpg-534096f3a52636dda552d91aad247414.bptc.ctex"
+path.astc="res://.godot/imported/monastery_leaning_tower_Moss002_1K-JPG_NormalGL.jpg-534096f3a52636dda552d91aad247414.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a73147405fbf857776e869460a22ecd7"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/monastery_leaning_tower_Moss002_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/monastery_leaning_tower_Moss002_1K-JPG_NormalGL.jpg-534096f3a52636dda552d91aad247414.ctex"]
+dest_files=["res://.godot/imported/monastery_leaning_tower_Moss002_1K-JPG_NormalGL.jpg-534096f3a52636dda552d91aad247414.bptc.ctex", "res://.godot/imported/monastery_leaning_tower_Moss002_1K-JPG_NormalGL.jpg-534096f3a52636dda552d91aad247414.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

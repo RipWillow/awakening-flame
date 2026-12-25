@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brbrlwmj6h5lf"
-path="res://.godot/imported/conduit_junction_hub_Metal047A_1K-JPG_NormalGL.jpg-b4bd24ab80a67640ff53a46747baa80e.ctex"
+path.bptc="res://.godot/imported/conduit_junction_hub_Metal047A_1K-JPG_NormalGL.jpg-b4bd24ab80a67640ff53a46747baa80e.bptc.ctex"
+path.astc="res://.godot/imported/conduit_junction_hub_Metal047A_1K-JPG_NormalGL.jpg-b4bd24ab80a67640ff53a46747baa80e.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f4b626f580d9064d949bfb1ec954735a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave3/conduit_junction_hub_Metal047A_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/conduit_junction_hub_Metal047A_1K-JPG_NormalGL.jpg-b4bd24ab80a67640ff53a46747baa80e.ctex"]
+dest_files=["res://.godot/imported/conduit_junction_hub_Metal047A_1K-JPG_NormalGL.jpg-b4bd24ab80a67640ff53a46747baa80e.bptc.ctex", "res://.godot/imported/conduit_junction_hub_Metal047A_1K-JPG_NormalGL.jpg-b4bd24ab80a67640ff53a46747baa80e.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0adeaw0v2pec"
-path="res://.godot/imported/ashen_bramble_patch_ScatteredLeaves008_1K-JPG_NormalGL.jpg-9df4794db8b77d5d48623f891728f056.ctex"
+path.bptc="res://.godot/imported/ashen_bramble_patch_ScatteredLeaves008_1K-JPG_NormalGL.jpg-9df4794db8b77d5d48623f891728f056.bptc.ctex"
+path.astc="res://.godot/imported/ashen_bramble_patch_ScatteredLeaves008_1K-JPG_NormalGL.jpg-9df4794db8b77d5d48623f891728f056.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "16d32fae3185593155868374be740e65"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave2/ashen_bramble_patch_ScatteredLeaves008_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/ashen_bramble_patch_ScatteredLeaves008_1K-JPG_NormalGL.jpg-9df4794db8b77d5d48623f891728f056.ctex"]
+dest_files=["res://.godot/imported/ashen_bramble_patch_ScatteredLeaves008_1K-JPG_NormalGL.jpg-9df4794db8b77d5d48623f891728f056.bptc.ctex", "res://.godot/imported/ashen_bramble_patch_ScatteredLeaves008_1K-JPG_NormalGL.jpg-9df4794db8b77d5d48623f891728f056.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

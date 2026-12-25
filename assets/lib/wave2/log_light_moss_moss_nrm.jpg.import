@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhm02dwuoqa6q"
-path="res://.godot/imported/log_light_moss_moss_nrm.jpg-ed808bfb61e60bac11e34d00a833a51b.ctex"
+path.bptc="res://.godot/imported/log_light_moss_moss_nrm.jpg-ed808bfb61e60bac11e34d00a833a51b.bptc.ctex"
+path.astc="res://.godot/imported/log_light_moss_moss_nrm.jpg-ed808bfb61e60bac11e34d00a833a51b.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7c7a6c5a9f1fcd9d4d1f4cf8a93732c8"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave2/log_light_moss_moss_nrm.jpg"
-dest_files=["res://.godot/imported/log_light_moss_moss_nrm.jpg-ed808bfb61e60bac11e34d00a833a51b.ctex"]
+dest_files=["res://.godot/imported/log_light_moss_moss_nrm.jpg-ed808bfb61e60bac11e34d00a833a51b.bptc.ctex", "res://.godot/imported/log_light_moss_moss_nrm.jpg-ed808bfb61e60bac11e34d00a833a51b.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bb8kxkg1sm5o1"
-path="res://.godot/imported/border_village_timber_house_wooden_lantern_01_glass_nor_gl.jpg-7cafc63920d8ae8b8b1ce4aa7e3f9472.ctex"
+path.bptc="res://.godot/imported/border_village_timber_house_wooden_lantern_01_glass_nor_gl.jpg-7cafc63920d8ae8b8b1ce4aa7e3f9472.bptc.ctex"
+path.astc="res://.godot/imported/border_village_timber_house_wooden_lantern_01_glass_nor_gl.jpg-7cafc63920d8ae8b8b1ce4aa7e3f9472.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4824dca9b85acd18f0ec34019f51beef"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave4/border_village_timber_house_wooden_lantern_01_glass_nor_gl.jpg"
-dest_files=["res://.godot/imported/border_village_timber_house_wooden_lantern_01_glass_nor_gl.jpg-7cafc63920d8ae8b8b1ce4aa7e3f9472.ctex"]
+dest_files=["res://.godot/imported/border_village_timber_house_wooden_lantern_01_glass_nor_gl.jpg-7cafc63920d8ae8b8b1ce4aa7e3f9472.bptc.ctex", "res://.godot/imported/border_village_timber_house_wooden_lantern_01_glass_nor_gl.jpg-7cafc63920d8ae8b8b1ce4aa7e3f9472.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0thpxp1llktt"
-path="res://.godot/imported/rock_outcrop_stack_moss_nrm.jpg-55ba1d45e5ba8bdab9f512bc83df9cba.ctex"
+path.bptc="res://.godot/imported/rock_outcrop_stack_moss_nrm.jpg-55ba1d45e5ba8bdab9f512bc83df9cba.bptc.ctex"
+path.astc="res://.godot/imported/rock_outcrop_stack_moss_nrm.jpg-55ba1d45e5ba8bdab9f512bc83df9cba.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7c7a6c5a9f1fcd9d4d1f4cf8a93732c8"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave2/rock_outcrop_stack_moss_nrm.jpg"
-dest_files=["res://.godot/imported/rock_outcrop_stack_moss_nrm.jpg-55ba1d45e5ba8bdab9f512bc83df9cba.ctex"]
+dest_files=["res://.godot/imported/rock_outcrop_stack_moss_nrm.jpg-55ba1d45e5ba8bdab9f512bc83df9cba.bptc.ctex", "res://.godot/imported/rock_outcrop_stack_moss_nrm.jpg-55ba1d45e5ba8bdab9f512bc83df9cba.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

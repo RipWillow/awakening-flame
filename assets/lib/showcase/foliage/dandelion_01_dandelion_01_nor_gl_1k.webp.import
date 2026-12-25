@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://docakqjwgv4j0"
-path="res://.godot/imported/dandelion_01_dandelion_01_nor_gl_1k.webp-b8d7ab69b50e1c4a7750911f3edba374.ctex"
+path.bptc="res://.godot/imported/dandelion_01_dandelion_01_nor_gl_1k.webp-b8d7ab69b50e1c4a7750911f3edba374.bptc.ctex"
+path.astc="res://.godot/imported/dandelion_01_dandelion_01_nor_gl_1k.webp-b8d7ab69b50e1c4a7750911f3edba374.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "72e72c161509fb5ddad6051ea23a8fd0"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/foliage/dandelion_01_dandelion_01_nor_gl_1k.webp"
-dest_files=["res://.godot/imported/dandelion_01_dandelion_01_nor_gl_1k.webp-b8d7ab69b50e1c4a7750911f3edba374.ctex"]
+dest_files=["res://.godot/imported/dandelion_01_dandelion_01_nor_gl_1k.webp-b8d7ab69b50e1c4a7750911f3edba374.bptc.ctex", "res://.godot/imported/dandelion_01_dandelion_01_nor_gl_1k.webp-b8d7ab69b50e1c4a7750911f3edba374.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

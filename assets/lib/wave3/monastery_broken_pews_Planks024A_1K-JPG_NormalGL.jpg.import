@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ut4djj0hnicq"
-path="res://.godot/imported/monastery_broken_pews_Planks024A_1K-JPG_NormalGL.jpg-45b8f4f0b5469df97e12fe57cccfea15.ctex"
+path.bptc="res://.godot/imported/monastery_broken_pews_Planks024A_1K-JPG_NormalGL.jpg-45b8f4f0b5469df97e12fe57cccfea15.bptc.ctex"
+path.astc="res://.godot/imported/monastery_broken_pews_Planks024A_1K-JPG_NormalGL.jpg-45b8f4f0b5469df97e12fe57cccfea15.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6c9823d49afe0c923eccad5c41e14bb2"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/monastery_broken_pews_Planks024A_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/monastery_broken_pews_Planks024A_1K-JPG_NormalGL.jpg-45b8f4f0b5469df97e12fe57cccfea15.ctex"]
+dest_files=["res://.godot/imported/monastery_broken_pews_Planks024A_1K-JPG_NormalGL.jpg-45b8f4f0b5469df97e12fe57cccfea15.bptc.ctex", "res://.godot/imported/monastery_broken_pews_Planks024A_1K-JPG_NormalGL.jpg-45b8f4f0b5469df97e12fe57cccfea15.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d32fcxwad10lm"
-path="res://.godot/imported/ley_line_ground_etch_Rock050_1K-JPG_NormalGL.jpg-96716e8b2331dd0ef7ed3c6628174828.ctex"
+path.bptc="res://.godot/imported/ley_line_ground_etch_Rock050_1K-JPG_NormalGL.jpg-96716e8b2331dd0ef7ed3c6628174828.bptc.ctex"
+path.astc="res://.godot/imported/ley_line_ground_etch_Rock050_1K-JPG_NormalGL.jpg-96716e8b2331dd0ef7ed3c6628174828.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "600f4faeb27445575c37e2b89c4efeef"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave3/ley_line_ground_etch_Rock050_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/ley_line_ground_etch_Rock050_1K-JPG_NormalGL.jpg-96716e8b2331dd0ef7ed3c6628174828.ctex"]
+dest_files=["res://.godot/imported/ley_line_ground_etch_Rock050_1K-JPG_NormalGL.jpg-96716e8b2331dd0ef7ed3c6628174828.bptc.ctex", "res://.godot/imported/ley_line_ground_etch_Rock050_1K-JPG_NormalGL.jpg-96716e8b2331dd0ef7ed3c6628174828.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

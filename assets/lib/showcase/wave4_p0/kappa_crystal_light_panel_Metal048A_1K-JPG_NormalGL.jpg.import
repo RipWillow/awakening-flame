@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cr27j42dkjy5u"
-path="res://.godot/imported/kappa_crystal_light_panel_Metal048A_1K-JPG_NormalGL.jpg-07d49e79ec61ab79fd6f2da6eb769d89.ctex"
+path.bptc="res://.godot/imported/kappa_crystal_light_panel_Metal048A_1K-JPG_NormalGL.jpg-07d49e79ec61ab79fd6f2da6eb769d89.bptc.ctex"
+path.astc="res://.godot/imported/kappa_crystal_light_panel_Metal048A_1K-JPG_NormalGL.jpg-07d49e79ec61ab79fd6f2da6eb769d89.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3c0b58f51ae7d0755b6ae99fe10c0bf9"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave4_p0/kappa_crystal_light_panel_Metal048A_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/kappa_crystal_light_panel_Metal048A_1K-JPG_NormalGL.jpg-07d49e79ec61ab79fd6f2da6eb769d89.ctex"]
+dest_files=["res://.godot/imported/kappa_crystal_light_panel_Metal048A_1K-JPG_NormalGL.jpg-07d49e79ec61ab79fd6f2da6eb769d89.bptc.ctex", "res://.godot/imported/kappa_crystal_light_panel_Metal048A_1K-JPG_NormalGL.jpg-07d49e79ec61ab79fd6f2da6eb769d89.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

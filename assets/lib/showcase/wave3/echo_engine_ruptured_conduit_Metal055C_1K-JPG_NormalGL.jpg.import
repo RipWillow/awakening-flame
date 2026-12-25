@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5vgx0o7advds"
-path="res://.godot/imported/echo_engine_ruptured_conduit_Metal055C_1K-JPG_NormalGL.jpg-bb8c0605e1877bda5fc16fa8dc18c3ab.ctex"
+path.bptc="res://.godot/imported/echo_engine_ruptured_conduit_Metal055C_1K-JPG_NormalGL.jpg-bb8c0605e1877bda5fc16fa8dc18c3ab.bptc.ctex"
+path.astc="res://.godot/imported/echo_engine_ruptured_conduit_Metal055C_1K-JPG_NormalGL.jpg-bb8c0605e1877bda5fc16fa8dc18c3ab.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "717db28da9b490c9aa1e066e9db532d2"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave3/echo_engine_ruptured_conduit_Metal055C_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/echo_engine_ruptured_conduit_Metal055C_1K-JPG_NormalGL.jpg-bb8c0605e1877bda5fc16fa8dc18c3ab.ctex"]
+dest_files=["res://.godot/imported/echo_engine_ruptured_conduit_Metal055C_1K-JPG_NormalGL.jpg-bb8c0605e1877bda5fc16fa8dc18c3ab.bptc.ctex", "res://.godot/imported/echo_engine_ruptured_conduit_Metal055C_1K-JPG_NormalGL.jpg-bb8c0605e1877bda5fc16fa8dc18c3ab.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7v6w8387pd6t"
-path="res://.godot/imported/echo_engine_siphon_core_Metal047A_1K-JPG_NormalGL.jpg-520ff25f2b6bbfbed861a10de3d662bf.ctex"
+path.bptc="res://.godot/imported/echo_engine_siphon_core_Metal047A_1K-JPG_NormalGL.jpg-520ff25f2b6bbfbed861a10de3d662bf.bptc.ctex"
+path.astc="res://.godot/imported/echo_engine_siphon_core_Metal047A_1K-JPG_NormalGL.jpg-520ff25f2b6bbfbed861a10de3d662bf.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5a1d8be57a398949c2d5b2050b3b2317"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/echo_engine_siphon_core_Metal047A_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/echo_engine_siphon_core_Metal047A_1K-JPG_NormalGL.jpg-520ff25f2b6bbfbed861a10de3d662bf.ctex"]
+dest_files=["res://.godot/imported/echo_engine_siphon_core_Metal047A_1K-JPG_NormalGL.jpg-520ff25f2b6bbfbed861a10de3d662bf.bptc.ctex", "res://.godot/imported/echo_engine_siphon_core_Metal047A_1K-JPG_NormalGL.jpg-520ff25f2b6bbfbed861a10de3d662bf.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

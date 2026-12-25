@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bp6sj4fyxxg3t"
-path="res://.godot/imported/monastery_collapsed_gate_Bark014_1K-JPG_NormalGL.jpg-bad2aed03ee7b959bfc791eaa41a8929.ctex"
+path.bptc="res://.godot/imported/monastery_collapsed_gate_Bark014_1K-JPG_NormalGL.jpg-bad2aed03ee7b959bfc791eaa41a8929.bptc.ctex"
+path.astc="res://.godot/imported/monastery_collapsed_gate_Bark014_1K-JPG_NormalGL.jpg-bad2aed03ee7b959bfc791eaa41a8929.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "02b20790237cab6e1d2e9bbf5bcd3494"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/monastery_collapsed_gate_Bark014_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/monastery_collapsed_gate_Bark014_1K-JPG_NormalGL.jpg-bad2aed03ee7b959bfc791eaa41a8929.ctex"]
+dest_files=["res://.godot/imported/monastery_collapsed_gate_Bark014_1K-JPG_NormalGL.jpg-bad2aed03ee7b959bfc791eaa41a8929.bptc.ctex", "res://.godot/imported/monastery_collapsed_gate_Bark014_1K-JPG_NormalGL.jpg-bad2aed03ee7b959bfc791eaa41a8929.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

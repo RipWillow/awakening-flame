@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://e0rh4q2rf4ml"
-path="res://.godot/imported/empty_fifth_pedestal_gravel_nrm.jpg-f8deca61789da742bf6d2f806f074e5d.ctex"
+path.bptc="res://.godot/imported/empty_fifth_pedestal_gravel_nrm.jpg-f8deca61789da742bf6d2f806f074e5d.bptc.ctex"
+path.astc="res://.godot/imported/empty_fifth_pedestal_gravel_nrm.jpg-f8deca61789da742bf6d2f806f074e5d.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b4f3e654a96f4837ddda9c2737fe0913"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/custom/empty_fifth_pedestal_gravel_nrm.jpg"
-dest_files=["res://.godot/imported/empty_fifth_pedestal_gravel_nrm.jpg-f8deca61789da742bf6d2f806f074e5d.ctex"]
+dest_files=["res://.godot/imported/empty_fifth_pedestal_gravel_nrm.jpg-f8deca61789da742bf6d2f806f074e5d.bptc.ctex", "res://.godot/imported/empty_fifth_pedestal_gravel_nrm.jpg-f8deca61789da742bf6d2f806f074e5d.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

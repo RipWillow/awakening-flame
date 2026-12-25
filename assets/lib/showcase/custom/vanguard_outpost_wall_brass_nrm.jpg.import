@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7hs5ltw1f4y0"
-path="res://.godot/imported/vanguard_outpost_wall_brass_nrm.jpg-bbe975c9d718b44b71c59c0644349e1a.ctex"
+path.bptc="res://.godot/imported/vanguard_outpost_wall_brass_nrm.jpg-bbe975c9d718b44b71c59c0644349e1a.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_outpost_wall_brass_nrm.jpg-bbe975c9d718b44b71c59c0644349e1a.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1a389ba12c884d102570c91b36f2a102"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/custom/vanguard_outpost_wall_brass_nrm.jpg"
-dest_files=["res://.godot/imported/vanguard_outpost_wall_brass_nrm.jpg-bbe975c9d718b44b71c59c0644349e1a.ctex"]
+dest_files=["res://.godot/imported/vanguard_outpost_wall_brass_nrm.jpg-bbe975c9d718b44b71c59c0644349e1a.bptc.ctex", "res://.godot/imported/vanguard_outpost_wall_brass_nrm.jpg-bbe975c9d718b44b71c59c0644349e1a.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

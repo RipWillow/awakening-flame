@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpiakqf3s6b77"
-path="res://.godot/imported/vanguard_watchtower_rock_nrm.jpg-4bf362084021c28f62358c8bed02a668.ctex"
+path.bptc="res://.godot/imported/vanguard_watchtower_rock_nrm.jpg-4bf362084021c28f62358c8bed02a668.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_watchtower_rock_nrm.jpg-4bf362084021c28f62358c8bed02a668.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d983306b2cb53509325e62c91c4ed6ca"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/custom/vanguard_watchtower_rock_nrm.jpg"
-dest_files=["res://.godot/imported/vanguard_watchtower_rock_nrm.jpg-4bf362084021c28f62358c8bed02a668.ctex"]
+dest_files=["res://.godot/imported/vanguard_watchtower_rock_nrm.jpg-4bf362084021c28f62358c8bed02a668.bptc.ctex", "res://.godot/imported/vanguard_watchtower_rock_nrm.jpg-4bf362084021c28f62358c8bed02a668.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

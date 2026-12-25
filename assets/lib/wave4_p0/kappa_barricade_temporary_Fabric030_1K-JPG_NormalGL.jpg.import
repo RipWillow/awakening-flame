@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d30kfxna0ui85"
-path="res://.godot/imported/kappa_barricade_temporary_Fabric030_1K-JPG_NormalGL.jpg-49dbdb1e8f53f90a8eb059bd89ee129b.ctex"
+path.bptc="res://.godot/imported/kappa_barricade_temporary_Fabric030_1K-JPG_NormalGL.jpg-49dbdb1e8f53f90a8eb059bd89ee129b.bptc.ctex"
+path.astc="res://.godot/imported/kappa_barricade_temporary_Fabric030_1K-JPG_NormalGL.jpg-49dbdb1e8f53f90a8eb059bd89ee129b.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e6601ece0449a87dad8d72d6de93238e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/kappa_barricade_temporary_Fabric030_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/kappa_barricade_temporary_Fabric030_1K-JPG_NormalGL.jpg-49dbdb1e8f53f90a8eb059bd89ee129b.ctex"]
+dest_files=["res://.godot/imported/kappa_barricade_temporary_Fabric030_1K-JPG_NormalGL.jpg-49dbdb1e8f53f90a8eb059bd89ee129b.bptc.ctex", "res://.godot/imported/kappa_barricade_temporary_Fabric030_1K-JPG_NormalGL.jpg-49dbdb1e8f53f90a8eb059bd89ee129b.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bloeuo5petb34"
-path="res://.godot/imported/dragon_statue_variant_Rock064_1K-JPG_NormalGL.jpg-dae09762a6db4b8169cdd0aa9179a87e.ctex"
+path.bptc="res://.godot/imported/dragon_statue_variant_Rock064_1K-JPG_NormalGL.jpg-dae09762a6db4b8169cdd0aa9179a87e.bptc.ctex"
+path.astc="res://.godot/imported/dragon_statue_variant_Rock064_1K-JPG_NormalGL.jpg-dae09762a6db4b8169cdd0aa9179a87e.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "459b145bd7984115701b4f77f0c30c3f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave4/dragon_statue_variant_Rock064_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/dragon_statue_variant_Rock064_1K-JPG_NormalGL.jpg-dae09762a6db4b8169cdd0aa9179a87e.ctex"]
+dest_files=["res://.godot/imported/dragon_statue_variant_Rock064_1K-JPG_NormalGL.jpg-dae09762a6db4b8169cdd0aa9179a87e.bptc.ctex", "res://.godot/imported/dragon_statue_variant_Rock064_1K-JPG_NormalGL.jpg-dae09762a6db4b8169cdd0aa9179a87e.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

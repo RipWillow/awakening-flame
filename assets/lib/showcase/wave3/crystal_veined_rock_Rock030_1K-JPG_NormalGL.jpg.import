@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnnjmjsfnbl10"
-path="res://.godot/imported/crystal_veined_rock_Rock030_1K-JPG_NormalGL.jpg-bf1efbcc20f80d53d53c569b5b533698.ctex"
+path.bptc="res://.godot/imported/crystal_veined_rock_Rock030_1K-JPG_NormalGL.jpg-bf1efbcc20f80d53d53c569b5b533698.bptc.ctex"
+path.astc="res://.godot/imported/crystal_veined_rock_Rock030_1K-JPG_NormalGL.jpg-bf1efbcc20f80d53d53c569b5b533698.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e33b52bf54141a2e330073dab7db099d"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave3/crystal_veined_rock_Rock030_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/crystal_veined_rock_Rock030_1K-JPG_NormalGL.jpg-bf1efbcc20f80d53d53c569b5b533698.ctex"]
+dest_files=["res://.godot/imported/crystal_veined_rock_Rock030_1K-JPG_NormalGL.jpg-bf1efbcc20f80d53d53c569b5b533698.bptc.ctex", "res://.godot/imported/crystal_veined_rock_Rock030_1K-JPG_NormalGL.jpg-bf1efbcc20f80d53d53c569b5b533698.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

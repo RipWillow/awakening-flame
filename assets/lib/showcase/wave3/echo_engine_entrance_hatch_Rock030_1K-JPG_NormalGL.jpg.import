@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xe3mwk73va38"
-path="res://.godot/imported/echo_engine_entrance_hatch_Rock030_1K-JPG_NormalGL.jpg-fee9c225f751458080b97b4431a9894f.ctex"
+path.bptc="res://.godot/imported/echo_engine_entrance_hatch_Rock030_1K-JPG_NormalGL.jpg-fee9c225f751458080b97b4431a9894f.bptc.ctex"
+path.astc="res://.godot/imported/echo_engine_entrance_hatch_Rock030_1K-JPG_NormalGL.jpg-fee9c225f751458080b97b4431a9894f.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e33b52bf54141a2e330073dab7db099d"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave3/echo_engine_entrance_hatch_Rock030_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/echo_engine_entrance_hatch_Rock030_1K-JPG_NormalGL.jpg-fee9c225f751458080b97b4431a9894f.ctex"]
+dest_files=["res://.godot/imported/echo_engine_entrance_hatch_Rock030_1K-JPG_NormalGL.jpg-fee9c225f751458080b97b4431a9894f.bptc.ctex", "res://.godot/imported/echo_engine_entrance_hatch_Rock030_1K-JPG_NormalGL.jpg-fee9c225f751458080b97b4431a9894f.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

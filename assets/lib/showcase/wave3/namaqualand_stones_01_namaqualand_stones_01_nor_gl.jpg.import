@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://di4duy2yx8sn"
-path="res://.godot/imported/namaqualand_stones_01_namaqualand_stones_01_nor_gl.jpg-32d94c98c1cbf4bd5d48f74f817300cf.ctex"
+path.bptc="res://.godot/imported/namaqualand_stones_01_namaqualand_stones_01_nor_gl.jpg-32d94c98c1cbf4bd5d48f74f817300cf.bptc.ctex"
+path.astc="res://.godot/imported/namaqualand_stones_01_namaqualand_stones_01_nor_gl.jpg-32d94c98c1cbf4bd5d48f74f817300cf.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a64831d93b4a4258f5d4daa184bca4c8"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave3/namaqualand_stones_01_namaqualand_stones_01_nor_gl.jpg"
-dest_files=["res://.godot/imported/namaqualand_stones_01_namaqualand_stones_01_nor_gl.jpg-32d94c98c1cbf4bd5d48f74f817300cf.ctex"]
+dest_files=["res://.godot/imported/namaqualand_stones_01_namaqualand_stones_01_nor_gl.jpg-32d94c98c1cbf4bd5d48f74f817300cf.bptc.ctex", "res://.godot/imported/namaqualand_stones_01_namaqualand_stones_01_nor_gl.jpg-32d94c98c1cbf4bd5d48f74f817300cf.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

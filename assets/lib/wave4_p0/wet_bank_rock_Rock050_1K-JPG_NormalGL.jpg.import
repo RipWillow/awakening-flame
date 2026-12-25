@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dq8uexuh5fqfi"
-path="res://.godot/imported/wet_bank_rock_Rock050_1K-JPG_NormalGL.jpg-45d9c7a9b5fae9508d27c27f9e1a2ffc.ctex"
+path.bptc="res://.godot/imported/wet_bank_rock_Rock050_1K-JPG_NormalGL.jpg-45d9c7a9b5fae9508d27c27f9e1a2ffc.bptc.ctex"
+path.astc="res://.godot/imported/wet_bank_rock_Rock050_1K-JPG_NormalGL.jpg-45d9c7a9b5fae9508d27c27f9e1a2ffc.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7966643f5df1e0c28dfb16535a30e26a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/wet_bank_rock_Rock050_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/wet_bank_rock_Rock050_1K-JPG_NormalGL.jpg-45d9c7a9b5fae9508d27c27f9e1a2ffc.ctex"]
+dest_files=["res://.godot/imported/wet_bank_rock_Rock050_1K-JPG_NormalGL.jpg-45d9c7a9b5fae9508d27c27f9e1a2ffc.bptc.ctex", "res://.godot/imported/wet_bank_rock_Rock050_1K-JPG_NormalGL.jpg-45d9c7a9b5fae9508d27c27f9e1a2ffc.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

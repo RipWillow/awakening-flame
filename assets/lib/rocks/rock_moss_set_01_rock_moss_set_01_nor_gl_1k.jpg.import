@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfdp3lwy3jb3o"
-path="res://.godot/imported/rock_moss_set_01_rock_moss_set_01_nor_gl_1k.jpg-bd6e675a080ca0ab37625728bf6eb484.ctex"
+path.s3tc="res://.godot/imported/rock_moss_set_01_rock_moss_set_01_nor_gl_1k.jpg-bd6e675a080ca0ab37625728bf6eb484.s3tc.ctex"
+path.etc2="res://.godot/imported/rock_moss_set_01_rock_moss_set_01_nor_gl_1k.jpg-bd6e675a080ca0ab37625728bf6eb484.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f0ee3dea4e81243489bd5eb7dc9ec7b9"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/rocks/rock_moss_set_01_rock_moss_set_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/rock_moss_set_01_rock_moss_set_01_nor_gl_1k.jpg-bd6e675a080ca0ab37625728bf6eb484.ctex"]
+dest_files=["res://.godot/imported/rock_moss_set_01_rock_moss_set_01_nor_gl_1k.jpg-bd6e675a080ca0ab37625728bf6eb484.s3tc.ctex", "res://.godot/imported/rock_moss_set_01_rock_moss_set_01_nor_gl_1k.jpg-bd6e675a080ca0ab37625728bf6eb484.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

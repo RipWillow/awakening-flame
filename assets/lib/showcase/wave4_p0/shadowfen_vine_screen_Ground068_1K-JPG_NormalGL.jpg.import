@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjo6w115jpmoo"
-path="res://.godot/imported/shadowfen_vine_screen_Ground068_1K-JPG_NormalGL.jpg-9fabbeafd1e62cf9edd700542cb462de.ctex"
+path.bptc="res://.godot/imported/shadowfen_vine_screen_Ground068_1K-JPG_NormalGL.jpg-9fabbeafd1e62cf9edd700542cb462de.bptc.ctex"
+path.astc="res://.godot/imported/shadowfen_vine_screen_Ground068_1K-JPG_NormalGL.jpg-9fabbeafd1e62cf9edd700542cb462de.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0c0f382256608e62ac61ecd8469834a0"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave4_p0/shadowfen_vine_screen_Ground068_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/shadowfen_vine_screen_Ground068_1K-JPG_NormalGL.jpg-9fabbeafd1e62cf9edd700542cb462de.ctex"]
+dest_files=["res://.godot/imported/shadowfen_vine_screen_Ground068_1K-JPG_NormalGL.jpg-9fabbeafd1e62cf9edd700542cb462de.bptc.ctex", "res://.godot/imported/shadowfen_vine_screen_Ground068_1K-JPG_NormalGL.jpg-9fabbeafd1e62cf9edd700542cb462de.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

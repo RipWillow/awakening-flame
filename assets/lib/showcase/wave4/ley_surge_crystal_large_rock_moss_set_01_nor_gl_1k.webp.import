@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4ddh4yq5obl0"
-path="res://.godot/imported/ley_surge_crystal_large_rock_moss_set_01_nor_gl_1k.webp-76547df7692639adc89952cc7dd524e4.ctex"
+path.bptc="res://.godot/imported/ley_surge_crystal_large_rock_moss_set_01_nor_gl_1k.webp-76547df7692639adc89952cc7dd524e4.bptc.ctex"
+path.astc="res://.godot/imported/ley_surge_crystal_large_rock_moss_set_01_nor_gl_1k.webp-76547df7692639adc89952cc7dd524e4.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "eee2a3b3cad15781ef29a20e810aec1e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave4/ley_surge_crystal_large_rock_moss_set_01_nor_gl_1k.webp"
-dest_files=["res://.godot/imported/ley_surge_crystal_large_rock_moss_set_01_nor_gl_1k.webp-76547df7692639adc89952cc7dd524e4.ctex"]
+dest_files=["res://.godot/imported/ley_surge_crystal_large_rock_moss_set_01_nor_gl_1k.webp-76547df7692639adc89952cc7dd524e4.bptc.ctex", "res://.godot/imported/ley_surge_crystal_large_rock_moss_set_01_nor_gl_1k.webp-76547df7692639adc89952cc7dd524e4.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

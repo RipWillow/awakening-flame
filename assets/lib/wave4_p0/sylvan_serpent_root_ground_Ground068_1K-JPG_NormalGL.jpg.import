@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctu7f55fr2q1b"
-path="res://.godot/imported/sylvan_serpent_root_ground_Ground068_1K-JPG_NormalGL.jpg-7e451e580fc14cf78f82c31184369cbd.ctex"
+path.bptc="res://.godot/imported/sylvan_serpent_root_ground_Ground068_1K-JPG_NormalGL.jpg-7e451e580fc14cf78f82c31184369cbd.bptc.ctex"
+path.astc="res://.godot/imported/sylvan_serpent_root_ground_Ground068_1K-JPG_NormalGL.jpg-7e451e580fc14cf78f82c31184369cbd.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1ec8b7fbd37daacce8c2b54a903f9091"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/sylvan_serpent_root_ground_Ground068_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/sylvan_serpent_root_ground_Ground068_1K-JPG_NormalGL.jpg-7e451e580fc14cf78f82c31184369cbd.ctex"]
+dest_files=["res://.godot/imported/sylvan_serpent_root_ground_Ground068_1K-JPG_NormalGL.jpg-7e451e580fc14cf78f82c31184369cbd.bptc.ctex", "res://.godot/imported/sylvan_serpent_root_ground_Ground068_1K-JPG_NormalGL.jpg-7e451e580fc14cf78f82c31184369cbd.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

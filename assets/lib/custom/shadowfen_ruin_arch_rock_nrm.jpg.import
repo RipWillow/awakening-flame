@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6pp21wp3k3j0"
-path="res://.godot/imported/shadowfen_ruin_arch_rock_nrm.jpg-ea4a52dafd28945b29894b573d3a5dda.ctex"
+path.bptc="res://.godot/imported/shadowfen_ruin_arch_rock_nrm.jpg-ea4a52dafd28945b29894b573d3a5dda.bptc.ctex"
+path.astc="res://.godot/imported/shadowfen_ruin_arch_rock_nrm.jpg-ea4a52dafd28945b29894b573d3a5dda.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d983306b2cb53509325e62c91c4ed6ca"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/custom/shadowfen_ruin_arch_rock_nrm.jpg"
-dest_files=["res://.godot/imported/shadowfen_ruin_arch_rock_nrm.jpg-ea4a52dafd28945b29894b573d3a5dda.ctex"]
+dest_files=["res://.godot/imported/shadowfen_ruin_arch_rock_nrm.jpg-ea4a52dafd28945b29894b573d3a5dda.bptc.ctex", "res://.godot/imported/shadowfen_ruin_arch_rock_nrm.jpg-ea4a52dafd28945b29894b573d3a5dda.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

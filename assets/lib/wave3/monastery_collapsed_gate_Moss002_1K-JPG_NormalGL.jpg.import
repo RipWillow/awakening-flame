@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0i31jkuk0idr"
-path="res://.godot/imported/monastery_collapsed_gate_Moss002_1K-JPG_NormalGL.jpg-95d3d831529ff7063770d54c87fc839b.ctex"
+path.bptc="res://.godot/imported/monastery_collapsed_gate_Moss002_1K-JPG_NormalGL.jpg-95d3d831529ff7063770d54c87fc839b.bptc.ctex"
+path.astc="res://.godot/imported/monastery_collapsed_gate_Moss002_1K-JPG_NormalGL.jpg-95d3d831529ff7063770d54c87fc839b.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a73147405fbf857776e869460a22ecd7"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/monastery_collapsed_gate_Moss002_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/monastery_collapsed_gate_Moss002_1K-JPG_NormalGL.jpg-95d3d831529ff7063770d54c87fc839b.ctex"]
+dest_files=["res://.godot/imported/monastery_collapsed_gate_Moss002_1K-JPG_NormalGL.jpg-95d3d831529ff7063770d54c87fc839b.bptc.ctex", "res://.godot/imported/monastery_collapsed_gate_Moss002_1K-JPG_NormalGL.jpg-95d3d831529ff7063770d54c87fc839b.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

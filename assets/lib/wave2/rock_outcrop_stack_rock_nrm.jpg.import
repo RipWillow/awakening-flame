@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmju0j85v53dd"
-path="res://.godot/imported/rock_outcrop_stack_rock_nrm.jpg-3b9fd57d116c663956d988f09d3be843.ctex"
+path.bptc="res://.godot/imported/rock_outcrop_stack_rock_nrm.jpg-3b9fd57d116c663956d988f09d3be843.bptc.ctex"
+path.astc="res://.godot/imported/rock_outcrop_stack_rock_nrm.jpg-3b9fd57d116c663956d988f09d3be843.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d94aaf592756dbd9d474805ae09ebb1d"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave2/rock_outcrop_stack_rock_nrm.jpg"
-dest_files=["res://.godot/imported/rock_outcrop_stack_rock_nrm.jpg-3b9fd57d116c663956d988f09d3be843.ctex"]
+dest_files=["res://.godot/imported/rock_outcrop_stack_rock_nrm.jpg-3b9fd57d116c663956d988f09d3be843.bptc.ctex", "res://.godot/imported/rock_outcrop_stack_rock_nrm.jpg-3b9fd57d116c663956d988f09d3be843.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

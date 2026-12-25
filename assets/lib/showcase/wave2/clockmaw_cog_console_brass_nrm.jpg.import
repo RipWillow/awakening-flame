@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://big088uk3cffa"
-path="res://.godot/imported/clockmaw_cog_console_brass_nrm.jpg-517945fab8da82e1ed37022cb70828a0.ctex"
+path.bptc="res://.godot/imported/clockmaw_cog_console_brass_nrm.jpg-517945fab8da82e1ed37022cb70828a0.bptc.ctex"
+path.astc="res://.godot/imported/clockmaw_cog_console_brass_nrm.jpg-517945fab8da82e1ed37022cb70828a0.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1a389ba12c884d102570c91b36f2a102"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave2/clockmaw_cog_console_brass_nrm.jpg"
-dest_files=["res://.godot/imported/clockmaw_cog_console_brass_nrm.jpg-517945fab8da82e1ed37022cb70828a0.ctex"]
+dest_files=["res://.godot/imported/clockmaw_cog_console_brass_nrm.jpg-517945fab8da82e1ed37022cb70828a0.bptc.ctex", "res://.godot/imported/clockmaw_cog_console_brass_nrm.jpg-517945fab8da82e1ed37022cb70828a0.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

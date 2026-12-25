@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2oqyejt213vg"
-path="res://.godot/imported/wet_branch_waterlogged_Planks024A_1K-JPG_NormalGL.jpg-515355df34cb89b7f96c42dd146453f6.ctex"
+path.bptc="res://.godot/imported/wet_branch_waterlogged_Planks024A_1K-JPG_NormalGL.jpg-515355df34cb89b7f96c42dd146453f6.bptc.ctex"
+path.astc="res://.godot/imported/wet_branch_waterlogged_Planks024A_1K-JPG_NormalGL.jpg-515355df34cb89b7f96c42dd146453f6.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6c9823d49afe0c923eccad5c41e14bb2"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/wet_branch_waterlogged_Planks024A_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/wet_branch_waterlogged_Planks024A_1K-JPG_NormalGL.jpg-515355df34cb89b7f96c42dd146453f6.ctex"]
+dest_files=["res://.godot/imported/wet_branch_waterlogged_Planks024A_1K-JPG_NormalGL.jpg-515355df34cb89b7f96c42dd146453f6.bptc.ctex", "res://.godot/imported/wet_branch_waterlogged_Planks024A_1K-JPG_NormalGL.jpg-515355df34cb89b7f96c42dd146453f6.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://de34wsnsdvyif"
-path="res://.godot/imported/shadowfen_vine_screen_Bark014_1K-JPG_NormalGL.jpg-2f6c454b25bb1f69d848cc198848b83b.ctex"
+path.bptc="res://.godot/imported/shadowfen_vine_screen_Bark014_1K-JPG_NormalGL.jpg-2f6c454b25bb1f69d848cc198848b83b.bptc.ctex"
+path.astc="res://.godot/imported/shadowfen_vine_screen_Bark014_1K-JPG_NormalGL.jpg-2f6c454b25bb1f69d848cc198848b83b.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fb7eaf55b4d2fc57f548db656534600b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave4_p0/shadowfen_vine_screen_Bark014_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/shadowfen_vine_screen_Bark014_1K-JPG_NormalGL.jpg-2f6c454b25bb1f69d848cc198848b83b.ctex"]
+dest_files=["res://.godot/imported/shadowfen_vine_screen_Bark014_1K-JPG_NormalGL.jpg-2f6c454b25bb1f69d848cc198848b83b.bptc.ctex", "res://.godot/imported/shadowfen_vine_screen_Bark014_1K-JPG_NormalGL.jpg-2f6c454b25bb1f69d848cc198848b83b.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

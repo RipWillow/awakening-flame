@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://clare13q7kdlg"
-path="res://.godot/imported/travel_pack_pile_Wood051_1K-JPG_NormalGL.jpg-a84ec047ab60255c14f04eb0a2073585.ctex"
+path.bptc="res://.godot/imported/travel_pack_pile_Wood051_1K-JPG_NormalGL.jpg-a84ec047ab60255c14f04eb0a2073585.bptc.ctex"
+path.astc="res://.godot/imported/travel_pack_pile_Wood051_1K-JPG_NormalGL.jpg-a84ec047ab60255c14f04eb0a2073585.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f321b55d415fccdb4020e331b9302d6f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4/travel_pack_pile_Wood051_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/travel_pack_pile_Wood051_1K-JPG_NormalGL.jpg-a84ec047ab60255c14f04eb0a2073585.ctex"]
+dest_files=["res://.godot/imported/travel_pack_pile_Wood051_1K-JPG_NormalGL.jpg-a84ec047ab60255c14f04eb0a2073585.bptc.ctex", "res://.godot/imported/travel_pack_pile_Wood051_1K-JPG_NormalGL.jpg-a84ec047ab60255c14f04eb0a2073585.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

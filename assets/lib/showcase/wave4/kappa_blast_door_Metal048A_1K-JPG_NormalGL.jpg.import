@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byafxjdudoasb"
-path="res://.godot/imported/kappa_blast_door_Metal048A_1K-JPG_NormalGL.jpg-b9bcb5587eb74fed0b0cadfcdd560e5e.ctex"
+path.bptc="res://.godot/imported/kappa_blast_door_Metal048A_1K-JPG_NormalGL.jpg-b9bcb5587eb74fed0b0cadfcdd560e5e.bptc.ctex"
+path.astc="res://.godot/imported/kappa_blast_door_Metal048A_1K-JPG_NormalGL.jpg-b9bcb5587eb74fed0b0cadfcdd560e5e.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3c0b58f51ae7d0755b6ae99fe10c0bf9"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave4/kappa_blast_door_Metal048A_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/kappa_blast_door_Metal048A_1K-JPG_NormalGL.jpg-b9bcb5587eb74fed0b0cadfcdd560e5e.ctex"]
+dest_files=["res://.godot/imported/kappa_blast_door_Metal048A_1K-JPG_NormalGL.jpg-b9bcb5587eb74fed0b0cadfcdd560e5e.bptc.ctex", "res://.godot/imported/kappa_blast_door_Metal048A_1K-JPG_NormalGL.jpg-b9bcb5587eb74fed0b0cadfcdd560e5e.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

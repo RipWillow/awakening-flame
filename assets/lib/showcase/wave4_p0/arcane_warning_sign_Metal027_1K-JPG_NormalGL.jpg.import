@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pgf68wff2bpg"
-path="res://.godot/imported/arcane_warning_sign_Metal027_1K-JPG_NormalGL.jpg-945b06e68b80fda4c27ce5118b8ece76.ctex"
+path.bptc="res://.godot/imported/arcane_warning_sign_Metal027_1K-JPG_NormalGL.jpg-945b06e68b80fda4c27ce5118b8ece76.bptc.ctex"
+path.astc="res://.godot/imported/arcane_warning_sign_Metal027_1K-JPG_NormalGL.jpg-945b06e68b80fda4c27ce5118b8ece76.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5b14d0149d8ac996e6e687802fecef1b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave4_p0/arcane_warning_sign_Metal027_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/arcane_warning_sign_Metal027_1K-JPG_NormalGL.jpg-945b06e68b80fda4c27ce5118b8ece76.ctex"]
+dest_files=["res://.godot/imported/arcane_warning_sign_Metal027_1K-JPG_NormalGL.jpg-945b06e68b80fda4c27ce5118b8ece76.bptc.ctex", "res://.godot/imported/arcane_warning_sign_Metal027_1K-JPG_NormalGL.jpg-945b06e68b80fda4c27ce5118b8ece76.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

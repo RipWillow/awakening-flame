@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgjv6lx80vi7x"
-path="res://.godot/imported/vanguard_work_table_iron_nrm.jpg-8cb6c60dcfaddd3e84fa110d13ddc5a7.ctex"
+path.bptc="res://.godot/imported/vanguard_work_table_iron_nrm.jpg-8cb6c60dcfaddd3e84fa110d13ddc5a7.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_work_table_iron_nrm.jpg-8cb6c60dcfaddd3e84fa110d13ddc5a7.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cfed1a3229b971bfa3aa716aecdac187"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave2/vanguard_work_table_iron_nrm.jpg"
-dest_files=["res://.godot/imported/vanguard_work_table_iron_nrm.jpg-8cb6c60dcfaddd3e84fa110d13ddc5a7.ctex"]
+dest_files=["res://.godot/imported/vanguard_work_table_iron_nrm.jpg-8cb6c60dcfaddd3e84fa110d13ddc5a7.bptc.ctex", "res://.godot/imported/vanguard_work_table_iron_nrm.jpg-8cb6c60dcfaddd3e84fa110d13ddc5a7.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

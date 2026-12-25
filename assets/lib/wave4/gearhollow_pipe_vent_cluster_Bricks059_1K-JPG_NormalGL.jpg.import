@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqrelwmlnmj6n"
-path="res://.godot/imported/gearhollow_pipe_vent_cluster_Bricks059_1K-JPG_NormalGL.jpg-d7b8dae6a7c97cafe8a856a8cd9c7399.ctex"
+path.bptc="res://.godot/imported/gearhollow_pipe_vent_cluster_Bricks059_1K-JPG_NormalGL.jpg-d7b8dae6a7c97cafe8a856a8cd9c7399.bptc.ctex"
+path.astc="res://.godot/imported/gearhollow_pipe_vent_cluster_Bricks059_1K-JPG_NormalGL.jpg-d7b8dae6a7c97cafe8a856a8cd9c7399.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4731c73fe46daf8199a8f8beafc4cd5b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4/gearhollow_pipe_vent_cluster_Bricks059_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/gearhollow_pipe_vent_cluster_Bricks059_1K-JPG_NormalGL.jpg-d7b8dae6a7c97cafe8a856a8cd9c7399.ctex"]
+dest_files=["res://.godot/imported/gearhollow_pipe_vent_cluster_Bricks059_1K-JPG_NormalGL.jpg-d7b8dae6a7c97cafe8a856a8cd9c7399.bptc.ctex", "res://.godot/imported/gearhollow_pipe_vent_cluster_Bricks059_1K-JPG_NormalGL.jpg-d7b8dae6a7c97cafe8a856a8cd9c7399.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

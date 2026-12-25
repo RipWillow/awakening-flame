@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kcu06y1dg04h"
-path="res://.godot/imported/vanguard_work_table_brass_nrm.jpg-8cb473930e84ec31c550a981624eb205.ctex"
+path.bptc="res://.godot/imported/vanguard_work_table_brass_nrm.jpg-8cb473930e84ec31c550a981624eb205.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_work_table_brass_nrm.jpg-8cb473930e84ec31c550a981624eb205.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1a389ba12c884d102570c91b36f2a102"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave2/vanguard_work_table_brass_nrm.jpg"
-dest_files=["res://.godot/imported/vanguard_work_table_brass_nrm.jpg-8cb473930e84ec31c550a981624eb205.ctex"]
+dest_files=["res://.godot/imported/vanguard_work_table_brass_nrm.jpg-8cb473930e84ec31c550a981624eb205.bptc.ctex", "res://.godot/imported/vanguard_work_table_brass_nrm.jpg-8cb473930e84ec31c550a981624eb205.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

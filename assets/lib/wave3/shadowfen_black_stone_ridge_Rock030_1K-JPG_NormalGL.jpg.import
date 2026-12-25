@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhbdp4kjvex3m"
-path="res://.godot/imported/shadowfen_black_stone_ridge_Rock030_1K-JPG_NormalGL.jpg-7f4fe4f22eed316bae6db907f0725e41.ctex"
+path.bptc="res://.godot/imported/shadowfen_black_stone_ridge_Rock030_1K-JPG_NormalGL.jpg-7f4fe4f22eed316bae6db907f0725e41.bptc.ctex"
+path.astc="res://.godot/imported/shadowfen_black_stone_ridge_Rock030_1K-JPG_NormalGL.jpg-7f4fe4f22eed316bae6db907f0725e41.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c9595591cf0e33a6404be7315006e3f4"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/shadowfen_black_stone_ridge_Rock030_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/shadowfen_black_stone_ridge_Rock030_1K-JPG_NormalGL.jpg-7f4fe4f22eed316bae6db907f0725e41.ctex"]
+dest_files=["res://.godot/imported/shadowfen_black_stone_ridge_Rock030_1K-JPG_NormalGL.jpg-7f4fe4f22eed316bae6db907f0725e41.bptc.ctex", "res://.godot/imported/shadowfen_black_stone_ridge_Rock030_1K-JPG_NormalGL.jpg-7f4fe4f22eed316bae6db907f0725e41.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

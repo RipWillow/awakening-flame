@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxnc0nt72sbr3"
-path="res://.godot/imported/twilight_wildflower_tuft_grass_nrm.jpg-65f648635795b0ef1f68d01c74eccf1a.ctex"
+path.bptc="res://.godot/imported/twilight_wildflower_tuft_grass_nrm.jpg-65f648635795b0ef1f68d01c74eccf1a.bptc.ctex"
+path.astc="res://.godot/imported/twilight_wildflower_tuft_grass_nrm.jpg-65f648635795b0ef1f68d01c74eccf1a.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9801a3e14852cc2ef7465713a8027286"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave2/twilight_wildflower_tuft_grass_nrm.jpg"
-dest_files=["res://.godot/imported/twilight_wildflower_tuft_grass_nrm.jpg-65f648635795b0ef1f68d01c74eccf1a.ctex"]
+dest_files=["res://.godot/imported/twilight_wildflower_tuft_grass_nrm.jpg-65f648635795b0ef1f68d01c74eccf1a.bptc.ctex", "res://.godot/imported/twilight_wildflower_tuft_grass_nrm.jpg-65f648635795b0ef1f68d01c74eccf1a.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

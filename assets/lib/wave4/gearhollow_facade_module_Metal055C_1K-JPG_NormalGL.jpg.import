@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlp0fa6kk8t2b"
-path="res://.godot/imported/gearhollow_facade_module_Metal055C_1K-JPG_NormalGL.jpg-f09e26fe60bb07fd1d88d637b7ea6469.ctex"
+path.bptc="res://.godot/imported/gearhollow_facade_module_Metal055C_1K-JPG_NormalGL.jpg-f09e26fe60bb07fd1d88d637b7ea6469.bptc.ctex"
+path.astc="res://.godot/imported/gearhollow_facade_module_Metal055C_1K-JPG_NormalGL.jpg-f09e26fe60bb07fd1d88d637b7ea6469.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8da467a5d08fd6e126724b849fa9bd27"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4/gearhollow_facade_module_Metal055C_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/gearhollow_facade_module_Metal055C_1K-JPG_NormalGL.jpg-f09e26fe60bb07fd1d88d637b7ea6469.ctex"]
+dest_files=["res://.godot/imported/gearhollow_facade_module_Metal055C_1K-JPG_NormalGL.jpg-f09e26fe60bb07fd1d88d637b7ea6469.bptc.ctex", "res://.godot/imported/gearhollow_facade_module_Metal055C_1K-JPG_NormalGL.jpg-f09e26fe60bb07fd1d88d637b7ea6469.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

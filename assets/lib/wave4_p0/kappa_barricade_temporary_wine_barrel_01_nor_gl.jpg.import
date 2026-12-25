@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://boq12k1qukvnq"
-path="res://.godot/imported/kappa_barricade_temporary_wine_barrel_01_nor_gl.jpg-078d2a610d5867c766310c1ed0d46352.ctex"
+path.s3tc="res://.godot/imported/kappa_barricade_temporary_wine_barrel_01_nor_gl.jpg-078d2a610d5867c766310c1ed0d46352.s3tc.ctex"
+path.etc2="res://.godot/imported/kappa_barricade_temporary_wine_barrel_01_nor_gl.jpg-078d2a610d5867c766310c1ed0d46352.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d7dd63f6b18ad7a4fc9730a61848c8d5"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/kappa_barricade_temporary_wine_barrel_01_nor_gl.jpg"
-dest_files=["res://.godot/imported/kappa_barricade_temporary_wine_barrel_01_nor_gl.jpg-078d2a610d5867c766310c1ed0d46352.ctex"]
+dest_files=["res://.godot/imported/kappa_barricade_temporary_wine_barrel_01_nor_gl.jpg-078d2a610d5867c766310c1ed0d46352.s3tc.ctex", "res://.godot/imported/kappa_barricade_temporary_wine_barrel_01_nor_gl.jpg-078d2a610d5867c766310c1ed0d46352.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

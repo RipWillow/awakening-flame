@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bncxgnp8h474a"
-path="res://.godot/imported/kappa_barricade_temporary_wooden_crate_01_nor_gl.jpg-b180953679072bd3c4d16a0129b67a27.ctex"
+path.s3tc="res://.godot/imported/kappa_barricade_temporary_wooden_crate_01_nor_gl.jpg-b180953679072bd3c4d16a0129b67a27.s3tc.ctex"
+path.etc2="res://.godot/imported/kappa_barricade_temporary_wooden_crate_01_nor_gl.jpg-b180953679072bd3c4d16a0129b67a27.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a6318daaf2e58fb91f4b51e0fea35af1"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/kappa_barricade_temporary_wooden_crate_01_nor_gl.jpg"
-dest_files=["res://.godot/imported/kappa_barricade_temporary_wooden_crate_01_nor_gl.jpg-b180953679072bd3c4d16a0129b67a27.ctex"]
+dest_files=["res://.godot/imported/kappa_barricade_temporary_wooden_crate_01_nor_gl.jpg-b180953679072bd3c4d16a0129b67a27.s3tc.ctex", "res://.godot/imported/kappa_barricade_temporary_wooden_crate_01_nor_gl.jpg-b180953679072bd3c4d16a0129b67a27.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

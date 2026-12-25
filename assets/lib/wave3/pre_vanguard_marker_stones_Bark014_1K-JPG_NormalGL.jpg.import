@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c372c60p1mn47"
-path="res://.godot/imported/pre_vanguard_marker_stones_Bark014_1K-JPG_NormalGL.jpg-a38c2adb7456ec23b8882a909b25c49a.ctex"
+path.bptc="res://.godot/imported/pre_vanguard_marker_stones_Bark014_1K-JPG_NormalGL.jpg-a38c2adb7456ec23b8882a909b25c49a.bptc.ctex"
+path.astc="res://.godot/imported/pre_vanguard_marker_stones_Bark014_1K-JPG_NormalGL.jpg-a38c2adb7456ec23b8882a909b25c49a.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "81ffe7ef6ead9847bae9e8ba256ab004"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/pre_vanguard_marker_stones_Bark014_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/pre_vanguard_marker_stones_Bark014_1K-JPG_NormalGL.jpg-a38c2adb7456ec23b8882a909b25c49a.ctex"]
+dest_files=["res://.godot/imported/pre_vanguard_marker_stones_Bark014_1K-JPG_NormalGL.jpg-a38c2adb7456ec23b8882a909b25c49a.bptc.ctex", "res://.godot/imported/pre_vanguard_marker_stones_Bark014_1K-JPG_NormalGL.jpg-a38c2adb7456ec23b8882a909b25c49a.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

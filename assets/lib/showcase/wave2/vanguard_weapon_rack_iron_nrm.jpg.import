@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhctbegl55hno"
-path="res://.godot/imported/vanguard_weapon_rack_iron_nrm.jpg-9dc00a6b1cef5d68f4d5ad4857e9232e.ctex"
+path.bptc="res://.godot/imported/vanguard_weapon_rack_iron_nrm.jpg-9dc00a6b1cef5d68f4d5ad4857e9232e.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_weapon_rack_iron_nrm.jpg-9dc00a6b1cef5d68f4d5ad4857e9232e.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cfed1a3229b971bfa3aa716aecdac187"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave2/vanguard_weapon_rack_iron_nrm.jpg"
-dest_files=["res://.godot/imported/vanguard_weapon_rack_iron_nrm.jpg-9dc00a6b1cef5d68f4d5ad4857e9232e.ctex"]
+dest_files=["res://.godot/imported/vanguard_weapon_rack_iron_nrm.jpg-9dc00a6b1cef5d68f4d5ad4857e9232e.bptc.ctex", "res://.godot/imported/vanguard_weapon_rack_iron_nrm.jpg-9dc00a6b1cef5d68f4d5ad4857e9232e.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

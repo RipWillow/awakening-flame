@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://jd1pci5dcpuj"
-path="res://.godot/imported/pale_blue_flower_cluster_periwinkle_plant_nor_gl_1k.jpg-54905e013756fc138e975a1186afaf00.ctex"
+path.s3tc="res://.godot/imported/pale_blue_flower_cluster_periwinkle_plant_nor_gl_1k.jpg-54905e013756fc138e975a1186afaf00.s3tc.ctex"
+path.etc2="res://.godot/imported/pale_blue_flower_cluster_periwinkle_plant_nor_gl_1k.jpg-54905e013756fc138e975a1186afaf00.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b1dea02d6c042ba87d825802021499cf"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4_p0/pale_blue_flower_cluster_periwinkle_plant_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/pale_blue_flower_cluster_periwinkle_plant_nor_gl_1k.jpg-54905e013756fc138e975a1186afaf00.ctex"]
+dest_files=["res://.godot/imported/pale_blue_flower_cluster_periwinkle_plant_nor_gl_1k.jpg-54905e013756fc138e975a1186afaf00.s3tc.ctex", "res://.godot/imported/pale_blue_flower_cluster_periwinkle_plant_nor_gl_1k.jpg-54905e013756fc138e975a1186afaf00.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

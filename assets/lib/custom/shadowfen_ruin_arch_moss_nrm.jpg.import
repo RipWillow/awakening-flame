@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpd4ilh2nqqin"
-path="res://.godot/imported/shadowfen_ruin_arch_moss_nrm.jpg-fd6f8fe589130bb29d14d2b25df1c9ca.ctex"
+path.bptc="res://.godot/imported/shadowfen_ruin_arch_moss_nrm.jpg-fd6f8fe589130bb29d14d2b25df1c9ca.bptc.ctex"
+path.astc="res://.godot/imported/shadowfen_ruin_arch_moss_nrm.jpg-fd6f8fe589130bb29d14d2b25df1c9ca.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3768ba688743acfe3c18dc26887f0a14"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/custom/shadowfen_ruin_arch_moss_nrm.jpg"
-dest_files=["res://.godot/imported/shadowfen_ruin_arch_moss_nrm.jpg-fd6f8fe589130bb29d14d2b25df1c9ca.ctex"]
+dest_files=["res://.godot/imported/shadowfen_ruin_arch_moss_nrm.jpg-fd6f8fe589130bb29d14d2b25df1c9ca.bptc.ctex", "res://.godot/imported/shadowfen_ruin_arch_moss_nrm.jpg-fd6f8fe589130bb29d14d2b25df1c9ca.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

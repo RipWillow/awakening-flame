@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddfwepc8xmh8p"
-path="res://.godot/imported/kappa_scanner_arch_Bricks076C_1K-JPG_NormalGL.jpg-3d15d0167d5182662fc0f3384091caac.ctex"
+path.bptc="res://.godot/imported/kappa_scanner_arch_Bricks076C_1K-JPG_NormalGL.jpg-3d15d0167d5182662fc0f3384091caac.bptc.ctex"
+path.astc="res://.godot/imported/kappa_scanner_arch_Bricks076C_1K-JPG_NormalGL.jpg-3d15d0167d5182662fc0f3384091caac.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "71a10619b213cdf0e5f27f8e782ee968"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave3/kappa_scanner_arch_Bricks076C_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/kappa_scanner_arch_Bricks076C_1K-JPG_NormalGL.jpg-3d15d0167d5182662fc0f3384091caac.ctex"]
+dest_files=["res://.godot/imported/kappa_scanner_arch_Bricks076C_1K-JPG_NormalGL.jpg-3d15d0167d5182662fc0f3384091caac.bptc.ctex", "res://.godot/imported/kappa_scanner_arch_Bricks076C_1K-JPG_NormalGL.jpg-3d15d0167d5182662fc0f3384091caac.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

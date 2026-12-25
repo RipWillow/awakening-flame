@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b885btoeinwaw"
-path="res://.godot/imported/vanguard_banner_pole_canvas_nrm.jpg-ffcff7745be67fefe6443a43e23d6252.ctex"
+path.bptc="res://.godot/imported/vanguard_banner_pole_canvas_nrm.jpg-ffcff7745be67fefe6443a43e23d6252.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_banner_pole_canvas_nrm.jpg-ffcff7745be67fefe6443a43e23d6252.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b0240863d5c8923059764eb86ae87896"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave2/vanguard_banner_pole_canvas_nrm.jpg"
-dest_files=["res://.godot/imported/vanguard_banner_pole_canvas_nrm.jpg-ffcff7745be67fefe6443a43e23d6252.ctex"]
+dest_files=["res://.godot/imported/vanguard_banner_pole_canvas_nrm.jpg-ffcff7745be67fefe6443a43e23d6252.bptc.ctex", "res://.godot/imported/vanguard_banner_pole_canvas_nrm.jpg-ffcff7745be67fefe6443a43e23d6252.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctd27lmqspqpr"
-path="res://.godot/imported/echo_engine_dome_Metal047A_1K-JPG_NormalGL.jpg-22b0512f8fada9d1a2dee867f54448c4.ctex"
+path.bptc="res://.godot/imported/echo_engine_dome_Metal047A_1K-JPG_NormalGL.jpg-22b0512f8fada9d1a2dee867f54448c4.bptc.ctex"
+path.astc="res://.godot/imported/echo_engine_dome_Metal047A_1K-JPG_NormalGL.jpg-22b0512f8fada9d1a2dee867f54448c4.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5a1d8be57a398949c2d5b2050b3b2317"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/echo_engine_dome_Metal047A_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/echo_engine_dome_Metal047A_1K-JPG_NormalGL.jpg-22b0512f8fada9d1a2dee867f54448c4.ctex"]
+dest_files=["res://.godot/imported/echo_engine_dome_Metal047A_1K-JPG_NormalGL.jpg-22b0512f8fada9d1a2dee867f54448c4.bptc.ctex", "res://.godot/imported/echo_engine_dome_Metal047A_1K-JPG_NormalGL.jpg-22b0512f8fada9d1a2dee867f54448c4.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

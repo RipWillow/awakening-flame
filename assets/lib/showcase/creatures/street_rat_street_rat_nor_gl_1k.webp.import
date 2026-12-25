@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3xlc4o2j7mhr"
-path="res://.godot/imported/street_rat_street_rat_nor_gl_1k.webp-0f284ec24fd12060edc9488a794ef2e5.ctex"
+path.bptc="res://.godot/imported/street_rat_street_rat_nor_gl_1k.webp-0f284ec24fd12060edc9488a794ef2e5.bptc.ctex"
+path.astc="res://.godot/imported/street_rat_street_rat_nor_gl_1k.webp-0f284ec24fd12060edc9488a794ef2e5.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "94481679e93067f389a0c7d3e44c38e8"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/creatures/street_rat_street_rat_nor_gl_1k.webp"
-dest_files=["res://.godot/imported/street_rat_street_rat_nor_gl_1k.webp-0f284ec24fd12060edc9488a794ef2e5.ctex"]
+dest_files=["res://.godot/imported/street_rat_street_rat_nor_gl_1k.webp-0f284ec24fd12060edc9488a794ef2e5.bptc.ctex", "res://.godot/imported/street_rat_street_rat_nor_gl_1k.webp-0f284ec24fd12060edc9488a794ef2e5.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://838taj7dwa3f"
-path="res://.godot/imported/stone_circle_statue_fragment_Rock020_1K-JPG_NormalGL.webp-05838c7a167577807264bf443e9f08fb.ctex"
+path.bptc="res://.godot/imported/stone_circle_statue_fragment_Rock020_1K-JPG_NormalGL.webp-05838c7a167577807264bf443e9f08fb.bptc.ctex"
+path.astc="res://.godot/imported/stone_circle_statue_fragment_Rock020_1K-JPG_NormalGL.webp-05838c7a167577807264bf443e9f08fb.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "18162b6fd7bdd33c8e764187e8a11a54"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4/stone_circle_statue_fragment_Rock020_1K-JPG_NormalGL.webp"
-dest_files=["res://.godot/imported/stone_circle_statue_fragment_Rock020_1K-JPG_NormalGL.webp-05838c7a167577807264bf443e9f08fb.ctex"]
+dest_files=["res://.godot/imported/stone_circle_statue_fragment_Rock020_1K-JPG_NormalGL.webp-05838c7a167577807264bf443e9f08fb.bptc.ctex", "res://.godot/imported/stone_circle_statue_fragment_Rock020_1K-JPG_NormalGL.webp-05838c7a167577807264bf443e9f08fb.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

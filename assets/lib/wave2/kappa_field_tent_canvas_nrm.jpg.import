@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgsgrnn6lu6yd"
-path="res://.godot/imported/kappa_field_tent_canvas_nrm.jpg-1ea2cfcd20af05c290ce6e7324e0ab3a.ctex"
+path.bptc="res://.godot/imported/kappa_field_tent_canvas_nrm.jpg-1ea2cfcd20af05c290ce6e7324e0ab3a.bptc.ctex"
+path.astc="res://.godot/imported/kappa_field_tent_canvas_nrm.jpg-1ea2cfcd20af05c290ce6e7324e0ab3a.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "beab4a27aa26ac0976217377a6082b74"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave2/kappa_field_tent_canvas_nrm.jpg"
-dest_files=["res://.godot/imported/kappa_field_tent_canvas_nrm.jpg-1ea2cfcd20af05c290ce6e7324e0ab3a.ctex"]
+dest_files=["res://.godot/imported/kappa_field_tent_canvas_nrm.jpg-1ea2cfcd20af05c290ce6e7324e0ab3a.bptc.ctex", "res://.godot/imported/kappa_field_tent_canvas_nrm.jpg-1ea2cfcd20af05c290ce6e7324e0ab3a.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

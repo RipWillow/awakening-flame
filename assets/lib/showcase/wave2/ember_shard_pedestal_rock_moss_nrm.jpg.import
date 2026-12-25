@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o5c25sqh8jb4"
-path="res://.godot/imported/ember_shard_pedestal_rock_moss_nrm.jpg-a786eb81dc844034dcb8725f1aea906b.ctex"
+path.bptc="res://.godot/imported/ember_shard_pedestal_rock_moss_nrm.jpg-a786eb81dc844034dcb8725f1aea906b.bptc.ctex"
+path.astc="res://.godot/imported/ember_shard_pedestal_rock_moss_nrm.jpg-a786eb81dc844034dcb8725f1aea906b.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3768ba688743acfe3c18dc26887f0a14"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave2/ember_shard_pedestal_rock_moss_nrm.jpg"
-dest_files=["res://.godot/imported/ember_shard_pedestal_rock_moss_nrm.jpg-a786eb81dc844034dcb8725f1aea906b.ctex"]
+dest_files=["res://.godot/imported/ember_shard_pedestal_rock_moss_nrm.jpg-a786eb81dc844034dcb8725f1aea906b.bptc.ctex", "res://.godot/imported/ember_shard_pedestal_rock_moss_nrm.jpg-a786eb81dc844034dcb8725f1aea906b.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

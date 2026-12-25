@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5hf2s33i7l7n"
-path="res://.godot/imported/log_ember_charred_Bark014_1K-JPG_NormalGL.jpg-f93c4f40f356217eb526bb15915c6bcf.ctex"
+path.bptc="res://.godot/imported/log_ember_charred_Bark014_1K-JPG_NormalGL.jpg-f93c4f40f356217eb526bb15915c6bcf.bptc.ctex"
+path.astc="res://.godot/imported/log_ember_charred_Bark014_1K-JPG_NormalGL.jpg-f93c4f40f356217eb526bb15915c6bcf.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "81ffe7ef6ead9847bae9e8ba256ab004"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave2/log_ember_charred_Bark014_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/log_ember_charred_Bark014_1K-JPG_NormalGL.jpg-f93c4f40f356217eb526bb15915c6bcf.ctex"]
+dest_files=["res://.godot/imported/log_ember_charred_Bark014_1K-JPG_NormalGL.jpg-f93c4f40f356217eb526bb15915c6bcf.bptc.ctex", "res://.godot/imported/log_ember_charred_Bark014_1K-JPG_NormalGL.jpg-f93c4f40f356217eb526bb15915c6bcf.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

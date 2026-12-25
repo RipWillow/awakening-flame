@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://da81yd8rbbkki"
-path="res://.godot/imported/echo_engine_dome_Rock050_1K-JPG_NormalGL.jpg-7bd51f8a3213bc7e487ecf1b66270755.ctex"
+path.bptc="res://.godot/imported/echo_engine_dome_Rock050_1K-JPG_NormalGL.jpg-7bd51f8a3213bc7e487ecf1b66270755.bptc.ctex"
+path.astc="res://.godot/imported/echo_engine_dome_Rock050_1K-JPG_NormalGL.jpg-7bd51f8a3213bc7e487ecf1b66270755.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "34866f326fa0ff38c75b05f77e8b563c"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/echo_engine_dome_Rock050_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/echo_engine_dome_Rock050_1K-JPG_NormalGL.jpg-7bd51f8a3213bc7e487ecf1b66270755.ctex"]
+dest_files=["res://.godot/imported/echo_engine_dome_Rock050_1K-JPG_NormalGL.jpg-7bd51f8a3213bc7e487ecf1b66270755.bptc.ctex", "res://.godot/imported/echo_engine_dome_Rock050_1K-JPG_NormalGL.jpg-7bd51f8a3213bc7e487ecf1b66270755.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

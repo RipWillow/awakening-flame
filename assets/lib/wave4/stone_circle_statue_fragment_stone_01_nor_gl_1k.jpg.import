@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://47gphaotpgm8"
-path="res://.godot/imported/stone_circle_statue_fragment_stone_01_nor_gl_1k.jpg-717e38f06b43c0e94555bdab05924713.ctex"
+path.s3tc="res://.godot/imported/stone_circle_statue_fragment_stone_01_nor_gl_1k.jpg-717e38f06b43c0e94555bdab05924713.s3tc.ctex"
+path.etc2="res://.godot/imported/stone_circle_statue_fragment_stone_01_nor_gl_1k.jpg-717e38f06b43c0e94555bdab05924713.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a81998a7066897c788af3d3758aaed76"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4/stone_circle_statue_fragment_stone_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/stone_circle_statue_fragment_stone_01_nor_gl_1k.jpg-717e38f06b43c0e94555bdab05924713.ctex"]
+dest_files=["res://.godot/imported/stone_circle_statue_fragment_stone_01_nor_gl_1k.jpg-717e38f06b43c0e94555bdab05924713.s3tc.ctex", "res://.godot/imported/stone_circle_statue_fragment_stone_01_nor_gl_1k.jpg-717e38f06b43c0e94555bdab05924713.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

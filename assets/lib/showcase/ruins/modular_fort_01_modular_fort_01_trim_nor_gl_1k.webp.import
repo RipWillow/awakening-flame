@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cv1f4ka2bbwej"
-path="res://.godot/imported/modular_fort_01_modular_fort_01_trim_nor_gl_1k.webp-fe604b4c7bf89e622d799eff2eab1b27.ctex"
+path.bptc="res://.godot/imported/modular_fort_01_modular_fort_01_trim_nor_gl_1k.webp-fe604b4c7bf89e622d799eff2eab1b27.bptc.ctex"
+path.astc="res://.godot/imported/modular_fort_01_modular_fort_01_trim_nor_gl_1k.webp-fe604b4c7bf89e622d799eff2eab1b27.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "614355942e1dbffc7da290153b768536"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/ruins/modular_fort_01_modular_fort_01_trim_nor_gl_1k.webp"
-dest_files=["res://.godot/imported/modular_fort_01_modular_fort_01_trim_nor_gl_1k.webp-fe604b4c7bf89e622d799eff2eab1b27.ctex"]
+dest_files=["res://.godot/imported/modular_fort_01_modular_fort_01_trim_nor_gl_1k.webp-fe604b4c7bf89e622d799eff2eab1b27.bptc.ctex", "res://.godot/imported/modular_fort_01_modular_fort_01_trim_nor_gl_1k.webp-fe604b4c7bf89e622d799eff2eab1b27.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chm6ld2brsqxf"
-path="res://.godot/imported/vanguard_patrol_marker_Bricks076C_1K-JPG_NormalGL.jpg-6acfda20bcdce4dcf628a1714dc7473c.ctex"
+path.bptc="res://.godot/imported/vanguard_patrol_marker_Bricks076C_1K-JPG_NormalGL.jpg-6acfda20bcdce4dcf628a1714dc7473c.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_patrol_marker_Bricks076C_1K-JPG_NormalGL.jpg-6acfda20bcdce4dcf628a1714dc7473c.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b0dedcfaa83ef0feaf0a6cf0a80ed563"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/vanguard_patrol_marker_Bricks076C_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/vanguard_patrol_marker_Bricks076C_1K-JPG_NormalGL.jpg-6acfda20bcdce4dcf628a1714dc7473c.ctex"]
+dest_files=["res://.godot/imported/vanguard_patrol_marker_Bricks076C_1K-JPG_NormalGL.jpg-6acfda20bcdce4dcf628a1714dc7473c.bptc.ctex", "res://.godot/imported/vanguard_patrol_marker_Bricks076C_1K-JPG_NormalGL.jpg-6acfda20bcdce4dcf628a1714dc7473c.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

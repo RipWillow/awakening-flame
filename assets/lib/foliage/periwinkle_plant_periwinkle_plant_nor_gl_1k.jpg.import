@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bi2bi2ddmm1uj"
-path="res://.godot/imported/periwinkle_plant_periwinkle_plant_nor_gl_1k.jpg-0373a6e5f2a00af50fc4cd52631c8819.ctex"
+path.s3tc="res://.godot/imported/periwinkle_plant_periwinkle_plant_nor_gl_1k.jpg-0373a6e5f2a00af50fc4cd52631c8819.s3tc.ctex"
+path.etc2="res://.godot/imported/periwinkle_plant_periwinkle_plant_nor_gl_1k.jpg-0373a6e5f2a00af50fc4cd52631c8819.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7650e11ab6eb164bbbd68db703b2f448"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/foliage/periwinkle_plant_periwinkle_plant_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/periwinkle_plant_periwinkle_plant_nor_gl_1k.jpg-0373a6e5f2a00af50fc4cd52631c8819.ctex"]
+dest_files=["res://.godot/imported/periwinkle_plant_periwinkle_plant_nor_gl_1k.jpg-0373a6e5f2a00af50fc4cd52631c8819.s3tc.ctex", "res://.godot/imported/periwinkle_plant_periwinkle_plant_nor_gl_1k.jpg-0373a6e5f2a00af50fc4cd52631c8819.etc2.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

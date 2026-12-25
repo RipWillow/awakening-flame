@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bykndpw5tm1tn"
-path="res://.godot/imported/kappa_field_tent_timber_nrm.jpg-3325f46e8a3516f3ec0bb2d920a976e4.ctex"
+path.bptc="res://.godot/imported/kappa_field_tent_timber_nrm.jpg-3325f46e8a3516f3ec0bb2d920a976e4.bptc.ctex"
+path.astc="res://.godot/imported/kappa_field_tent_timber_nrm.jpg-3325f46e8a3516f3ec0bb2d920a976e4.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6602e02c4886ce18adce2a9b0e322bee"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave2/kappa_field_tent_timber_nrm.jpg"
-dest_files=["res://.godot/imported/kappa_field_tent_timber_nrm.jpg-3325f46e8a3516f3ec0bb2d920a976e4.ctex"]
+dest_files=["res://.godot/imported/kappa_field_tent_timber_nrm.jpg-3325f46e8a3516f3ec0bb2d920a976e4.bptc.ctex", "res://.godot/imported/kappa_field_tent_timber_nrm.jpg-3325f46e8a3516f3ec0bb2d920a976e4.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

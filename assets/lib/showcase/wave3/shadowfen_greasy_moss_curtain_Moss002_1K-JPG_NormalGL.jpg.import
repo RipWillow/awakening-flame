@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcaqt7ey4crk6"
-path="res://.godot/imported/shadowfen_greasy_moss_curtain_Moss002_1K-JPG_NormalGL.jpg-0c8391686f44e81ae35ec62016c1e1ac.ctex"
+path.bptc="res://.godot/imported/shadowfen_greasy_moss_curtain_Moss002_1K-JPG_NormalGL.jpg-0c8391686f44e81ae35ec62016c1e1ac.bptc.ctex"
+path.astc="res://.godot/imported/shadowfen_greasy_moss_curtain_Moss002_1K-JPG_NormalGL.jpg-0c8391686f44e81ae35ec62016c1e1ac.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9dd45531033bebfb7215490a5d5d25a5"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave3/shadowfen_greasy_moss_curtain_Moss002_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/shadowfen_greasy_moss_curtain_Moss002_1K-JPG_NormalGL.jpg-0c8391686f44e81ae35ec62016c1e1ac.ctex"]
+dest_files=["res://.godot/imported/shadowfen_greasy_moss_curtain_Moss002_1K-JPG_NormalGL.jpg-0c8391686f44e81ae35ec62016c1e1ac.bptc.ctex", "res://.godot/imported/shadowfen_greasy_moss_curtain_Moss002_1K-JPG_NormalGL.jpg-0c8391686f44e81ae35ec62016c1e1ac.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

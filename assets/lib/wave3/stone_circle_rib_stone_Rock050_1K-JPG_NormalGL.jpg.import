@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvnu3jtahmeg4"
-path="res://.godot/imported/stone_circle_rib_stone_Rock050_1K-JPG_NormalGL.jpg-1e93962407711fb040bdb8790e07036e.ctex"
+path.bptc="res://.godot/imported/stone_circle_rib_stone_Rock050_1K-JPG_NormalGL.jpg-1e93962407711fb040bdb8790e07036e.bptc.ctex"
+path.astc="res://.godot/imported/stone_circle_rib_stone_Rock050_1K-JPG_NormalGL.jpg-1e93962407711fb040bdb8790e07036e.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7966643f5df1e0c28dfb16535a30e26a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/stone_circle_rib_stone_Rock050_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/stone_circle_rib_stone_Rock050_1K-JPG_NormalGL.jpg-1e93962407711fb040bdb8790e07036e.ctex"]
+dest_files=["res://.godot/imported/stone_circle_rib_stone_Rock050_1K-JPG_NormalGL.jpg-1e93962407711fb040bdb8790e07036e.bptc.ctex", "res://.godot/imported/stone_circle_rib_stone_Rock050_1K-JPG_NormalGL.jpg-1e93962407711fb040bdb8790e07036e.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

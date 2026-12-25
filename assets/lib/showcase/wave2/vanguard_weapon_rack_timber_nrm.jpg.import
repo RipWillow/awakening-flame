@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://jqw368dcsnxm"
-path="res://.godot/imported/vanguard_weapon_rack_timber_nrm.jpg-4424b00c717b2dd9fa601ff738be125f.ctex"
+path.bptc="res://.godot/imported/vanguard_weapon_rack_timber_nrm.jpg-4424b00c717b2dd9fa601ff738be125f.bptc.ctex"
+path.astc="res://.godot/imported/vanguard_weapon_rack_timber_nrm.jpg-4424b00c717b2dd9fa601ff738be125f.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6af7ec0253be38692a490e3464aa6340"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/showcase/wave2/vanguard_weapon_rack_timber_nrm.jpg"
-dest_files=["res://.godot/imported/vanguard_weapon_rack_timber_nrm.jpg-4424b00c717b2dd9fa601ff738be125f.ctex"]
+dest_files=["res://.godot/imported/vanguard_weapon_rack_timber_nrm.jpg-4424b00c717b2dd9fa601ff738be125f.bptc.ctex", "res://.godot/imported/vanguard_weapon_rack_timber_nrm.jpg-4424b00c717b2dd9fa601ff738be125f.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

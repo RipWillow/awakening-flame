@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhi51wuix0xwh"
-path="res://.godot/imported/echo_engine_siphon_core_Rock030_1K-JPG_NormalGL.jpg-437be3d0de20ecf9631352822677d017.ctex"
+path.bptc="res://.godot/imported/echo_engine_siphon_core_Rock030_1K-JPG_NormalGL.jpg-437be3d0de20ecf9631352822677d017.bptc.ctex"
+path.astc="res://.godot/imported/echo_engine_siphon_core_Rock030_1K-JPG_NormalGL.jpg-437be3d0de20ecf9631352822677d017.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9652c1fe0a2d46a20b878a21f651e28f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave3/echo_engine_siphon_core_Rock030_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/echo_engine_siphon_core_Rock030_1K-JPG_NormalGL.jpg-437be3d0de20ecf9631352822677d017.ctex"]
+dest_files=["res://.godot/imported/echo_engine_siphon_core_Rock030_1K-JPG_NormalGL.jpg-437be3d0de20ecf9631352822677d017.bptc.ctex", "res://.godot/imported/echo_engine_siphon_core_Rock030_1K-JPG_NormalGL.jpg-437be3d0de20ecf9631352822677d017.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

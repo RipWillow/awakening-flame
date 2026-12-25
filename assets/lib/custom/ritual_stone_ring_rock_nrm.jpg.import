@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ch6uyqniv0jbg"
-path="res://.godot/imported/ritual_stone_ring_rock_nrm.jpg-11f0be28209ba312181408147ab0bc86.ctex"
+path.bptc="res://.godot/imported/ritual_stone_ring_rock_nrm.jpg-11f0be28209ba312181408147ab0bc86.bptc.ctex"
+path.astc="res://.godot/imported/ritual_stone_ring_rock_nrm.jpg-11f0be28209ba312181408147ab0bc86.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d983306b2cb53509325e62c91c4ed6ca"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/custom/ritual_stone_ring_rock_nrm.jpg"
-dest_files=["res://.godot/imported/ritual_stone_ring_rock_nrm.jpg-11f0be28209ba312181408147ab0bc86.ctex"]
+dest_files=["res://.godot/imported/ritual_stone_ring_rock_nrm.jpg-11f0be28209ba312181408147ab0bc86.bptc.ctex", "res://.godot/imported/ritual_stone_ring_rock_nrm.jpg-11f0be28209ba312181408147ab0bc86.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btrjs4ktnn3h1"
-path="res://.godot/imported/gearhollow_steam_cog_regulator_Metal027_1K-JPG_NormalGL.jpg-82276d119c66426292557226b3ae200d.ctex"
+path.bptc="res://.godot/imported/gearhollow_steam_cog_regulator_Metal027_1K-JPG_NormalGL.jpg-82276d119c66426292557226b3ae200d.bptc.ctex"
+path.astc="res://.godot/imported/gearhollow_steam_cog_regulator_Metal027_1K-JPG_NormalGL.jpg-82276d119c66426292557226b3ae200d.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "01db8fd6fe6c8cae1008c173bc37bd40"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lib/wave4/gearhollow_steam_cog_regulator_Metal027_1K-JPG_NormalGL.jpg"
-dest_files=["res://.godot/imported/gearhollow_steam_cog_regulator_Metal027_1K-JPG_NormalGL.jpg-82276d119c66426292557226b3ae200d.ctex"]
+dest_files=["res://.godot/imported/gearhollow_steam_cog_regulator_Metal027_1K-JPG_NormalGL.jpg-82276d119c66426292557226b3ae200d.bptc.ctex", "res://.godot/imported/gearhollow_steam_cog_regulator_Metal027_1K-JPG_NormalGL.jpg-82276d119c66426292557226b3ae200d.astc.ctex"]
 
 [params]
 
-compress/mode=4
+compress/mode=2
 compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
