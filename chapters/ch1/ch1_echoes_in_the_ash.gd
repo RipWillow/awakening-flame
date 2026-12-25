@@ -1141,6 +1141,21 @@ func _build_wildlife() -> void:
 		b.set("center", c)
 		b.set("height", randf_range(14.0, 20.0))
 		add_child(b)
+	# v0.9.2: Rift Stalker placed as ambient wildlife off the path (no collision, no combat).
+	var rs: Node3D = WILD.make("res://assets/creatures/rift_stalker/rift_stalker.glb", _grounded(Vector3(17.0, 0, -90.0)), 1.8, 777)
+	rs.name = "RiftStalker_Ambient"
+	rs.set("is_clear", _clear_of_landmarks)
+	rs.set("radius", 5.0)
+	var rs_anims: Dictionary = rs.get("anims")
+	if rs_anims.has("Prowl"):
+		rs_anims["Walk"] = rs_anims["Prowl"]
+		rs_anims["Gallop"] = rs_anims["Prowl"]
+		var rs_ap := rs.get("ap") as AnimationPlayer
+		if rs_ap != null:
+			rs_ap.get_animation(rs_anims["Prowl"]).loop_mode = Animation.LOOP_LINEAR
+			if rs_anims.has("Idle"):
+				rs_ap.get_animation(rs_anims["Idle"]).loop_mode = Animation.LOOP_LINEAR
+	add_child(rs)
 
 
 ## Ruins of the old wardens: broken pillars, a standing arch, tumbled blocks.
